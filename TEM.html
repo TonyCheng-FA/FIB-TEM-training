@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V6（示意）</title>
+<title>TEM 原理 3D 教具 V7（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -276,6 +276,107 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 #windows6 button.on,#area6 button.on,#nano6 button.on{background:#204fae;border-color:#6999ff;color:white}
 #s-loss a,#nano6 a{color:#8fc5ff}
 @media(max-width:550px){#body #s-loss #windows6 button{padding:4px 5px;font-size:12px}#body #windows6{gap:4px}}
+#body .inner:has(#s-cont.on){max-width:1030px}
+#body #holder{display:block;position:static;padding:0;border:0;margin:5px 0 9px;background:none}
+.deckT7,#workT7,.fieldT7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.axisT7,#apT7{--tone:#78b4ff;background:#15243a;border:1px solid #344e70;padding:9px 11px;border-radius:12px;min-width:0;font-variant-numeric:tabular-nums}
+#row-beta{--tone:#65dfcc}
+.headT7,.railT7,.keysT7,.modesT7,.switchT7,#body #archips{display:flex;align-items:center;gap:6px}
+.headT7 label{display:flex;align-items:center;gap:7px;color:#c9dcf6;font-size:13px}
+.headT7 strong,.aRowT7 label{display:inline-grid;place-items:center;background:#263e60;height:27px;width:27px;font:700 18px system-ui;color:var(--tone);border-radius:7px}
+.headT7 svg{width:49px;color:var(--tone)}
+.headT7 .val,.aRowT7 .val{margin-left:auto;color:white;font-size:19px;font-weight:700}
+#body :is(.railT7,.keysT7,.switchT7,.modesT7,#archips) button{background:#1d304c;color:#d6e7ff;border:1px solid #3b5578;border-radius:8px;min-height:33px;min-width:0;flex:1;padding:2px 4px;font:500 13px system-ui;touch-action:manipulation;white-space:nowrap}
+#body :is(.keysT7,.switchT7,.modesT7,#archips) button:is(.on,[aria-pressed=true]){background:#244b89;color:white;border-color:#709ee7}
+#body .railT7 button{flex:0 0 36px;font-size:19px}
+#body .railT7 button:active{background:#2657a8}
+#body .railT7 input[type=range]{margin:0 3px;min-width:0;width:0;flex:1;height:34px;appearance:none;background:linear-gradient(90deg,var(--tone) var(--pct),#435875 var(--pct)) center/100% 5px no-repeat;touch-action:pan-y}
+#body .railT7 input[type=range]::-webkit-slider-runnable-track{height:6px;background:none}
+#body .railT7 input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--tone);border:2px solid #e3eeff;width:18px;height:18px;border-radius:50%;margin-top:-6px}
+#body .railT7 input[type=range]::-moz-range-thumb{background:var(--tone);width:16px;height:16px;border-radius:50%;border:2px solid white}
+.axisT7{display:grid;gap:6px}
+.axisT7 .railT7{grid-row:2}
+#body #holder .btns{margin:6px 0}
+#body #phoneStep{display:block}
+#body #quick4,.switchT7{display:none}
+#body #holder #tiltInfo{margin-left:auto}
+#body #holder .btns button{flex:0 1 auto;padding:3px 10px!important}
+#workT7{grid-template-columns:1fr 1.08fr;gap:14px;align-items:start}
+#leftT7,#axesT7{min-width:0}
+#apT7{--tone:#ffcd75;margin:5px 0}
+.fieldT7{grid-template-columns: minmax(0,1fr) minmax(0,1.06fr);align-items:center;margin-top:9px}
+#padT7{display:block;width:100%;border-radius:9px;box-shadow:0 0 0 1px #3a5273;touch-action:none;cursor:crosshair}
+#padT7[aria-disabled=true]{opacity:.55;cursor:default;touch-action:pan-y}
+.aRowT7{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px;margin-bottom:6px}
+.aRowT7 label{font-size:14px;width:23px;height:23px}
+.aRowT7 .val{font-size:16px}
+.aRowT7 .railT7{grid-column:1/-1}
+#body #archips{margin:4px 0 0;gap:4px}
+#body #archips:before{content:"孔徑";color:#acc2de;font-size:12px}
+#legendT7{font-size:12px;color:#b6c9e3;margin-top:8px}
+#workT7 .deckT7{grid-template-columns:1fr}
+#workT7 .axisT7{grid-template-columns:1fr auto;align-items:center}
+#workT7 .railT7{grid-column:1/-1}
+#workT7 .keysT7 button{min-width:42px}
+#workT7 .headT7 svg{display:none}
+#workT7 .headT7 .val{margin-right:7px}
+@media(max-width:960px){
+ #workT7{display:block}
+ .switchT7{display:flex}
+ #workT7[data-show=ap] #leftT7,#workT7[data-show=tilt] #apT7{display:none}
+ #padT7{max-width:220px;justify-self:center}
+}
+@media(max-width:650px){
+ .deckT7{grid-template-columns:1fr;gap:0;background:#15243a;border:1px solid #344e70;border-radius:12px;padding:0 9px}
+ .axisT7,#workT7 .axisT7{grid-template-columns:1fr auto;align-items:center;padding:6px 0;gap:3px 5px;border:0;background:none;border-radius:0}
+ #row-beta{border-top:1px solid #314866}
+ .axisT7 .railT7{grid-column:1/-1}
+ .headT7 svg{display:none}
+ .headT7 .val,#workT7 .headT7 .val{font-size:16px;margin:0 0 0 auto}
+ .keysT7{gap:3px}
+ #body .keysT7 button,#body #workT7 .keysT7 button{font-size:12px;min-width:38px}
+ .headT7 label{font-size:12px;gap:4px}
+ .fieldT7{grid-template-columns:1fr 1fr}
+ #body .modesT7{gap:3px}
+ #body .modesT7 button{font-size:12px}
+ #body .aRowT7 button{flex-basis:29px}
+ #apT7{padding:7px}
+ #legendT7{font-size:11px}
+ #body #archips:before{content:none}
+ #body #archips button:after{content:"孔"}
+ #body #apHint{display:none}
+}
+@media(max-width:365px){
+ .headT7 label{font-size:0;gap:0}
+ .headT7 strong{font-size:18px}
+ #body .modesT7 button{font-size:11px;padding-inline:1px}
+ #body #holder .btns button{padding:2px 5px!important}
+}
+#body #holder .railT7 button,#body #axesT7 .railT7 button{flex:0 0 36px;font-size:18px;padding:0}
+#body #holder .keysT7 button{flex:0 0 auto;min-width:42px;padding-inline:6px}
+#body #holder .keysT7{grid-row:3}
+#body #holder .keysT7 button{flex:1}
+#body #workT7 #holder .keysT7{grid-row:1;grid-column:2}
+#body #holder .headT7{min-width:0}
+#body #workT7 .headT7 .val{margin-right:3px}
+#body .modesT7 button{flex:1 1 0;min-height:34px}
+#workT7 #padT7{max-width:205px;justify-self:center}
+#body #archips button{flex:1 1 0}
+#body .railT7 button:disabled,#apT7 button:disabled{opacity:.38}
+#body .railT7 input::-webkit-slider-runnable-track{border-radius:8px}
+#workT7 #leftT7>.sub{margin-top:8px}
+@media(max-width:650px){
+ #body #holder .keysT7{grid-row:1;grid-column:2}
+ #body #holder .keysT7 button,#body #workT7 #holder .keysT7 button{min-width:39px;padding-inline:4px;flex:auto}
+ #body #axesT7 .railT7 button{flex-basis:30px}
+ #body #holder .headT7 .val{margin-right:3px}
+ #body #holder .btns button{font-size:12px}
+ #body #quick4:not([hidden]){display:flex;gap:3px;flex:1}
+ #body #holder #quick4 button{padding-inline:4px!important;flex:1}
+ #body #holder:has(#quick4:not([hidden])) .btns>button{padding-inline:5px!important}
+}
+@media(max-width:360px){#body #quick4:not([hidden]){display:none}}
+
 </style>
 </head>
 <body>
@@ -508,7 +609,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V6</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -534,7 +635,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V6 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -4633,7 +4734,7 @@ function v4StemView(c,w,h){
  }
 }
 
-var bh={BF:{rng:"中心 <10 mrad",src:"透射束：重、厚、正在繞射的地方都變暗（跟 TEM 明場類似）"},DF2:{rng:"10–50 mrad，2 段",src:"偏繞射對比：晶粒的繞射束落到偵測器段上就亮；落在縫裡的方向收不到"},DF4:{rng:"10–50 mrad，4 段",src:"偏繞射對比：4 段涵蓋的方位比較完整，晶粒明暗跟著傾轉變"},HAADF:{rng:"50–200 mrad",src:"Z 對比：厚度與密度相近時，高 Z 通常較亮。厚度、傾角與通道效應也會影響強度"}};function _o(){vn.rotation.set(he(M.alpha),he(M.beta),0,"XYZ"),io.visible=M.post,hi(Uh);let i=M.edsView==="stem";go.visible=i,bc.visible=!i;for(let t of ec)t.l.visible=!i;ac.visible=!i,uo=vp.map(t=>{let e=Gf(t,M.alpha,M.beta),n=Wf(t,M.alpha,M.beta,{post:M.post});return{psi:e,frac:n.frac,reason:n.reason}}),uo.forEach((t,e)=>{let n=t.frac>.99?4906624:t.frac>.01?16436245:16281969;ec[e].face.material.color.set(n),ec[e].face.material.emissive.set(n).multiplyScalar(.25);let s=new A(...ec[e].d).multiplyScalar(rn.DIST);Uh.add(ps([new A(0,0,0),s],fs(n,t.frac>.01?2.4:1.6,i?.45:t.frac>.01?1:.6)))}),i&&mM(),ln()}function bp(){let t=M.scan%1,e=Math.floor(t*24),n=t*24%1;xr.position.set(-.9+1.8*n,.6-1.2*e/23,0)}var Sp=()=>os(M.kV);function Sc(){dt("alpha").value=M.alpha,dt("beta").value=M.beta,dt("v-alpha").textContent=M.alpha.toFixed(2)+"\xB0",dt("v-beta").textContent=M.beta.toFixed(2)+"\xB0"}var Sh=!1;function Ep(){Sc(),Yh(),ln(),!Sh&&(Sh=!0,requestAnimationFrame(()=>{Sh=!1,ys()}))}function ys(){gr(),(M.mode==="mode"||M.mode==="path")&&(_c(),Ui()),M.mode==="cont"&&_r(),M.mode==="eds"&&_o(),Ce(),_e()}function Ec(i,t){M.alpha=Qe(+i,-hr.a,hr.a),M.beta=Qe(+t,-hr.b,hr.b),Sc(),Yh(),ys()}function wp(i){let t=kf({zone:M.zone,hkl:i,kV:M.kV,offDeg:6,aRange:hr.a,bRange:hr.b});return t.ok?(M.tbG=i,M.sel=i,Ec(t.alpha,t.beta),Qf("近似雙光束 · "+ur(i)+" 的 s = 0"),t):(Qf(t.reason||"超出試片座傾轉範圍"),t)}function vs(i,t,e){M.ap.x=Qe(i,-8,8),M.ap.y=Qe(t,-8,8),e&&(M.ap.r=e),dt("apx").value=M.ap.x,dt("apy").value=M.ap.y,dt("v-apx").textContent=M.ap.x.toFixed(2),dt("v-apy").textContent=M.ap.y.toFixed(2),_r(),Ce(),_e()}function wc(i=1){let t=Ue.find(e=>e.hkl.join()===M.tbG.join());t&&vs(i*t.gLab[0],i*t.gLab[1])}var $f=0;function Qf(i){let t=dt("flash");t.textContent=i,t.classList.add("on"),clearTimeout($f),$f=setTimeout(()=>t.classList.remove("on"),3e3)}var cc={path:{p:[27,2,53],t:[2.6,-1.5,0]},mode:{p:[9,1,25],t:[-1.2,-6,0]},bfp:{p:[1,.85,1.25],t:[0,-2.1,0]},diff:{p:[7.6,4.6,9.6],t:[0,.1,0]},cont:{p:[9.5,6.2,14.5],t:[0,1.2,0]},eds:{p:[21,25,30],t:[0,1,0]},stem:{p:[13,4.2,8],t:[.6,-1.2,0]}};function Tc(){v4ClearZoom();let i=M.mode==="eds"&&M.edsView==="stem"?cc.stem:cc[M.mode]||cc.path;li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()}function $h(i){requestAnimationFrame(nu);v4ClearZoom();v4Exit(i);M.mode=i;for(let e of document.querySelectorAll("#tabs button"))e.classList.toggle("on",e.dataset.t===i);for(let e of document.querySelectorAll("section"))e.classList.toggle("on",e.id==="s-"+i);let t=document.querySelector("#s-"+i+" .holder-slot");t&&t.appendChild(dt("holder")),Gn.col.visible=i==="path"||i==="mode",Gn.diff.visible=i==="diff",Gn.cont.visible=i==="cont",Gn.eds.visible=i==="eds",dt("stage").classList.toggle("helpmode",i==="help"),i==="path"&&(M.mix=M.mixTarget=0,Sc()),xs="",gr(),Yh(),i==="mode"&&_c(),(i==="path"||i==="mode")&&Ui(),i==="cont"&&_r(),i==="eds"&&(Kh(),_o()),dt("pop").classList.remove("on"),dt("flash").classList.remove("on"),Tc(),Ce(),_e(),dt("body").scrollTop=0}function Ce(){let i=dt("hud"),t=Sp(),e=zf(M.alpha,M.beta),n="雙傾｜α <b>"+M.alpha.toFixed(2)+"\xB0</b>｜β <b>"+M.beta.toFixed(2)+"\xB0</b>",s="";if(M.mode==="path")s='<div class="t">TEM 光路總覽（示意）</div><div>點元件看說明</div><div class="dim">光線角度放大很多倍</div>';else if(M.mode==="mode")s='<div class="t">'+(M.mix<.5?"成像模式":"繞射模式")+"（示意）</div><div>對焦在 <b>"+(M.mix<.5?"物鏡像面":"後焦面")+"</b>｜試片 <b>"+Qv[M.mtype]+"</b></div><div>"+n+"</div><div>物鏡光圈 <b>"+{off:"已退出",bf:"明場",df:"暗場"}[M.oap]+"</b>｜選區 <b>"+(M.sad?"有":"無")+"</b></div>";else if(M.mode==="diff"){let r=M.selSpot;s='<div class="t">繞射 Si '+$a[M.zone].name+"</div><div>"+M.kV+" kV → λ <b>"+(t*1e3).toFixed(3)+"</b> pm</div><div>L <b>"+M.L+"</b> mm｜λL <b>"+(t*M.L).toFixed(3)+"</b></div><div>"+n+"</div><div>偏離晶帶軸 <b>"+e.toFixed(2)+"\xB0</b></div>",r&&(s+='<div class="sel">'+ur(r.hkl)+"｜d <b>"+(r.d*10).toFixed(4)+'</b> \xC5</div><div class="sel">R <b>'+r.R.toFixed(2)+"</b> mm｜s <b>"+r.s.toFixed(4)+"</b></div>")}else if(M.mode==="cont"){let r=Ue.find(o=>o.hkl.join()===M.tbG.join());s='<div class="t">對比：'+xp[M.ctype]+"（示意）</div><div>"+n+"</div><div>g = <b>"+ur(M.tbG)+"</b>｜s <b>"+(r?r.s.toFixed(4):"-")+'</b></div><div class="sel">'+(on.kind||"")+"</div>"}else if(M.mode==="eds")if(M.edsView==="stem"){let r=bh[M.stemDet];s='<div class="t">STEM：'+M.stemDet+"（示意）</div><div>接收角 <b>"+r.rng+"</b></div><div>"+n+'</div><div class="dim">角度放大 4 倍畫</div>'}else s='<div class="t">EDS 偵測器幾何（示意）</div><div>'+n+"</div>"+uo.map((r,o)=>'<div class="'+(r.frac>.99?"okc":r.frac>.01?"warnc":"bad")+'">D'+(o+1)+" ψ <b>"+r.psi.toFixed(1)+"\xB0</b>｜"+(r.frac>.99?"可見 100%":r.frac>.01?"可見 "+Math.round(r.frac*100)+"%" :"可見 0%")+"</div>").join("");else s='<div class="t">說明／出處</div>';i.innerHTML=s,M.mode==="eds"&&(dt("edstable").innerHTML="<tr><th>偵測器</th><th>取出角 ψ</th><th>幾何可見比例</th><th>原因</th></tr>"+uo.map((r,o)=>"<tr><td>D"+(o+1)+"</td><td>"+r.psi.toFixed(1)+"\xB0</td><td>"+Math.round(r.frac*100)+"%</td><td>"+(r.reason||"—")+"</td></tr>").join(""),dt("stemdesc").innerHTML="<b>"+M.stemDet+"</b>：接收角 "+bh[M.stemDet].rng+"（示意）。"+bh[M.stemDet].src+"。",dt("edsbox").style.display=M.edsView==="eds"?"":"none",dt("stembox").style.display=M.edsView==="stem"?"":"none"),M.mode==="diff"&&(dt("tbinfo").innerHTML="目前 "+ur(M.tbG)+"：θ<sub>B</sub> = <b>"+Hn(Ka(ja(...M.tbG),t)).toFixed(3)+"\xB0</b>（"+M.kV+" kV）"),M.mode==="cont"&&(dt("contkind").textContent=on.kind||""),dt("wedgerow").style.display=M.ctype==="flat"?"":"none"}var cn=dt("inset"),Tp=cn.getContext("2d"),pc=[],gM=()=>M.mode==="cont"||M.mode==="eds"&&M.edsView==="stem"?.75:1;function _M(){let e=v4Width(),n=Math.round(e*gM());cn.style.width=e+"px",cn.style.height=n+"px",dt("insetbox").style.width=e+10+"px";let s=Math.min(window.devicePixelRatio||1,2);if(cn.width!==Math.floor(e*s)||cn.height!==Math.floor(n*s)){cn.width=e*s;cn.height=n*s}else{Tp.setTransform(1,0,0,1,0,0);Tp.textAlign="start";Tp.textBaseline="alphabetic";Tp.globalAlpha=1;Tp.clearRect(0,0,cn.width,cn.height)}}function tp(){v4Peer();phoneFit();phoneSliders();let i=dt("mini"),t=(!phoneMedia.matches||(!phoneWide()&&dt('panel').classList.contains('closed')))&&_p()&&!M.insetBig&&!v4Focus()&&!V4.pin&&!V4.dual&&ci.clientHeight>dt("insetbox").offsetHeight+128;if(i.style.display=t?"block":"none",!t)return;let e=dt("insetbox"),n=window.innerWidth>=900,s=e.offsetTop+e.offsetHeight+6,r=Math.round(Qe(ci.clientHeight-s-40,70,n?170:112));i.style.width=r+"px",i.style.height=r+"px",i.style.top=e.offsetTop+e.offsetHeight+6+"px",ln()}function xM(i,t,e,n,{Rmax:s=42,labels:r=!0,record:o=!1}={}){let a=t/140,c=t/2,l=e/2,h=(t/2-4*a)/s;i.fillStyle="#05080e",i.fillRect(0,0,t,e),bands5(i,t,e,h),i.fillStyle="#ffffff",i.beginPath(),i.arc(c,l,4.5*a,0,7),i.fill();let u=[];for(let d of n)for(let f of d.spots){if(!f.allowed||f.R>s)continue;let g=Xn(f.I);if(g<=0)continue;let _=c+f.sx*h,m=l-f.sy*h;i.globalAlpha=.2+.8*g,i.fillStyle=color5(f)?"#55efe6":d.rgb,i.beginPath(),i.arc(_,m,(.8+2.8*g)*a,0,7),i.fill(),i.globalAlpha=1,o&&pc.push({x:_,y:m,hkl:f.hkl}),r&&d.labels&&Xh(f.hkl)&&g>.2&&u.push({p:f,x:_,y:m})}return u.sort((d,f)=>f.p.I-d.p.I).slice(0,M.insetBig?20:10).forEach(({p:d,x:f,y:g})=>co(i,d.hkl,f,g+7.5*a,6.5*a,"#cfe0ff")),{s:h,cx:c,cy:l,u:a}}var yM=Hh(140,140,11);function vM(){let i=M.oap,t=M.mtype;if(t==="single"){let e=ai.single;return{kind:"uniform",v:i==="bf"?e.bf:i==="df"?Qe(e.df*1.6,0,1):.86-.12*e.sum}}return t==="poly"?{kind:"grains",val:ai.polyVals.map(e=>i==="bf"?Qe(1-.6*e.sum,.08,1):i==="df"?Qe(e.df*1.3,0,1):.86-.15*e.sum)}:{kind:"amor",base:i==="df"?.07:i==="bf"?.86:.9,amp:i==="df"?.02:.03}}function MM(i,t,e){let n=Xv,s=document.createElement("canvas");s.width=n.W,s.height=n.H;let r=s.getContext("2d"),o=r.createImageData(n.W,n.H),a=vM(),c=a.val||[];for(let h=0;h<n.W*n.H;h++){let u=a.kind==="grains"?c[n.lab[h]]:a.kind==="uniform"?a.v:a.base+a.amp*yM[h];a.kind==="grains"&&n.edge[h]&&(u*=.55);let d=h%n.W,f=h/n.W|0,g=(d-n.W/2)**2+(f-n.H/2)**2<(n.W/2-2)**2,_=!M.sad||(d-n.W/2)**2+(f-n.H/2)**2<(n.W*v4Frac())**2;g?_||(u*=.25):u=0;let m=Math.round(255*Math.pow(Qe(u,0,1),.85));o.data[4*h]=m,o.data[4*h+1]=Math.round(m*.98),o.data[4*h+2]=Math.round(m*.92),o.data[4*h+3]=255}r.putImageData(o,0,0),i.imageSmoothingEnabled=!0,i.drawImage(s,0,0,t,e);let l=t/140;i.strokeStyle="#3f7f4f",i.lineWidth=2*l,i.beginPath(),i.arc(t/2,e/2,t/2-2,0,7),i.stroke(),M.sad&&(i.strokeStyle="#ffd24d",i.setLineDash([4*l,3*l]),i.beginPath(),i.arc(t/2,e/2,t*v4Frac(),0,7),i.stroke(),i.setLineDash([]))}var Ap=null;function Rp(i,t,e,{gMax:n=lp,labels:s=!0,bfp:r=!1}={}){let o=t/140,a=t/2,c=e/2,l=(t/2-3*o)/n,h={s:l,spots:[],rings:[],halo:[]},u=M.mtype;if(i.setTransform(1,0,0,1,0,0),i.fillStyle="#05080e",i.fillRect(0,0,t,e),r&&(i.strokeStyle="rgba(120,160,230,.6)",i.lineWidth=1.5*o,i.beginPath(),i.arc(a,c,t/2-1.5*o,0,7),i.stroke()),u==="amor")for(let d of kn){for(let f=-14;f<=14;f++){let g=d.g+d.w*f/7,_=d.I*Math.exp(-((f/7)**2)*1.8);g<=0||(i.strokeStyle="rgba(200,215,255,"+(.2*_).toFixed(3)+")",i.lineWidth=l*d.w/7*1.15,i.beginPath(),i.arc(a,c,g*l,0,7),i.stroke())}h.halo.push({g:d.g,px:d.g*l})}else if(u==="poly"&&!M.sad){let d=Yf({kV:M.kV,Lmm:M.L,gmax:n-.25}),f=Math.max(...d.map(g=>g.I));for(let g of d){let _=g.I/f;i.strokeStyle="rgba(255,220,150,"+(.25+.6*_).toFixed(3)+")",i.lineWidth=(.6+1.3*_)*o,i.beginPath(),i.arc(a,c,g.g*l,0,7),i.stroke(),h.rings.push({hkl:g.hkl,g:g.g,d:g.d,R:g.R,px:g.g*l})}s&&h.rings.slice(0,M.insetBig?6:3).forEach((g,_)=>co(i,g.hkl,a+g.px*Math.cos(-.5-.42*_),c+g.px*Math.sin(-.5-.42*_)-5*o,6*o,"#ffe9b0"))}if(u==="single"){let d=[];for(let f of Ue){if(!f.allowed)continue;let g=f.gLab[0],_=f.gLab[1];if(Math.hypot(g,_)>n-.3)continue;let m=Xn(f.I);if(m<=.02)continue;let p=a+g*l,y=c-_*l;i.globalAlpha=.2+.8*m,i.fillStyle="#ffd9a0",i.beginPath(),i.arc(p,y,(.8+2.6*m)*o,0,7),i.fill(),i.globalAlpha=1,h.spots.push({g:[g,_],hkl:f.hkl,b:m}),s&&Xh(f.hkl)&&m>.25&&d.push({p:f,x:p,y})}d.sort((f,g)=>g.p.I-f.p.I).slice(0,M.insetBig?16:8).forEach(({p:f,x:g,y:_})=>co(i,f.hkl,g,_+7*o,6*o,"#cfe0ff"))}if(u==="poly")for(let d of ai.poly||[]){if(M.sad&&!v4Included(d.grain))continue;let f=a+d.gx*l,g=c-d.gy*l;i.globalAlpha=.35+.65*d.I,i.fillStyle="#"+po(De[d.grain].hue,.65).getHexString(),i.beginPath(),i.arc(f,g,(1.2+2.2*d.I)*o,0,7),i.fill(),i.globalAlpha=1,h.spots.push({g:[d.gx,d.gy],grain:d.grain})}if(u==="poly"&&M.sad&&V4.few)v4Arcs(i,a,c,l,o);return i.fillStyle="#ffffff",i.beginPath(),i.arc(a,c,3.5*o,0,7),i.fill(),r||(Ap=h),{s:l,cx:a,cy:c,u:o,rec:h}}function bM(){let i=cn.width,t=cn.height,e=Tp.getImageData(0,0,i,t).data,n=0,s=0,r=0;for(let o=0;o<t;o++)for(let a=0;a<i;a++){if((a-i/2)**2+(o-t/2)**2>(i*.42)**2)continue;let c=e[(o*i+a)*4]/255;n++,s+=c,r+=c*c}return s/=n,{mean:s,sd:Math.sqrt(Math.max(0,r/n-s*s))}}function _e(){v4Controls();if(syncLab6())return;if(v4Focus()){v4FocusDraw();return}let i=M.mode==="eds"&&M.edsView==="stem",t=["mode","diff","cont"].includes(M.mode)||i;if(dt("insetbox").style.display=t?"block":"none",!t){tp();return}_M();let e=cn.width,n=cn.height,s=Tp;s.setTransform(1,0,0,1,0,0),s.clearRect(0,0,e,n);let r=e/140;if(pc=[],M.mode==="mode")if(M.mix>.5){let a=M.mtype;dt("insetcap").textContent=a==="single"?"螢幕：點陣（單晶）":a==="poly"?M.sad?(V4.few?"數顆晶粒 · 斷續環與散點":"單一晶粒 · 繞射點"):"螢幕：同心環（多晶）":"螢幕：漫射環（非晶）";let{s:c}=Rp(s,e,n,{}),l=Sp()*M.L;v4Mask(s,e,c);s.strokeStyle="#cfe0ff",s.lineWidth=1.2*r;let h=10/l*c;s.beginPath(),s.moveTo(6*r,n-7*r),s.lineTo(6*r+h,n-7*r),s.stroke(),s.fillStyle="#cfe0ff",s.font=7*r+"px "+Ci,s.textAlign="left",s.fillText("10 mm（L="+M.L+"）",6*r,n-10*r)}else dt("insetcap").textContent="螢幕：影像（"+{single:"單晶：整片一樣",poly:"多晶：晶粒明暗不同",amor:"非晶：幾乎沒有對比"}[M.mtype]+"）",MM(s,e,n);else if(M.mode==="diff"){dt("insetcap").textContent=diffCap5();let{s:o,u:a}=xM(s,e,n,[{spots:Ue,rgb:"#ffe7a8",labels:M.showIdx}],{Rmax:42,labels:M.showIdx,record:!0});if(M.sel){let l=pc.find(h=>h.hkl.join()===M.sel.join());l&&(s.strokeStyle="#ffd24d",s.lineWidth=1.5*a,s.beginPath(),s.arc(l.x,l.y,6*a,0,7),s.stroke(),co(s,l.p?l.p.hkl:M.sel,l.x,l.y-9*a,7*a,"#ffd24d"))}s.strokeStyle="#cfe0ff",s.lineWidth=1.2*r;let c=10*o;s.beginPath(),s.moveTo(6*r,n-7*r),s.lineTo(6*r+c,n-7*r),s.stroke(),s.fillStyle="#cfe0ff",s.font=7.5*r+"px "+Ci,s.textAlign="left",s.fillText("10 mm（L="+M.L+"）",6*r,n-12*r)}else if(M.mode==="cont")dt("insetcap").textContent="影像："+(on.kind||""),s.imageSmoothingEnabled=!0,s.drawImage(Wn,0,0,e,n),on.nIn!==void 0&&(on.nIn===0)&&(s.fillStyle="rgba(10,15,25,.75)",s.fillRect(0,n/2-11*r,e,22*r),s.fillStyle="#ffd24d",s.font="600 "+9*r+"px "+Ci,s.textAlign="center",s.fillText(on.nIn?"多束通過，對比可能減弱":"沒有電子通過光圈",e/2,n/2+3*r)),M.ctype!=="poly"&&M.ctype!=="amor"&&(s.fillStyle="rgba(10,15,25,.7)",s.fillRect(0,n-13*r,e,13*r),s.fillStyle="#cfe0ff",s.font=7.5*r+"px "+Ci,s.textAlign="left",s.fillText(M.ctype==="flat"&&M.wedge?"← 薄（楔形邊緣）":M.ctype==="bent"?"上下方向彎曲":"等厚",3*r,n-4*r),M.ctype==="flat"&&M.wedge&&(s.textAlign="right",s.fillText("厚 →",e-3*r,n-4*r)));else if(i){v4StemView(s,e,n)}tp()}cn.addEventListener("click",i=>{if(M.mode!=="diff")return;let t=cn.getBoundingClientRect(),e=cn.width/t.width,n=(i.clientX-t.left)*e,s=(i.clientY-t.top)*e,r=null,o=1e9;for(let a of pc){let c=Math.hypot(a.x-n,a.y-s);c<o&&(o=c,r=a)}r&&o<12*cn.width/140&&(M.sel=r.hkl,xs="",gr(),Ce(),_e())});dt("insetbig").addEventListener("click",()=>{M.insetBig=!M.insetBig,_e()});var Eh=new Ua,lc=null;pr.addEventListener("pointerdown",i=>{lc=[i.clientX,i.clientY]});pr.addEventListener("pointerup",i=>{if(!lc||Math.hypot(i.clientX-lc[0],i.clientY-lc[1])>6)return;let t=pr.getBoundingClientRect(),e=new nt((i.clientX-t.left)/t.width*2-1,-((i.clientY-t.top)/t.height)*2+1);if(Eh.setFromCamera(e,li),M.mode==="path"||M.mode==="mode"){let n=Eh.intersectObjects(hc.filter(s=>s.visible),!1)[0];n?Qh(n.object.userData.comp):(dt("pop").classList.remove("on"),v4ClearZoom())}else if(M.mode==="diff"){let n=Eh.intersectObject(Ln,!1)[0];n&&dc[n.instanceId]&&(M.sel=dc[n.instanceId].hkl,gr(),Ce(),_e())}});function Qh(i){let t=lo.find(e=>e.key===i);if(t){M.comp=i;if(M.mode==="path")v4Zoom(i,t.d);for(let e in ms)for(let n of ms[e])n.material.emissive&&n.material.emissive.set(e===i?5917200:0);dt("pop").innerHTML="<b>"+t.name+"</b><br>"+t.info,dt("pop").classList.add("on");for(let e of document.querySelectorAll("#complist button"))e.classList.toggle("on",e.dataset.c===i);ln()}}var Ac=(i,t)=>{for(let e of document.querySelectorAll(i))e.addEventListener("click",()=>{for(let n of document.querySelectorAll(i))n.classList.toggle("on",n===e);t(e)})};for(let i of document.querySelectorAll("#tabs button"))i.addEventListener("click",()=>$h(i.dataset.t));dt("complist").innerHTML=lo.map(i=>'<button data-c="'+i.key+'">'+i.name.replace(/（.*）/,"")+"</button>").join("");for(let i of document.querySelectorAll("#complist button"))i.addEventListener("click",()=>Qh(i.dataset.c));dt("b-img").addEventListener("click",()=>{M.mixTarget=0});dt("b-dif").addEventListener("click",()=>{M.mixTarget=1});Ac("#oapchips button",i=>{M.oap=i.dataset.o,_c(),Ui(),Ce(),_e()});function Cp(i){M.mtype=i;V4.few=false;for(let t of document.querySelectorAll("#mtchips button"))t.classList.toggle("on",t.dataset.m===i);dt("mzone").style.display=i==="single"?"":"none",dt("mtdesc").innerHTML=Pp[i],_c(),Ui(),Ce(),_e()}var Pp={amor:"<b>非晶</b>：原子沒有週期排列，只有「最近的鄰居大約多遠」比較固定。散射往四面八方<b>連續</b>分佈，後焦面和螢幕上是一兩圈<b>模糊的漫射環</b>（halo），沒有點。成像幾乎沒有對比。",single:"<b>單晶</b>：整塊試片晶面方向都一樣，每組晶面只往<b>一個固定方向</b>繞射。三個位置出來、同方向的光，在後焦面聚到<b>同一點</b> → 一整片<b>點陣</b>，跟螢幕上的繞射圖是同一組。成像整片均勻。",poly:"<b>多晶</b>：很多小晶粒，方位各不相同。每顆晶粒的同一組晶面（同一個 d）繞射角都一樣（2θ），只是方向繞著電子束轉到不同方位 → 所有晶粒合起來排成<b>圓錐</b>，落在後焦面就是<b>同心環</b>（Debye–Scherrer 環）。圖中只畫 7 顆晶粒的光線（彩色點），淡黃色環代表成千上萬顆晶粒的總和。成像是一顆一顆明暗不同的晶粒。"};for(let i of document.querySelectorAll("#mtchips button"))i.addEventListener("click",()=>Cp(i.dataset.m));dt("sadchk").addEventListener("change",i=>{M.sad=i.target.checked,V4.few=false,_c(),Ui(),Ce(),_e()});dt("alpha").addEventListener("input",i=>{M.alpha=+i.target.value,Ep()});dt("beta").addEventListener("input",i=>{M.beta=+i.target.value,Ep()});dt("b-zero").addEventListener("click",()=>{Ec(0,0)});function Lp(i){M.zone=i,M.tbG=np[i][0],M.sel=null,xs="";for(let t of document.querySelectorAll(".zchips button"))t.classList.toggle("on",t.dataset.z===i);tu(),Ec(0,0),M.mode==="cont"&&vs(0,0)}for(let i of document.querySelectorAll(".zchips button"))i.addEventListener("click",()=>Lp(i.dataset.z));Ac("#kvchips button",i=>{M.kV=+i.dataset.k,yc(),ys()});Ac("#vchips button",i=>{M.V=+i.dataset.v,xs="",yc(),ys()});dt("camL").addEventListener("input",i=>{M.L=+i.target.value,dt("v-camL").textContent=M.L+" mm",ys()});dt("thk").addEventListener("input",i=>{M.t=+i.target.value,dt("v-thk").textContent=M.t+" nm",ys()});for(let[i,t]of[["c-forb","showForb"],["c-rod","showRod"],["c-ew","showEwald"],["c-idx","showIdx"]])dt(i).addEventListener("change",e=>{M[t]=e.target.checked,xs="",yc(),ys()});function tu(){for(let i of["tbchips","tbchips2"]){let t=dt(i);t.innerHTML="";for(let e of np[M.zone]){let n=document.createElement("button");n.textContent="g = "+ur(e),n.classList.toggle("on",e.join()===M.tbG.join()),n.addEventListener("click",()=>{M.tbG=e,tu(),wp(e),M.mode==="cont"&&vs(0,0,1.2)}),t.appendChild(n)}}}dt("b-bf").addEventListener("click",()=>vs(0,0));dt("b-dfp").addEventListener("click",()=>wc(1));dt("b-dfm").addEventListener("click",()=>wc(-1));dt("apx").addEventListener("input",i=>vs(+i.target.value,M.ap.y));dt("apy").addEventListener("input",i=>vs(M.ap.x,+i.target.value));Ac("#archips button",i=>vs(M.ap.x,M.ap.y,+i.dataset.r));function eu(i){if(M.ctype!==i)Object.assign(M.ap,{x:0,y:0,r:1.2});M.ctype=i,(i==="flat"||i==="bent")&&(M.lastSc=i);let t=i==="flat"||i==="bent"?"single":i;for(let e of document.querySelectorAll("#ctchips button"))e.classList.toggle("on",e.dataset.c===t);for(let e of document.querySelectorAll("#scchips button"))e.classList.toggle("on",e.dataset.s===i);dt("scrow").style.display=t==="single"?"":"none",Mc(),_r(),Ce(),_e()}for(let i of document.querySelectorAll("#ctchips button"))i.addEventListener("click",()=>eu(i.dataset.c==="single"?M.lastSc:i.dataset.c));for(let i of document.querySelectorAll("#scchips button"))i.addEventListener("click",()=>eu(i.dataset.s));dt("c-wedge").addEventListener("change",i=>{M.wedge=i.target.checked,Mc(),_r(),Ce(),_e()});dt("c-post").addEventListener("change",i=>{M.post=i.target.checked,_o(),Ce(),_e()});function Ip(i){V4.pin=null;M.edsView=i;for(let t of document.querySelectorAll("#evchips button"))t.classList.toggle("on",t.dataset.v===i);_o(),Tc(),Ce(),_e()}for(let i of document.querySelectorAll("#evchips button"))i.addEventListener("click",()=>Ip(i.dataset.v));function Dp(i){M.stemDet=i;for(let t of document.querySelectorAll("#sdchips button"))t.classList.toggle("on",t.dataset.d===i);Kh(),_o(),Ce(),_e()}for(let i of document.querySelectorAll("#sdchips button"))i.addEventListener("click",()=>Dp(i.dataset.d));dt("b-reset").addEventListener("click",Tc);dt("b-bfpview").addEventListener("click",()=>{let i=cc.bfp;li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()});dt("handle").addEventListener("click",()=>{dt("panel").classList.toggle("closed"),setTimeout(nu,30)});function nu(){let i=pr.clientWidth,t=pr.clientHeight;if(!(!i||!t)){yn.setSize(i,t,!1),li.aspect=i/t,li.zoom=phoneMedia.matches&&M.mode==="diff"?Math.min(1,i/(1.72*t)):1,li.updateProjectionMatrix();for(let e of rp)e.resolution.set(i,t);_e(),ln()}}new ResizeObserver(nu).observe(ci);function Up(){let i=pr.clientWidth,t=pr.clientHeight;
+var bh={BF:{rng:"中心 <10 mrad",src:"透射束：重、厚、正在繞射的地方都變暗（跟 TEM 明場類似）"},DF2:{rng:"10–50 mrad，2 段",src:"偏繞射對比：晶粒的繞射束落到偵測器段上就亮；落在縫裡的方向收不到"},DF4:{rng:"10–50 mrad，4 段",src:"偏繞射對比：4 段涵蓋的方位比較完整，晶粒明暗跟著傾轉變"},HAADF:{rng:"50–200 mrad",src:"Z 對比：厚度與密度相近時，高 Z 通常較亮。厚度、傾角與通道效應也會影響強度"}};function _o(){vn.rotation.set(he(M.alpha),he(M.beta),0,"XYZ"),io.visible=M.post,hi(Uh);let i=M.edsView==="stem";go.visible=i,bc.visible=!i;for(let t of ec)t.l.visible=!i;ac.visible=!i,uo=vp.map(t=>{let e=Gf(t,M.alpha,M.beta),n=Wf(t,M.alpha,M.beta,{post:M.post});return{psi:e,frac:n.frac,reason:n.reason}}),uo.forEach((t,e)=>{let n=t.frac>.99?4906624:t.frac>.01?16436245:16281969;ec[e].face.material.color.set(n),ec[e].face.material.emissive.set(n).multiplyScalar(.25);let s=new A(...ec[e].d).multiplyScalar(rn.DIST);Uh.add(ps([new A(0,0,0),s],fs(n,t.frac>.01?2.4:1.6,i?.45:t.frac>.01?1:.6)))}),i&&mM(),ln()}function bp(){let t=M.scan%1,e=Math.floor(t*24),n=t*24%1;xr.position.set(-.9+1.8*n,.6-1.2*e/23,0)}var Sp=()=>os(M.kV);function Sc(){syncT7();dt("alpha").value=M.alpha,dt("beta").value=M.beta,dt("v-alpha").textContent=M.alpha.toFixed(2)+"\xB0",dt("v-beta").textContent=M.beta.toFixed(2)+"\xB0"}var Sh=!1;function Ep(){Sc(),Yh(),ln(),!Sh&&(Sh=!0,requestAnimationFrame(()=>{Sh=!1,ys()}))}function ys(){gr(),(M.mode==="mode"||M.mode==="path")&&(_c(),Ui()),M.mode==="cont"&&_r(),M.mode==="eds"&&_o(),Ce(),_e()}function Ec(i,t){M.alpha=Qe(+i,-hr.a,hr.a),M.beta=Qe(+t,-hr.b,hr.b),Sc(),Yh(),ys()}function wp(i){let t=kf({zone:M.zone,hkl:i,kV:M.kV,offDeg:6,aRange:hr.a,bRange:hr.b});return t.ok?(M.tbG=i,M.sel=i,Ec(t.alpha,t.beta),Qf("近似雙光束 · "+ur(i)+" 的 s = 0"),t):(Qf(t.reason||"超出試片座傾轉範圍"),t)}function vs(i,t,e){M.ap.x=Qe(i,-8,8),M.ap.y=Qe(t,-8,8),e&&(M.ap.r=e),dt("apx").value=M.ap.x,dt("apy").value=M.ap.y,dt("v-apx").textContent=M.ap.x.toFixed(2),dt("v-apy").textContent=M.ap.y.toFixed(2),_r(),Ce(),_e()}function wc(i=1){let t=Ue.find(e=>e.hkl.join()===M.tbG.join());t&&vs(i*t.gLab[0],i*t.gLab[1])}var $f=0;function Qf(i){let t=dt("flash");t.textContent=i,t.classList.add("on"),clearTimeout($f),$f=setTimeout(()=>t.classList.remove("on"),3e3)}var cc={path:{p:[27,2,53],t:[2.6,-1.5,0]},mode:{p:[9,1,25],t:[-1.2,-6,0]},bfp:{p:[1,.85,1.25],t:[0,-2.1,0]},diff:{p:[7.6,4.6,9.6],t:[0,.1,0]},cont:{p:[9.5,6.2,14.5],t:[0,1.2,0]},eds:{p:[21,25,30],t:[0,1,0]},stem:{p:[13,4.2,8],t:[.6,-1.2,0]}};function Tc(){v4ClearZoom();let i=M.mode==="eds"&&M.edsView==="stem"?cc.stem:cc[M.mode]||cc.path;li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()}function $h(i){requestAnimationFrame(nu);v4ClearZoom();v4Exit(i);M.mode=i;for(let e of document.querySelectorAll("#tabs button"))e.classList.toggle("on",e.dataset.t===i);for(let e of document.querySelectorAll("section"))e.classList.toggle("on",e.id==="s-"+i);let t=document.querySelector("#s-"+i+" .holder-slot");t&&t.appendChild(dt("holder")),Gn.col.visible=i==="path"||i==="mode",Gn.diff.visible=i==="diff",Gn.cont.visible=i==="cont",Gn.eds.visible=i==="eds",dt("stage").classList.toggle("helpmode",i==="help"),i==="path"&&(M.mix=M.mixTarget=0,Sc()),xs="",gr(),Yh(),i==="mode"&&_c(),(i==="path"||i==="mode")&&Ui(),i==="cont"&&_r(),i==="eds"&&(Kh(),_o()),dt("pop").classList.remove("on"),dt("flash").classList.remove("on"),Tc(),Ce(),_e(),dt("body").scrollTop=0}function Ce(){let i=dt("hud"),t=Sp(),e=zf(M.alpha,M.beta),n="雙傾｜α <b>"+M.alpha.toFixed(2)+"\xB0</b>｜β <b>"+M.beta.toFixed(2)+"\xB0</b>",s="";if(M.mode==="path")s='<div class="t">TEM 光路總覽（示意）</div><div>點元件看說明</div><div class="dim">光線角度放大很多倍</div>';else if(M.mode==="mode")s='<div class="t">'+(M.mix<.5?"成像模式":"繞射模式")+"（示意）</div><div>對焦在 <b>"+(M.mix<.5?"物鏡像面":"後焦面")+"</b>｜試片 <b>"+Qv[M.mtype]+"</b></div><div>"+n+"</div><div>物鏡光圈 <b>"+{off:"已退出",bf:"明場",df:"暗場"}[M.oap]+"</b>｜選區 <b>"+(M.sad?"有":"無")+"</b></div>";else if(M.mode==="diff"){let r=M.selSpot;s='<div class="t">繞射 Si '+$a[M.zone].name+"</div><div>"+M.kV+" kV → λ <b>"+(t*1e3).toFixed(3)+"</b> pm</div><div>L <b>"+M.L+"</b> mm｜λL <b>"+(t*M.L).toFixed(3)+"</b></div><div>"+n+"</div><div>偏離晶帶軸 <b>"+e.toFixed(2)+"\xB0</b></div>",r&&(s+='<div class="sel">'+ur(r.hkl)+"｜d <b>"+(r.d*10).toFixed(4)+'</b> \xC5</div><div class="sel">R <b>'+r.R.toFixed(2)+"</b> mm｜s <b>"+r.s.toFixed(4)+"</b></div>")}else if(M.mode==="cont"){let r=Ue.find(o=>o.hkl.join()===M.tbG.join());s='<div class="t">對比：'+xp[M.ctype]+"（示意）</div><div>"+n+"</div><div>g = <b>"+ur(M.tbG)+"</b>｜s <b>"+(r?r.s.toFixed(4):"-")+'</b></div><div class="sel">'+(on.kind||"")+"</div>"}else if(M.mode==="eds")if(M.edsView==="stem"){let r=bh[M.stemDet];s='<div class="t">STEM：'+M.stemDet+"（示意）</div><div>接收角 <b>"+r.rng+"</b></div><div>"+n+'</div><div class="dim">角度放大 4 倍畫</div>'}else s='<div class="t">EDS 偵測器幾何（示意）</div><div>'+n+"</div>"+uo.map((r,o)=>'<div class="'+(r.frac>.99?"okc":r.frac>.01?"warnc":"bad")+'">D'+(o+1)+" ψ <b>"+r.psi.toFixed(1)+"\xB0</b>｜"+(r.frac>.99?"可見 100%":r.frac>.01?"可見 "+Math.round(r.frac*100)+"%" :"可見 0%")+"</div>").join("");else s='<div class="t">說明／出處</div>';i.innerHTML=s,M.mode==="eds"&&(dt("edstable").innerHTML="<tr><th>偵測器</th><th>取出角 ψ</th><th>幾何可見比例</th><th>原因</th></tr>"+uo.map((r,o)=>"<tr><td>D"+(o+1)+"</td><td>"+r.psi.toFixed(1)+"\xB0</td><td>"+Math.round(r.frac*100)+"%</td><td>"+(r.reason||"—")+"</td></tr>").join(""),dt("stemdesc").innerHTML="<b>"+M.stemDet+"</b>：接收角 "+bh[M.stemDet].rng+"（示意）。"+bh[M.stemDet].src+"。",dt("edsbox").style.display=M.edsView==="eds"?"":"none",dt("stembox").style.display=M.edsView==="stem"?"":"none"),M.mode==="diff"&&(dt("tbinfo").innerHTML="目前 "+ur(M.tbG)+"：θ<sub>B</sub> = <b>"+Hn(Ka(ja(...M.tbG),t)).toFixed(3)+"\xB0</b>（"+M.kV+" kV）"),M.mode==="cont"&&(dt("contkind").textContent=on.kind||""),dt("wedgerow").style.display=M.ctype==="flat"?"":"none"}var cn=dt("inset"),Tp=cn.getContext("2d"),pc=[],gM=()=>M.mode==="cont"||M.mode==="eds"&&M.edsView==="stem"?.75:1;function _M(){let e=v4Width(),n=Math.round(e*gM());cn.style.width=e+"px",cn.style.height=n+"px",dt("insetbox").style.width=e+10+"px";let s=Math.min(window.devicePixelRatio||1,2);if(cn.width!==Math.floor(e*s)||cn.height!==Math.floor(n*s)){cn.width=e*s;cn.height=n*s}else{Tp.setTransform(1,0,0,1,0,0);Tp.textAlign="start";Tp.textBaseline="alphabetic";Tp.globalAlpha=1;Tp.clearRect(0,0,cn.width,cn.height)}}function tp(){v4Peer();phoneFit();phoneSliders();let i=dt("mini"),t=(!phoneMedia.matches||(!phoneWide()&&dt('panel').classList.contains('closed')))&&_p()&&!M.insetBig&&!v4Focus()&&!V4.pin&&!V4.dual&&ci.clientHeight>dt("insetbox").offsetHeight+128;if(i.style.display=t?"block":"none",!t)return;let e=dt("insetbox"),n=window.innerWidth>=900,s=e.offsetTop+e.offsetHeight+6,r=Math.round(Qe(ci.clientHeight-s-40,70,n?170:112));i.style.width=r+"px",i.style.height=r+"px",i.style.top=e.offsetTop+e.offsetHeight+6+"px",ln()}function xM(i,t,e,n,{Rmax:s=42,labels:r=!0,record:o=!1}={}){let a=t/140,c=t/2,l=e/2,h=(t/2-4*a)/s;i.fillStyle="#05080e",i.fillRect(0,0,t,e),bands5(i,t,e,h),i.fillStyle="#ffffff",i.beginPath(),i.arc(c,l,4.5*a,0,7),i.fill();let u=[];for(let d of n)for(let f of d.spots){if(!f.allowed||f.R>s)continue;let g=Xn(f.I);if(g<=0)continue;let _=c+f.sx*h,m=l-f.sy*h;i.globalAlpha=.2+.8*g,i.fillStyle=color5(f)?"#55efe6":d.rgb,i.beginPath(),i.arc(_,m,(.8+2.8*g)*a,0,7),i.fill(),i.globalAlpha=1,o&&pc.push({x:_,y:m,hkl:f.hkl}),r&&d.labels&&Xh(f.hkl)&&g>.2&&u.push({p:f,x:_,y:m})}return u.sort((d,f)=>f.p.I-d.p.I).slice(0,M.insetBig?20:10).forEach(({p:d,x:f,y:g})=>co(i,d.hkl,f,g+7.5*a,6.5*a,"#cfe0ff")),{s:h,cx:c,cy:l,u:a}}var yM=Hh(140,140,11);function vM(){let i=M.oap,t=M.mtype;if(t==="single"){let e=ai.single;return{kind:"uniform",v:i==="bf"?e.bf:i==="df"?Qe(e.df*1.6,0,1):.86-.12*e.sum}}return t==="poly"?{kind:"grains",val:ai.polyVals.map(e=>i==="bf"?Qe(1-.6*e.sum,.08,1):i==="df"?Qe(e.df*1.3,0,1):.86-.15*e.sum)}:{kind:"amor",base:i==="df"?.07:i==="bf"?.86:.9,amp:i==="df"?.02:.03}}function MM(i,t,e){let n=Xv,s=document.createElement("canvas");s.width=n.W,s.height=n.H;let r=s.getContext("2d"),o=r.createImageData(n.W,n.H),a=vM(),c=a.val||[];for(let h=0;h<n.W*n.H;h++){let u=a.kind==="grains"?c[n.lab[h]]:a.kind==="uniform"?a.v:a.base+a.amp*yM[h];a.kind==="grains"&&n.edge[h]&&(u*=.55);let d=h%n.W,f=h/n.W|0,g=(d-n.W/2)**2+(f-n.H/2)**2<(n.W/2-2)**2,_=!M.sad||(d-n.W/2)**2+(f-n.H/2)**2<(n.W*v4Frac())**2;g?_||(u*=.25):u=0;let m=Math.round(255*Math.pow(Qe(u,0,1),.85));o.data[4*h]=m,o.data[4*h+1]=Math.round(m*.98),o.data[4*h+2]=Math.round(m*.92),o.data[4*h+3]=255}r.putImageData(o,0,0),i.imageSmoothingEnabled=!0,i.drawImage(s,0,0,t,e);let l=t/140;i.strokeStyle="#3f7f4f",i.lineWidth=2*l,i.beginPath(),i.arc(t/2,e/2,t/2-2,0,7),i.stroke(),M.sad&&(i.strokeStyle="#ffd24d",i.setLineDash([4*l,3*l]),i.beginPath(),i.arc(t/2,e/2,t*v4Frac(),0,7),i.stroke(),i.setLineDash([]))}var Ap=null;function Rp(i,t,e,{gMax:n=lp,labels:s=!0,bfp:r=!1}={}){let o=t/140,a=t/2,c=e/2,l=(t/2-3*o)/n,h={s:l,spots:[],rings:[],halo:[]},u=M.mtype;if(i.setTransform(1,0,0,1,0,0),i.fillStyle="#05080e",i.fillRect(0,0,t,e),r&&(i.strokeStyle="rgba(120,160,230,.6)",i.lineWidth=1.5*o,i.beginPath(),i.arc(a,c,t/2-1.5*o,0,7),i.stroke()),u==="amor")for(let d of kn){for(let f=-14;f<=14;f++){let g=d.g+d.w*f/7,_=d.I*Math.exp(-((f/7)**2)*1.8);g<=0||(i.strokeStyle="rgba(200,215,255,"+(.2*_).toFixed(3)+")",i.lineWidth=l*d.w/7*1.15,i.beginPath(),i.arc(a,c,g*l,0,7),i.stroke())}h.halo.push({g:d.g,px:d.g*l})}else if(u==="poly"&&!M.sad){let d=Yf({kV:M.kV,Lmm:M.L,gmax:n-.25}),f=Math.max(...d.map(g=>g.I));for(let g of d){let _=g.I/f;i.strokeStyle="rgba(255,220,150,"+(.25+.6*_).toFixed(3)+")",i.lineWidth=(.6+1.3*_)*o,i.beginPath(),i.arc(a,c,g.g*l,0,7),i.stroke(),h.rings.push({hkl:g.hkl,g:g.g,d:g.d,R:g.R,px:g.g*l})}s&&h.rings.slice(0,M.insetBig?6:3).forEach((g,_)=>co(i,g.hkl,a+g.px*Math.cos(-.5-.42*_),c+g.px*Math.sin(-.5-.42*_)-5*o,6*o,"#ffe9b0"))}if(u==="single"){let d=[];for(let f of Ue){if(!f.allowed)continue;let g=f.gLab[0],_=f.gLab[1];if(Math.hypot(g,_)>n-.3)continue;let m=Xn(f.I);if(m<=.02)continue;let p=a+g*l,y=c-_*l;i.globalAlpha=.2+.8*m,i.fillStyle="#ffd9a0",i.beginPath(),i.arc(p,y,(.8+2.6*m)*o,0,7),i.fill(),i.globalAlpha=1,h.spots.push({g:[g,_],hkl:f.hkl,b:m}),s&&Xh(f.hkl)&&m>.25&&d.push({p:f,x:p,y})}d.sort((f,g)=>g.p.I-f.p.I).slice(0,M.insetBig?16:8).forEach(({p:f,x:g,y:_})=>co(i,f.hkl,g,_+7*o,6*o,"#cfe0ff"))}if(u==="poly")for(let d of ai.poly||[]){if(M.sad&&!v4Included(d.grain))continue;let f=a+d.gx*l,g=c-d.gy*l;i.globalAlpha=.35+.65*d.I,i.fillStyle="#"+po(De[d.grain].hue,.65).getHexString(),i.beginPath(),i.arc(f,g,(1.2+2.2*d.I)*o,0,7),i.fill(),i.globalAlpha=1,h.spots.push({g:[d.gx,d.gy],grain:d.grain})}if(u==="poly"&&M.sad&&V4.few)v4Arcs(i,a,c,l,o);return i.fillStyle="#ffffff",i.beginPath(),i.arc(a,c,3.5*o,0,7),i.fill(),r||(Ap=h),{s:l,cx:a,cy:c,u:o,rec:h}}function bM(){let i=cn.width,t=cn.height,e=Tp.getImageData(0,0,i,t).data,n=0,s=0,r=0;for(let o=0;o<t;o++)for(let a=0;a<i;a++){if((a-i/2)**2+(o-t/2)**2>(i*.42)**2)continue;let c=e[(o*i+a)*4]/255;n++,s+=c,r+=c*c}return s/=n,{mean:s,sd:Math.sqrt(Math.max(0,r/n-s*s))}}function _e(){v4Controls();if(syncLab6())return;if(v4Focus()){v4FocusDraw();return}let i=M.mode==="eds"&&M.edsView==="stem",t=["mode","diff","cont"].includes(M.mode)||i;if(dt("insetbox").style.display=t?"block":"none",!t){tp();return}_M();let e=cn.width,n=cn.height,s=Tp;s.setTransform(1,0,0,1,0,0),s.clearRect(0,0,e,n);let r=e/140;if(pc=[],M.mode==="mode")if(M.mix>.5){let a=M.mtype;dt("insetcap").textContent=a==="single"?"螢幕：點陣（單晶）":a==="poly"?M.sad?(V4.few?"數顆晶粒 · 斷續環與散點":"單一晶粒 · 繞射點"):"螢幕：同心環（多晶）":"螢幕：漫射環（非晶）";let{s:c}=Rp(s,e,n,{}),l=Sp()*M.L;v4Mask(s,e,c);s.strokeStyle="#cfe0ff",s.lineWidth=1.2*r;let h=10/l*c;s.beginPath(),s.moveTo(6*r,n-7*r),s.lineTo(6*r+h,n-7*r),s.stroke(),s.fillStyle="#cfe0ff",s.font=7*r+"px "+Ci,s.textAlign="left",s.fillText("10 mm（L="+M.L+"）",6*r,n-10*r)}else dt("insetcap").textContent="螢幕：影像（"+{single:"單晶：整片一樣",poly:"多晶：晶粒明暗不同",amor:"非晶：幾乎沒有對比"}[M.mtype]+"）",MM(s,e,n);else if(M.mode==="diff"){dt("insetcap").textContent=diffCap5();let{s:o,u:a}=xM(s,e,n,[{spots:Ue,rgb:"#ffe7a8",labels:M.showIdx}],{Rmax:42,labels:M.showIdx,record:!0});if(M.sel){let l=pc.find(h=>h.hkl.join()===M.sel.join());l&&(s.strokeStyle="#ffd24d",s.lineWidth=1.5*a,s.beginPath(),s.arc(l.x,l.y,6*a,0,7),s.stroke(),co(s,l.p?l.p.hkl:M.sel,l.x,l.y-9*a,7*a,"#ffd24d"))}s.strokeStyle="#cfe0ff",s.lineWidth=1.2*r;let c=10*o;s.beginPath(),s.moveTo(6*r,n-7*r),s.lineTo(6*r+c,n-7*r),s.stroke(),s.fillStyle="#cfe0ff",s.font=7.5*r+"px "+Ci,s.textAlign="left",s.fillText("10 mm（L="+M.L+"）",6*r,n-12*r)}else if(M.mode==="cont")dt("insetcap").textContent="影像："+(on.kind||""),s.imageSmoothingEnabled=!0,s.drawImage(Wn,0,0,e,n),on.nIn!==void 0&&(on.nIn===0)&&(s.fillStyle="rgba(10,15,25,.75)",s.fillRect(0,n/2-11*r,e,22*r),s.fillStyle="#ffd24d",s.font="600 "+9*r+"px "+Ci,s.textAlign="center",s.fillText(on.nIn?"多束通過，對比可能減弱":"沒有電子通過光圈",e/2,n/2+3*r)),M.ctype!=="poly"&&M.ctype!=="amor"&&(s.fillStyle="rgba(10,15,25,.7)",s.fillRect(0,n-13*r,e,13*r),s.fillStyle="#cfe0ff",s.font=7.5*r+"px "+Ci,s.textAlign="left",s.fillText(M.ctype==="flat"&&M.wedge?"← 薄（楔形邊緣）":M.ctype==="bent"?"上下方向彎曲":"等厚",3*r,n-4*r),M.ctype==="flat"&&M.wedge&&(s.textAlign="right",s.fillText("厚 →",e-3*r,n-4*r)));else if(i){v4StemView(s,e,n)}tp()}cn.addEventListener("click",i=>{if(M.mode!=="diff")return;let t=cn.getBoundingClientRect(),e=cn.width/t.width,n=(i.clientX-t.left)*e,s=(i.clientY-t.top)*e,r=null,o=1e9;for(let a of pc){let c=Math.hypot(a.x-n,a.y-s);c<o&&(o=c,r=a)}r&&o<12*cn.width/140&&(M.sel=r.hkl,xs="",gr(),Ce(),_e())});dt("insetbig").addEventListener("click",()=>{M.insetBig=!M.insetBig,_e()});var Eh=new Ua,lc=null;pr.addEventListener("pointerdown",i=>{lc=[i.clientX,i.clientY]});pr.addEventListener("pointerup",i=>{if(!lc||Math.hypot(i.clientX-lc[0],i.clientY-lc[1])>6)return;let t=pr.getBoundingClientRect(),e=new nt((i.clientX-t.left)/t.width*2-1,-((i.clientY-t.top)/t.height)*2+1);if(Eh.setFromCamera(e,li),M.mode==="path"||M.mode==="mode"){let n=Eh.intersectObjects(hc.filter(s=>s.visible),!1)[0];n?Qh(n.object.userData.comp):(dt("pop").classList.remove("on"),v4ClearZoom())}else if(M.mode==="diff"){let n=Eh.intersectObject(Ln,!1)[0];n&&dc[n.instanceId]&&(M.sel=dc[n.instanceId].hkl,gr(),Ce(),_e())}});function Qh(i){let t=lo.find(e=>e.key===i);if(t){M.comp=i;if(M.mode==="path")v4Zoom(i,t.d);for(let e in ms)for(let n of ms[e])n.material.emissive&&n.material.emissive.set(e===i?5917200:0);dt("pop").innerHTML="<b>"+t.name+"</b><br>"+t.info,dt("pop").classList.add("on");for(let e of document.querySelectorAll("#complist button"))e.classList.toggle("on",e.dataset.c===i);ln()}}var Ac=(i,t)=>{for(let e of document.querySelectorAll(i))e.addEventListener("click",()=>{for(let n of document.querySelectorAll(i))n.classList.toggle("on",n===e);t(e)})};for(let i of document.querySelectorAll("#tabs button"))i.addEventListener("click",()=>$h(i.dataset.t));dt("complist").innerHTML=lo.map(i=>'<button data-c="'+i.key+'">'+i.name.replace(/（.*）/,"")+"</button>").join("");for(let i of document.querySelectorAll("#complist button"))i.addEventListener("click",()=>Qh(i.dataset.c));dt("b-img").addEventListener("click",()=>{M.mixTarget=0});dt("b-dif").addEventListener("click",()=>{M.mixTarget=1});Ac("#oapchips button",i=>{M.oap=i.dataset.o,_c(),Ui(),Ce(),_e()});function Cp(i){M.mtype=i;V4.few=false;for(let t of document.querySelectorAll("#mtchips button"))t.classList.toggle("on",t.dataset.m===i);dt("mzone").style.display=i==="single"?"":"none",dt("mtdesc").innerHTML=Pp[i],_c(),Ui(),Ce(),_e()}var Pp={amor:"<b>非晶</b>：原子沒有週期排列，只有「最近的鄰居大約多遠」比較固定。散射往四面八方<b>連續</b>分佈，後焦面和螢幕上是一兩圈<b>模糊的漫射環</b>（halo），沒有點。成像幾乎沒有對比。",single:"<b>單晶</b>：整塊試片晶面方向都一樣，每組晶面只往<b>一個固定方向</b>繞射。三個位置出來、同方向的光，在後焦面聚到<b>同一點</b> → 一整片<b>點陣</b>，跟螢幕上的繞射圖是同一組。成像整片均勻。",poly:"<b>多晶</b>：很多小晶粒，方位各不相同。每顆晶粒的同一組晶面（同一個 d）繞射角都一樣（2θ），只是方向繞著電子束轉到不同方位 → 所有晶粒合起來排成<b>圓錐</b>，落在後焦面就是<b>同心環</b>（Debye–Scherrer 環）。圖中只畫 7 顆晶粒的光線（彩色點），淡黃色環代表成千上萬顆晶粒的總和。成像是一顆一顆明暗不同的晶粒。"};for(let i of document.querySelectorAll("#mtchips button"))i.addEventListener("click",()=>Cp(i.dataset.m));dt("sadchk").addEventListener("change",i=>{M.sad=i.target.checked,V4.few=false,_c(),Ui(),Ce(),_e()});dt("alpha").addEventListener("input",i=>{M.alpha=+i.target.value,Ep()});dt("beta").addEventListener("input",i=>{M.beta=+i.target.value,Ep()});dt("b-zero").addEventListener("click",()=>{Ec(0,0)});function Lp(i){M.zone=i,M.tbG=np[i][0],M.sel=null,xs="";for(let t of document.querySelectorAll(".zchips button"))t.classList.toggle("on",t.dataset.z===i);tu(),Ec(0,0),M.mode==="cont"&&vs(0,0)}for(let i of document.querySelectorAll(".zchips button"))i.addEventListener("click",()=>Lp(i.dataset.z));Ac("#kvchips button",i=>{M.kV=+i.dataset.k,yc(),ys()});Ac("#vchips button",i=>{M.V=+i.dataset.v,xs="",yc(),ys()});dt("camL").addEventListener("input",i=>{M.L=+i.target.value,dt("v-camL").textContent=M.L+" mm",ys()});dt("thk").addEventListener("input",i=>{M.t=+i.target.value,dt("v-thk").textContent=M.t+" nm",ys()});for(let[i,t]of[["c-forb","showForb"],["c-rod","showRod"],["c-ew","showEwald"],["c-idx","showIdx"]])dt(i).addEventListener("change",e=>{M[t]=e.target.checked,xs="",yc(),ys()});function tu(){for(let i of["tbchips","tbchips2"]){let t=dt(i);t.innerHTML="";for(let e of np[M.zone]){let n=document.createElement("button");n.textContent="g = "+ur(e),n.classList.toggle("on",e.join()===M.tbG.join()),n.addEventListener("click",()=>{M.tbG=e,tu(),wp(e),M.mode==="cont"&&vs(0,0,1.2)}),t.appendChild(n)}}}dt("b-bf").addEventListener("click",()=>vs(0,0));dt("b-dfp").addEventListener("click",()=>wc(1));dt("b-dfm").addEventListener("click",()=>wc(-1));dt("apx").addEventListener("input",i=>vs(+i.target.value,M.ap.y));dt("apy").addEventListener("input",i=>vs(M.ap.x,+i.target.value));Ac("#archips button",i=>vs(M.ap.x,M.ap.y,+i.dataset.r));function eu(i){if(M.ctype!==i)Object.assign(M.ap,{x:0,y:0,r:1.2});M.ctype=i,(i==="flat"||i==="bent")&&(M.lastSc=i);let t=i==="flat"||i==="bent"?"single":i;for(let e of document.querySelectorAll("#ctchips button"))e.classList.toggle("on",e.dataset.c===t);for(let e of document.querySelectorAll("#scchips button"))e.classList.toggle("on",e.dataset.s===i);dt("scrow").style.display=t==="single"?"":"none",Mc(),_r(),Ce(),_e()}for(let i of document.querySelectorAll("#ctchips button"))i.addEventListener("click",()=>eu(i.dataset.c==="single"?M.lastSc:i.dataset.c));for(let i of document.querySelectorAll("#scchips button"))i.addEventListener("click",()=>eu(i.dataset.s));dt("c-wedge").addEventListener("change",i=>{M.wedge=i.target.checked,Mc(),_r(),Ce(),_e()});dt("c-post").addEventListener("change",i=>{M.post=i.target.checked,_o(),Ce(),_e()});function Ip(i){V4.pin=null;M.edsView=i;for(let t of document.querySelectorAll("#evchips button"))t.classList.toggle("on",t.dataset.v===i);_o(),Tc(),Ce(),_e()}for(let i of document.querySelectorAll("#evchips button"))i.addEventListener("click",()=>Ip(i.dataset.v));function Dp(i){M.stemDet=i;for(let t of document.querySelectorAll("#sdchips button"))t.classList.toggle("on",t.dataset.d===i);Kh(),_o(),Ce(),_e()}for(let i of document.querySelectorAll("#sdchips button"))i.addEventListener("click",()=>Dp(i.dataset.d));dt("b-reset").addEventListener("click",Tc);dt("b-bfpview").addEventListener("click",()=>{let i=cc.bfp;li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()});dt("handle").addEventListener("click",()=>{dt("panel").classList.toggle("closed"),setTimeout(nu,30)});function nu(){let i=pr.clientWidth,t=pr.clientHeight;if(!(!i||!t)){yn.setSize(i,t,!1),li.aspect=i/t,li.zoom=phoneMedia.matches&&M.mode==="diff"?Math.min(1,i/(1.72*t)):1,li.updateProjectionMatrix();for(let e of rp)e.resolution.set(i,t);_e(),ln()}}new ResizeObserver(nu).observe(ci);function Up(){let i=pr.clientWidth,t=pr.clientHeight;
  if(i&&t)mr.traverseVisible(b=>{if(!b.isSprite)return;
  const orig=b.userData.phoneSize??=b.scale.clone();
  let factor=phoneMedia.matches?Math.min(1.65,Math.max(1,345/t)):1;
@@ -4742,11 +4843,11 @@ function v4Controls(){if(phoneMedia.matches&&(V4.pin||V4.dual))M.insetBig=false;
   for(let id of ['b-bf','fastBF'])v4Active(id,bf);
   for(let id of ['b-dfp','fastDF'])v4Active(id,plus);
   v4Active('b-dfm',minus);
-  dt('b-dfm').hidden=am;dt('b-dfp').textContent=am?'暗場（漫射環）':'暗場（+g）';
+  dt('b-dfm').hidden=am;dt('b-dfp').textContent=am?'暗場 · 環':'暗場 +g';
   dt('tbchips2').hidden=dt('tbchips2').previousElementSibling.hidden=am;
   dt('tbchips2').previousElementSibling.textContent=poly?'1. 以中央晶粒為參考，選 g':'1. 先傾到雙光束（選 g）';
   for(let axis of ['x','y']){dt('ap'+axis).value=p[axis];dt('v-ap'+axis).textContent=p[axis].toFixed(2)}
-  v4Select('#archips button',b=>!M.out5&&Number(b.dataset.r)===p.r);contour5();
+  v4Select('#archips button',b=>!M.out5&&Number(b.dataset.r)===p.r);contour5();drawA7();
   if(am){let gLine=dt('hud').children[2];if(gLine)gLine.style.display='none'}
  }
  if(stem){v4Active('thick4',V4.step);dt('scan4').textContent=V4.paused?'繼續掃描':'暫停掃描'}
@@ -4762,7 +4863,7 @@ function v4Controls(){if(phoneMedia.matches&&(V4.pin||V4.dual))M.insetBig=false;
 function v4Reset(){
  let m=M.mode;
  V4.dual=false;V4.pin=null;M.insetBig=false;
- dt('body').scrollTop=0;dt('holder').classList.remove('expanded');
+ dt('body').scrollTop=0;dt('holder').classList.remove('expanded');selectT7('tilt');
  dt('pop').classList.remove('on');dt('flash').classList.remove('on');
  document.querySelectorAll('.on details[open]').forEach(d=>d.open=false);
  if(m==='mode'||m==='diff'||m==='cont'||m==='eds'){
@@ -4808,7 +4909,7 @@ function v4Init(){
  bar.insertAdjacentHTML('beforeend','<button class="tiltInfo" id="tiltInfo">傾角說明</button><div id="quick4"><button id="fastBF">明場</button><button id="fastDF">暗場</button></div>');
  dt('tiltInfo').onclick=()=>dt('holder').classList.toggle('expanded');
  dt('fastBF').onclick=()=>dt('b-bf').click();dt('fastDF').onclick=()=>dt('b-dfp').click();
- dt('b-dfp').addEventListener('click',e=>{if(M.ctype==='amor'){e.stopImmediatePropagation();vs(kn[0].g,0,1.2)}},true);
+ dt('b-dfp').addEventListener('click',e=>{if(M.ctype==='amor'){e.stopImmediatePropagation();M.out5=false;vs(kn[0].g,0,M.ap.r)}},true);
  dt('sadchk').closest('.tg').insertAdjacentHTML('beforeend','<div class="chips" id="modeArea"><button data-area="all">全區</button><button data-area="few">數顆晶粒</button><button data-area="one">單一晶粒</button></div>');
  for(let b of document.querySelectorAll('#modeArea button'))b.onclick=()=>{V4.few=b.dataset.area==='few';M.sad=b.dataset.area!=='all';_c();Ui();Ce();_e()};
  dt('dual4').onclick=()=>{V4.pin=null;V4.dual=!V4.dual;_e()};
@@ -5000,7 +5101,7 @@ function phoneFit(){
 function phoneInit(){
  let holder=dt('holder'),panel=dt('panel'),handle=dt('handle');
  let step=document.createElement('button');step.id='phoneStep';
- function refresh(){let coarse=holder.classList.contains('coarse');step.innerHTML='步進 <strong>'+(coarse?'1°':'0.1°')+'</strong>';step.setAttribute('aria-pressed',coarse)}
+ function refresh(){let coarse=holder.classList.contains('coarse');step.innerHTML='步進 <strong>'+(coarse?'1°':'0.1°')+'</strong>';step.setAttribute('aria-pressed',coarse);syncT7()}
  step.onclick=()=>{holder.classList.toggle('coarse');refresh()};refresh();
  dt('b-zero').before(step);
  dt('restore4').addEventListener('click',()=>{holder.classList.remove('coarse');refresh()});
@@ -5318,7 +5419,129 @@ left6.onpointermove=e=>{if(left6.hasPointerCapture(e.pointerId))pointer6(e)};
 dt('right6').onclick=e=>{if(!isN6()&&!u6.kind){let y=(e.offsetY-27)/(e.currentTarget.clientHeight-54);u6.area=y<.26?2:y<.63?1:0;draw6()}};
 new ResizeObserver(draw6).observe(lab6);
 
-v4Init();phoneInit();tu();yc();Mc();Kh();gr();Sc();dt("mtdesc").innerHTML=Pp.single;$h("path");nu();Np();setTimeout(()=>{dt("hint").style.opacity=0},4e3);window.__tem={ready:!0,state:M,setMode:$h,setTilt:Ec,render:Up,resetView:Tc,doTwoBeam:wp,setAp:vs,apToG:wc,setZone:Lp,setCtype:eu,setEdsView:Ip,setStemDet:Dp,setMtype:Cp,setKV:i=>document.querySelector('#kvchips button[data-k="'+i+'"]').click(),setImgMode:i=>{M.mixTarget=M.mix=i==="diff"?1:0,Ui(),Ce(),_e()},setOap:i=>document.querySelector('#oapchips button[data-o="'+i+'"]').click(),setSad:i=>{dt("sadchk").checked=i,M.sad=i,_c(),Ui(),Ce(),_e()},setWedge:i=>{dt("c-wedge").checked=i,M.wedge=i,Mc(),_r(),Ce(),_e()},showComp:Qh,select:i=>{M.sel=i,gr(),Ce(),_e()},setInsetBig:i=>{M.insetBig=i,_e()},setScan:i=>{M.scan=i,bp(),_e()},info:()=>({spots:Ue.filter(i=>i.allowed&&i.zolz&&i.I>.001).map(i=>({hkl:i.hkl,R:i.R,I:i.I,s:i.s})),colHits:ro,contInfo:{...on,inAp:(on.inAp||[]).map(i=>i.hkl)},edsInfo:uo}),debug:()=>({colSpec:[gs.rotation.x,gs.rotation.y],foil:[_s.rotation.x,_s.rotation.y],mini:[Ii.rotation.x,fr.rotation.y],eds:[vn.rotation.x,vn.rotation.y],visSpots:Ue.filter(i=>i.allowed&&Xn(i.I)>0).length,maxR:Math.max(...Ue.filter(i=>i.allowed&&Xn(i.I)>.05).map(i=>i.R)),latCount:Ln.count,labels:oo.children.length,imgStats:hM(),grainVals:on.grainVals,modeGrainSum:(ai.grains||[]).map(i=>i.sum),stem:{det:M.stemDet,rings:Object.fromEntries(Object.entries(Vn).map(([i,t])=>[i,t.map(e=>[e.geometry.parameters.innerRadius,e.geometry.parameters.outerRadius,Hn(e.geometry.parameters.thetaStart),Hn(e.geometry.parameters.thetaLength)])])),mean:Ai.raw?Array.from(Ai.raw).reduce((i,t)=>i+t,0)/Ai.raw.length/Ai.mx:0,raw:Ai.raw?Array.from(Ai.raw.filter((i,t)=>t%7===0)):[],mx:Ai.mx},stemR:[10,50,200].map(oi),mode3:{mtype:M.mtype,bfp:Ih.map(i=>({g:i.g,p:i.p,kind:i.kind,src:i.src})),hits:ro,rec:Ap,inset:M.mode==="mode"?bM():null,rays:Ri.children.length,discR:up,BFS:us},holderChips:!!document.getElementById("hchips"),perf:{...Oh},miniShown:dt("mini").style.display!=="none"})};})();
+function selectT7(mode){
+ dt('workT7').dataset.show=mode;
+ for(const b of document.querySelectorAll('[data-work7]'))b.setAttribute('aria-pressed',b.dataset.work7===mode)
+}
+function makeT7(){
+ const holder=dt('holder'),box=dt('contrastBox'),slot=box.querySelector('.holder-slot');
+ const deck=document.createElement('div');deck.className='deckT7';holder.prepend(deck);
+ for(const [axis,letter,name] of [['alpha','α','繞試片桿'],['beta','β','垂直試片桿']]){
+  const row=dt(axis).parentElement;
+  row.className='axisT7';deck.append(row);
+  const input=dt(axis),val=dt('v-'+axis);
+  row.innerHTML='<div class="headT7"><label for="'+axis+'"><strong>'+letter+'</strong>'+name+'</label><svg aria-hidden="true" viewBox="0 0 54 28"><path d="M2 14H52" stroke="#61738d" stroke-dasharray="3 3"/><path id="bar'+axis+'" d="M5 14H49" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="14" r="3" fill="#152339" stroke="white"/></svg></div><div class="keysT7"></div><div class="railT7"></div>';
+  row.firstChild.append(val);
+  for(const v of [-10,0,10]){
+   let b=document.createElement('button');b.dataset.deg=v;b.textContent=(v>0?'+':'')+v+'°';b.setAttribute('aria-label',letter+' 設為 '+v+' 度');
+   b.onclick=()=>Ec(axis==='alpha'?v:M.alpha,axis==='beta'?v:M.beta);row.children[1].append(b)
+  }
+  railT7(row.lastChild,input,letter);
+ }
+ dt('b-zero').textContent='雙軸歸零';
+ const work=document.createElement('div');work.id='workT7';slot.before(work);
+ work.innerHTML='<div class="switchT7"><button data-work7="tilt">試片桿</button><button data-work7="ap">移動光圈</button></div><div id="leftT7"></div><div id="apT7"><div class="modesT7"></div><div class="fieldT7"><canvas id="padT7" width="480" height="480" aria-label="物鏡光圈位置，拖曳或使用 X、Y 微調"></canvas><div id="axesT7"></div></div><div id="legendT7">拖曳黃圈移動光圈</div></div>';
+ const left=dt('leftT7'),ap=dt('apT7');
+ for(const b of work.querySelectorAll('[data-work7]'))b.onclick=()=>selectT7(b.dataset.work7);
+ selectT7('tilt');
+ const mark=dt('apExit').parentElement.previousElementSibling;
+ while(work.nextElementSibling!==mark)left.append(work.nextElementSibling);
+ mark.remove();
+ const buttons=dt('apExit').parentElement;
+ for(const [id,name] of [['b-bf','明場'],['b-dfp','暗場 +g'],['b-dfm','暗場 −g'],['apExit','退出光圈']]){
+  const b=dt(id);b.title=b.textContent;b.textContent=name;ap.firstChild.append(b)
+ }
+ buttons.remove();
+ for(const key of ['x','y']){
+  const el=dt('ap'+key),row=el.parentElement;
+  row.className='aRowT7';dt('axesT7').append(row);
+  row.querySelector('label').textContent=key.toUpperCase();
+  let rail=document.createElement('div');rail.className='railT7';row.append(rail);railT7(rail,el,'光圈 '+key.toUpperCase())
+ }
+ dt('axesT7').append(dt('archips'));
+ for(const b of dt('archips').children)b.textContent=b.textContent[0];
+ dt('archips').setAttribute('aria-label','光圈大小');
+ for(const b of dt('archips').children)b.setAttribute('aria-label',b.textContent+'光圈');
+ ap.append(dt('apHint'));
+ const pad=dt('padT7');let drag=null,downX,downY;
+ function move(e){
+  if(M.out5||drag!==e.pointerId)return;
+  const r=pad.getBoundingClientRect(),snap=x=>Math.round(x*20)/20;
+  vs(snap(((e.clientX-r.left)/r.width-.5)*20),snap((.5-(e.clientY-r.top)/r.height)*20))
+ }
+ pad.onpointerdown=e=>{if(M.out5||!e.isPrimary||e.button!==0)return;downX=e.clientX;downY=e.clientY;drag=e.pointerId;pad.setPointerCapture(drag);move(e)};
+ pad.onpointermove=move;pad.onpointercancel=pad.onlostpointercapture=()=>drag=null;
+ pad.onpointerup=e=>{
+  if(drag!==e.pointerId)return;
+  drag=null;
+  if(M.out5)return;
+  const r=pad.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5)*20,y=(.5-(e.clientY-r.top)/r.height)*20;
+  if(Math.hypot(e.clientX-downX,e.clientY-downY)<5){
+   const spot=Ue.find(s=>s.hkl.join()===M.tbG.join())?.gLab;
+   const points=[[0,0]];
+   if(spot&&M.ctype!=='amor')points.push(spot,[-spot[0],-spot[1]]);
+   for(const [u,v] of points)if(Math.hypot(x-u,y-v)*r.width/20<11){vs(u,v);return}
+  }
+  vs(Math.round(x*20)/20,Math.round(y*20)/20)
+ };
+}
+function railT7(rail,input,label){
+ for(const d of [-1,1]){
+  if(d===1)rail.append(input);
+  const b=document.createElement('button');b.textContent=d===1?'＋':'−';b.dataset.delta=d;
+  b.setAttribute('aria-label',label+(d===1?' 增加':' 減少'));
+  b.onclick=()=>{
+   if(input.disabled)return;
+   if(input.id.startsWith('ap')){
+    const k=input.id.slice(2),p=M.ap,val=+(p[k]+d*.05).toFixed(2);
+    vs(k==='x'?val:p.x,k==='y'?val:p.y);
+   }else{
+    const k=input.id,val=+(M[k]+d*(dt('holder').classList.contains('coarse')?1:.1)).toFixed(2);
+    Ec(k==='alpha'?val:M.alpha,k==='beta'?val:M.beta)
+   }
+  };
+  rail.append(b)
+ }
+}
+function fillT7(input,value){
+ input.style.setProperty('--pct',(value-input.min)/(input.max-input.min)*100+'%');
+ for(const b of input.parentElement.querySelectorAll('[data-delta]'))b.disabled=input.disabled||(+b.dataset.delta>0?value>=+input.max:value<=+input.min)
+}
+function syncT7(){
+ if(!dt('baralpha'))return;
+ for(const k of ['alpha','beta']){
+  const v=M[k],input=dt(k);
+  fillT7(input,v);dt('bar'+k).setAttribute('transform','rotate('+(-v)+' 27 14)');
+  for(const b of input.closest('.axisT7').querySelectorAll('[data-deg]'))b.setAttribute('aria-pressed',Math.abs(+b.dataset.deg-v)<.005)
+ }
+}
+function drawA7(){
+ const pad=dt('padT7');if(!pad)return;
+ const p=M.ap,out=M.out5,c=pad.getContext('2d');
+ for(const k of ['x','y']){fillT7(dt('ap'+k),p[k]);dt('v-ap'+k).textContent=(Math.abs(p[k])<.005?0:p[k]).toFixed(2)}
+ pad.setAttribute('aria-disabled',!!out);
+ c.setTransform(2,0,0,2,240,240);c.fillStyle='#0a1425';c.fillRect(-120,-120,240,240);
+ const ring=(x,y,r,col,stroke=false)=>{c.beginPath();c.arc(x*12,-y*12,r,0,Math.PI*2);c.lineWidth=2;if(stroke){c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}};
+ for(let i=-96;i<=96;i+=24){c.fillStyle=i?'#1b2d46':'#425d7d';c.fillRect(-120,i,240,1);c.fillRect(i,-120,1,240)}
+ const dot=(x,y)=>ring(x,y,3,'#8bbdf0');
+ if(M.ctype==='amor'){for(const r of kn)ring(0,0,r.g*12,'#7298c5',true)}
+ else {
+  const list=M.ctype==='poly'?oc.flatMap(q=>q.spots.filter(s=>s.allowed&&Math.abs(s.s)<.3&&Math.hypot(...s.gLab.slice(0,2))<8.2).sort((a,b)=>Math.abs(a.s)-Math.abs(b.s)).slice(0,4)):Ue.filter(s=>s.allowed&&Math.abs(s.gLab[2])<1.2&&Math.hypot(...s.gLab.slice(0,2))<8.2&&Xn(s.I)>.25);
+  for(const v of list)dot(...v.gLab);
+ }
+ const g=Ue.find(s=>s.hkl.join()===M.tbG.join())?.gLab;
+ c.font='bold 16px system-ui';c.textAlign='center';
+ function label(x,y,t,color){c.fillStyle=color;c.strokeStyle='#0a1526';c.lineWidth=4;c.strokeText(t,x,y);c.fillText(t,x,y)}
+ if(g&&M.ctype!=='amor')for(let d of [-1,1]){
+  let x=d*g[0],y=d*g[1];ring(x,y,5,'#65dfcd');label(Qe(x*12,-97,97),Qe(-y*12-20,-98,102),d>0?'+g':'−g','#85f5dd')
+ }
+ ring(0,0,5,'white');
+ if(!out){ring(p.x,p.y,p.r*12,'#ffc55d20');ring(p.x,p.y,p.r*12,'#ffd370',true)}
+ label(101,-6,'+X','#91acd2');label(17,-101,'+Y','#91acd2');
+ dt('legendT7').textContent=out?'光圈已退出，選明場或暗場重新插入':M.ctype==='amor'?'拖曳黃圈選取透射束或漫射環':'拖曳黃圈，或點白色透射束、綠色 ±g 參考點';
+}
+
+v4Init();phoneInit();makeT7();tu();yc();Mc();Kh();gr();Sc();dt("mtdesc").innerHTML=Pp.single;$h("path");nu();Np();setTimeout(()=>{dt("hint").style.opacity=0},4e3);window.__tem={ready:!0,state:M,setMode:$h,setTilt:Ec,render:Up,resetView:Tc,doTwoBeam:wp,setAp:vs,apToG:wc,setZone:Lp,setCtype:eu,setEdsView:Ip,setStemDet:Dp,setMtype:Cp,setKV:i=>document.querySelector('#kvchips button[data-k="'+i+'"]').click(),setImgMode:i=>{M.mixTarget=M.mix=i==="diff"?1:0,Ui(),Ce(),_e()},setOap:i=>document.querySelector('#oapchips button[data-o="'+i+'"]').click(),setSad:i=>{dt("sadchk").checked=i,M.sad=i,_c(),Ui(),Ce(),_e()},setWedge:i=>{dt("c-wedge").checked=i,M.wedge=i,Mc(),_r(),Ce(),_e()},showComp:Qh,select:i=>{M.sel=i,gr(),Ce(),_e()},setInsetBig:i=>{M.insetBig=i,_e()},setScan:i=>{M.scan=i,bp(),_e()},info:()=>({spots:Ue.filter(i=>i.allowed&&i.zolz&&i.I>.001).map(i=>({hkl:i.hkl,R:i.R,I:i.I,s:i.s})),colHits:ro,contInfo:{...on,inAp:(on.inAp||[]).map(i=>i.hkl)},edsInfo:uo}),debug:()=>({colSpec:[gs.rotation.x,gs.rotation.y],foil:[_s.rotation.x,_s.rotation.y],mini:[Ii.rotation.x,fr.rotation.y],eds:[vn.rotation.x,vn.rotation.y],visSpots:Ue.filter(i=>i.allowed&&Xn(i.I)>0).length,maxR:Math.max(...Ue.filter(i=>i.allowed&&Xn(i.I)>.05).map(i=>i.R)),latCount:Ln.count,labels:oo.children.length,imgStats:hM(),grainVals:on.grainVals,modeGrainSum:(ai.grains||[]).map(i=>i.sum),stem:{det:M.stemDet,rings:Object.fromEntries(Object.entries(Vn).map(([i,t])=>[i,t.map(e=>[e.geometry.parameters.innerRadius,e.geometry.parameters.outerRadius,Hn(e.geometry.parameters.thetaStart),Hn(e.geometry.parameters.thetaLength)])])),mean:Ai.raw?Array.from(Ai.raw).reduce((i,t)=>i+t,0)/Ai.raw.length/Ai.mx:0,raw:Ai.raw?Array.from(Ai.raw.filter((i,t)=>t%7===0)):[],mx:Ai.mx},stemR:[10,50,200].map(oi),mode3:{mtype:M.mtype,bfp:Ih.map(i=>({g:i.g,p:i.p,kind:i.kind,src:i.src})),hits:ro,rec:Ap,inset:M.mode==="mode"?bM():null,rays:Ri.children.length,discR:up,BFS:us},holderChips:!!document.getElementById("hchips"),perf:{...Oh},miniShown:dt("mini").style.display!=="none"})};})();
 </script>
 </body>
 </html>
