@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.3</title>
+<title>FIB 雙束 3D 教具 V7.4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -255,7 +255,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.3（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.4（示意）</div>
       <div>兩束夾角 52°（固定）｜傾角 <b id="r-tilt">0.0</b>°</div>
       <div>E-beam WD <b id="r-wd">4.00</b> mm｜R <b id="r-rot">0</b>°</div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -444,7 +444,7 @@ button:disabled{opacity:.38}
           <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
           <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
         </div>
-        <div class="note"><b>旋轉視角</b>　點左側「軸向」選 X、Y 或 Z。拖曳畫面時選單會自動收起，已選的軸仍會保持鎖定。左拖往負向轉，右拖往正向轉，或按 ±15°。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「↶ 返回」復原上一次視角變化，包含平移和縮放。「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
+        <div class="note"><b>旋轉視角</b>　點左側「軸向」選 X、Y 或 Z。拖曳畫面時選單會自動收起，已選的軸仍會保持鎖定。看左側的箭頭拖曳。軸線直立時左右拖，橫放時上下拖，斜放時可斜拖。若正對軸心，沿畫面中心繞圈轉動，也可從中心左右拖。按 ±15° 可固定角度微調。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「↶ 返回」復原上一次視角變化，包含平移和縮放。「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
       <section id="s-show"><div class="tg" id="toggles"></div></section>
       <section id="s-help" class="help">
@@ -4255,8 +4255,9 @@ this.update=(function(){
  const angle6=Math.hypot(c.phi,c.theta);
  if(angle6>1e-10 && o.radius>0){
    if(i.chamberAxis){
-     // Locked orbit consumes only horizontal input, with no residual spin.
-     turn6.setFromAxisAngle(i.chamberAxis,-c.theta*i.domElement.clientHeight/900);
+     // Use the drag component perpendicular to the projected chamber axis.
+     const radians=i.dragAngle74(c.theta,c.phi);
+     turn6.setFromAxisAngle(i.chamberAxis,radians);
      c.theta=c.phi=0;
    }else{
      axis6.set(c.phi,c.theta,0).normalize().applyQuaternion(i.object.quaternion);
@@ -5683,7 +5684,39 @@ const parts72=Object.entries(axes72).map(([name,axis],i)=>{
  return {axis,name,line,group,dot,label,color}
 });
 for(const p of parts72)D("compass72").appendChild(p.group);
+// Positive drag x points right, positive y points down in screen coordinates.
+function direction74(){
+ if(!Re.chamberAxis)return null;
+ const v=Re.chamberAxis.clone().applyQuaternion(Me.quaternion.clone().invert());
+ const size=Math.hypot(v.x,v.y);
+ if(size<.18)return {roll:true,sign:Math.sign(v.z),label:"繞中心畫圈"};
+ const x=v.y/size,y=v.x/size;
+ return {x,y,angle:Math.atan2(y,x)*180/Math.PI,
+    label:Math.abs(y)<.27?"左右拖曳":Math.abs(x)<.27?"上下拖曳":x*y>0?"斜向拖曳 ↖ ↘":"斜向拖曳 ↙ ↗"}
+}
+let anchor74=null;
+Re.dragAngle74=(theta,phi)=>{
+ const dir=direction74();
+ const k=ds.clientHeight/(2*Math.PI),dx=-theta*k,dy=-phi*k;
+ if(!dir.roll)return -(dir.x*dx+dir.y*dy)*Math.PI/450;
+ if(!anchor74||anchor74.center)return dir.sign*dx*Math.PI/450;
+ const a=anchor74,x=a.x+dx/2,y=a.y+dy/2;
+ a.x+=dx;a.y+=dy;
+ // Avoid a half-turn discontinuity when a swipe crosses the centre.
+ return dir.sign*(x*dy-y*dx)/Math.max(48*48,x*x+y*y+(dx*dx+dy*dy)*.25)
+};
+function badge74(){
+ const d=direction74(),key=d?lock72+(d.roll?"roll":Math.round(d.angle)):"free";
+ if(trigger73.dataset.arrow===key)return;
+ trigger73.dataset.arrow=key;
+ const icon=trigger73.querySelector("svg");
+ if(!icon.dataset.original)icon.dataset.original=icon.innerHTML;
+ icon.innerHTML=!d?icon.dataset.original:d.roll?'<path d="M20 10A8 8 0 1 0 19 16 M20 4v6h-6"/>':'<path transform="rotate('+d.angle+' 12 12)" d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/>';
+ trigger73.title=d?lock72+" 軸 · "+d.label:"旋轉視角";
+ if(d)D("hint").textContent="繞 "+lock72+" 軸 · "+d.label;
+}
 function compass72(){
+ badge74();
  const inv=Me.quaternion.clone().invert();
  const points=parts72.map(p=>p.axis.clone().applyQuaternion(inv));
  const dots=points.map(v=>({x:v.x*34,y:-v.y*34}));
@@ -5713,6 +5746,10 @@ function dockState73(){
  dock73.style.setProperty("--stroke",free?"#60799b":ink);
  D("tag73").textContent=open?"收起":free?"軸向":lock72+" 軸";
  trigger73.setAttribute("aria-expanded",String(open));
+ if(!open&&!free){
+   const h=D("hint");h.textContent="繞 "+lock72+" 軸 · "+direction74().label;
+   clearTimeout(timer72);h.classList.add("axisHint");timer72=setTimeout(()=>h.classList.remove("axisHint"),2300);
+ }
  trigger73.setAttribute("aria-label",(open?"收起":"選擇")+"旋轉軸，目前"+(free?"自由旋轉":"鎖定 "+lock72+" 軸"));
  Ce()
 }
@@ -5727,10 +5764,10 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&dock73.classList.contains("open")){showDock73(false);trigger73.focus()}
 });
 function mode72(key){
- Re.clearMotion();lock72=key;dockState73();Re.chamberAxis=axes72[key]||null;
+ Re.clearMotion();lock72=key;Re.chamberAxis=axes72[key]||null;dockState73();
  for(const b of axisBtns72)b.setAttribute("aria-pressed",String(b.dataset.axis===key));
  D("minus72").disabled=D("plus72").disabled=!Re.chamberAxis;
- const h=D("hint");h.textContent=Re.chamberAxis?"繞腔體 "+key+" 軸 · 左拖 −，右拖 ＋":"自由旋轉 · 雙指或滾輪縮放";
+ const h=D("hint");h.textContent=Re.chamberAxis?"繞 "+key+" 軸 · "+direction74().label:"自由旋轉 · 雙指或滾輪縮放";
  clearTimeout(timer72);h.classList.add("axisHint");timer72=setTimeout(()=>h.classList.remove("axisHint"),2800);
  compass72();Ce()
 }
@@ -5760,7 +5797,11 @@ D("undo72").onclick=()=>{
  Re.update();kn();Ce();D("undo72").disabled=!past72.length;
 };
 ds.addEventListener("pointerdown",e=>{
- if(!contacts72.size){saveView72();wheel72=-Infinity}
+ if(!contacts72.size){
+   saveView72();wheel72=-Infinity;
+   const rect=ds.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+   anchor74={x,y,center:Math.hypot(x,y)<36};
+ }else anchor74=null;
  contacts72.add(e.pointerId)
 },true);
 for(const type of ["pointerup","pointercancel","lostpointercapture"])ds.addEventListener(type,e=>contacts72.delete(e.pointerId),true);
