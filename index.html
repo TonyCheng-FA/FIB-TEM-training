@@ -1,18 +1,80 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIB／TEM 3D 教具</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090f1c">
+<title>材料分析 3D 教具｜TEM 與 FIB</title>
 <style>
-  body { margin: 0; background: #f1f5f9; color: #17243b; font: 18px system-ui, sans-serif; }
-  main { max-width: 420px; margin: 12vh auto 0; padding: 0 24px; }
-  a { display: block; margin: 14px 0; padding: 18px; border-radius: 12px;
-      background: #234575; color: white; text-align: center; text-decoration: none; }
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 48% 0%,#152741,transparent 68%),#090f1c;color:#f3f7ff;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:44px max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));-webkit-text-size-adjust:100%}
+main{width:min(100%,1020px);min-width:0}
+header{display:flex;align-items:center;gap:12px;color:#91cefa;font:600 12px system-ui;letter-spacing:.21em}
+header:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#365678,#1f3045)}
+h1{font-size:clamp(32px,4.1vw,50px);line-height:1.22;letter-spacing:.02em;margin:17px 0 32px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+a{--accent:#78e3ff;--glow:#17465f;display:block;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;position:relative;border:1px solid #31445d;background:#111d30;box-shadow:0 20px 48px #0003;transition:transform .24s,border-color .24s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.FIB{--accent:#ffb676;--glow:#463038}
+.scene{background:radial-gradient(ellipse at 50% 64%,var(--glow),transparent 70%),#0b1628;position:relative;overflow:hidden;border-bottom:1px solid #263950}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#8fb9df10 1px,transparent 1px),linear-gradient(90deg,#8fb9df10 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(to bottom,#000,transparent)}
+.scene svg{position:relative;display:block;width:100%;height:auto}
+.copy{position:relative;padding:22px 24px 24px}
+h2{display:flex;gap:14px;align-items:center;font:700 32px/1.2 system-ui;margin:0;color:var(--accent)}
+h2 span{font:600 18px/1.4 "PingFang TC","Microsoft JhengHei",sans-serif;color:#f4f7fd}
+p{font-size:15px;line-height:1.6;color:#afc1d9;margin:9px 0 0}
+.go{position:absolute;right:22px;top:50%;transform:translateY(-50%);width:42px;padding:9px;stroke:var(--accent);fill:none;stroke-width:1.8;border-radius:50%;border:1px solid #42536b}
+@media(hover:hover){a:hover{transform:translateY(-4px);border-color:var(--accent)}a:hover .go{border-color:var(--accent)}}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+a:active{transform:scale(.985);border-color:var(--accent)}
+@media(max-width:920px){
+ .copy{padding:16px}
+ h2{font-size:26px;gap:9px}h2 span{font-size:16px}p{font-size:13px;margin-top:6px}
+ .go{width:34px;padding:7px;right:14px}
+ nav{gap:16px}
+}
+@media(max-width:730px){
+ body{padding-block:max(26px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-bottom))}
+ main{max-width:460px}header{font-size:10px;gap:8px}
+ h1{margin:10px 0 20px}
+ nav{grid-template-columns:minmax(0,1fr)}
+ .scene svg{height:clamp(120px,21svh,205px);max-height:48vw}
+ a{border-radius:17px}
+}
+@media(max-width:360px),(min-width:731px) and (max-width:790px){
+ .copy{padding:13px 10px}h2{font-size:23px}h2 span{font-size:14px}
+ .go{right:9px;width:29px;padding:5px}p{font-size:12px}
+}
+@media(max-height:600px) and (max-width:360px){body{padding-block:16px}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:540px){
+ body{padding-block:12px}
+ main{max-width:900px}header{display:none}h1{font-size:25px;margin:0 0 12px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .scene svg{height:min(50svh,22vw)}
+ .copy{padding:12px}h2{font-size:22px}h2 span{font-size:14px}p{font-size:12px}
+ .go{right:8px;width:28px;padding:5px}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:650px){.go{display:none}}
+@media(prefers-reduced-motion:reduce){a{transition:none;transform:none!important}}
 </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="metal"><stop offset="0.00" stop-color="#1b304e"/><stop offset="0.11" stop-color="#445e7c"/><stop offset="0.22" stop-color="#90aac3"/><stop offset="0.33" stop-color="#e6f6ff"/><stop offset="0.44" stop-color="#95afce"/><stop offset="0.56" stop-color="#506f96"/><stop offset="0.67" stop-color="#334f71"/><stop offset="0.78" stop-color="#213751"/><stop offset="0.89" stop-color="#152a47"/><stop offset="1.00" stop-color="#4b709b"/></linearGradient><linearGradient id="steel"><stop offset="0.00" stop-color="#132440"/><stop offset="0.14" stop-color="#3f5775"/><stop offset="0.29" stop-color="#a8c6db"/><stop offset="0.43" stop-color="#52769b"/><stop offset="0.57" stop-color="#254264"/><stop offset="0.71" stop-color="#162c49"/><stop offset="0.86" stop-color="#0c1726"/><stop offset="1.00" stop-color="#2c476a"/></linearGradient><linearGradient id="face"><stop offset="0.00" stop-color="#264763"/><stop offset="0.50" stop-color="#3e6f91"/><stop offset="1.00" stop-color="#182c4c"/></linearGradient>
+<filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+<pattern id="atoms" width="10" height="10" patternUnits="userSpaceOnUse"><path stroke="#8edfff" fill="none" d="M0 10V0H10"/><circle cx="5" cy="5" r="2.7" fill="#80efff"/></pattern>
+<radialGradient id="spark"><stop stop-color="white"/><stop offset=".18" stop-color="#fff5ba"/><stop offset="1" stop-color="#ff9233" stop-opacity="0"/></radialGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#65eaff" stop-opacity=".12"/><stop offset="1" stop-color="#60ecff" stop-opacity=".68"/></linearGradient></defs></svg>
 <main>
-  <h1>FIB／TEM 3D 教具</h1>
-  <p>請選擇要開啟的教具：</p>
-  <a href="./TEM.html">開啟 TEM 教具</a>
-  <a href="./FIB.html">開啟 FIB 教具</a>
+<header><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 14 2 26 8 14 14Z" fill="#204464"/><path d="M2 14 14 20 26 14M2 20 14 26 26 20"/></svg>MICROSCOPY LAB</header>
+<h1>材料分析 3D 教具</h1>
+<nav aria-label="選擇教具">
+<a class="TEM" href="./TEM.html">
+ <div class="scene"><svg viewBox="0 0 500 270" aria-hidden="true"><g transform="translate(250 38) rotate(0) scale(1.18)"><path d="M-68 -200a68 13 0 0 0 136 0v139a68 13 0 0 1 -136 0Z" fill="url(#metal)"/><ellipse cy="-61" rx="68" ry="13" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-73 -75a73 14 0 0 0 146 0v14a73 14 0 0 1 -146 0Z" fill="url(#steel)"/><ellipse cy="-61" rx="73" ry="14" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-64 -60a64 11 0 0 0 128 0v8a64 11 0 0 1 -128 0Z" fill="url(#metal)"/><ellipse cy="-52" rx="64" ry="11" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-59 -53 Q0 -35 59 -53 L28 0 Q0 12 -28 0Z" fill="url(#metal)"/><path d="M-29 -4a29 6 0 0 0 58 0v8a29 6 0 0 1 -58 0Z" fill="url(#steel)"/><ellipse cy="4" rx="29" ry="6" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><ellipse cy="4" rx="14" ry="3.4" fill="#9bfaff"/></g><g transform="translate(250 125) scale(1)"><g transform="matrix(1 .33 -1 .33 0 0)"><path d="M-59 42 H59 V-42 l7.6 7.6 V49.6 H-51.4Z" fill="#1c5879"/><path d="M-59 42 H59 V-42 l3.04 3.04 V45.04 H-55.96Z" fill="#4eb4cf"/><path d="M-59 -42H59V42H-59Z" fill="url(#face)" stroke="#9edcfe" stroke-width="1.2"/><rect x="-59" y="-42" width="118" height="84" fill="url(#atoms)"/></g></g><path d="M233 43H267L250 125L318 247H182L250 125Z" fill="url(#light)"/><path d="M233 43L250 125L182 247M267 43L250 125L318 247M249 43L250 250" stroke="#69eaff" fill="none" stroke-width="7" filter="url(#blur)" opacity=".8"/><path d="M233 43L250 125L182 247M267 43L250 125L318 247M249 43L250 250" stroke="#69eaff" fill="none" stroke-width="1.6"/><ellipse cx="250" cy="125" rx="26" ry="12" fill="#98ffff" filter="url(#blur)"/><circle cx="250" cy="125" r="4" fill="white"/><g transform="translate(250 240)"><path d="M-109 1a109 24 0 0 0 218 0v40a109 24 0 0 1 -218 0Z" fill="url(#metal)"/><ellipse cy="41" rx="109" ry="24" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><ellipse rx="109" ry="24" fill="#415e7b" stroke="#9cb5cb"/><ellipse rx="95" ry="20" fill="#0a1a2d" stroke="#597a99"/><ellipse cx="-71" cy="0.9000000000000004" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-63" cy="5.4" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-55" cy="9.9" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-58" cy="-5.4" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-50" cy="-0.8999999999999999" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-42" cy="3.6" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-34" cy="8.1" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-26" cy="12.6" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-45" cy="-11.7" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-37" cy="-7.2" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-29" cy="-2.7" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-21" cy="1.8" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-13" cy="6.3" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-5" cy="10.8" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="3" cy="15.3" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-24" cy="-13.5" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-16" cy="-9.0" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-8" cy="-4.5" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="0" cy="0.0" rx="5" ry="1.65" fill="#95ffff"/><ellipse cx="8" cy="4.5" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="16" cy="9.0" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="24" cy="13.5" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="-3" cy="-15.3" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="5" cy="-10.8" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="13" cy="-6.3" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="21" cy="-1.8" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="29" cy="2.7" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="37" cy="7.2" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="45" cy="11.7" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="26" cy="-12.6" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="34" cy="-8.1" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="42" cy="-3.6" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="50" cy="0.8999999999999999" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="58" cy="5.4" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="55" cy="-9.9" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="63" cy="-5.4" rx="2.7" ry="1.65" fill="#95ffff"/><ellipse cx="71" cy="-0.9000000000000004" rx="2.7" ry="1.65" fill="#95ffff"/></g></svg></div>
+ <div class="copy"><h2>TEM<span>穿透式電子顯微鏡</span></h2><p>探索電子光路、成像與繞射</p>
+ <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a><a class="FIB" href="./FIB.html">
+ <div class="scene"><svg viewBox="0 0 500 270" aria-hidden="true"><g transform="translate(235 244)"><path d="M-127 0a127 28 0 0 0 254 0v37a127 28 0 0 1 -254 0Z" fill="url(#steel)"/><ellipse cy="37" rx="127" ry="28" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><ellipse rx="127" ry="28" fill="#314360" stroke="#8995ab"/></g><g transform="translate(235 178) scale(1.23)"><g transform="matrix(1 .33 -1 .33 0 0)"><path d="M-78 57 H78 V-57 l51.68 51.68 V108.68 H-26.32Z" fill="#15263e"/><path d="M-78 57 H78 V-57 l45.6 45.6 V102.6 H-32.4Z" fill="#415774"/><path d="M-78 57 H78 V-57 l38.0 38.0 V95.0 H-40.0Z" fill="#243753"/><path d="M-78 57 H78 V-57 l33.44 33.44 V90.44 H-44.56Z" fill="#c16b42"/><path d="M-78 57 H78 V-57 l28.88 28.88 V85.88 H-49.120000000000005Z" fill="#82503e"/><path d="M-78 57 H78 V-57 l24.32 24.32 V81.32 H-53.68Z" fill="#294765"/><path d="M-78 57 H78 V-57 l16.72 16.72 V73.72 H-61.28Z" fill="#52708a"/><path d="M-78 57 H78 V-57 l12.16 12.16 V69.16 H-65.84Z" fill="#b6835b"/><path d="M-78 57 H78 V-57 l7.6 7.6 V64.6 H-70.4Z" fill="#815136"/><path d="M-78 57 H78 V-57 l3.04 3.04 V60.04 H-74.96Z" fill="#517399"/><path d="M-78 -57H78V57H-78Z" fill="url(#face)" stroke="#9edcfe" stroke-width="1.2"/><path d="M-75 -46h32l10 8.28h55l10 -8.28h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 -46h32l10 8.28h55l10 -8.28h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-75 -31h32l10 5.58h55l10 -5.58h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 -31h32l10 5.58h55l10 -5.58h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-75 -16h32l10 2.88h55l10 -2.88h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 -16h32l10 2.88h55l10 -2.88h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-75 16h32l10 -2.88h55l10 2.88h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 16h32l10 -2.88h55l10 2.88h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-75 31h32l10 -5.58h55l10 5.58h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 31h32l10 -5.58h55l10 5.58h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-75 46h32l10 -8.28h55l10 8.28h42" fill="none" stroke="#ed9963" stroke-width="6"/><path d="M-75 46h32l10 -8.28h55l10 8.28h42" fill="none" stroke="#ffe0a6" stroke-width="1.5"/><path d="M-34 -8h68V9h-68Z" fill="#101a2d" stroke="#ffbb7a"/><path d="M-34 -8h68v6h-62L-34 -8" fill="#9d6643"/></g></g><g transform="translate(235 42) rotate(0) scale(0.85)"><path d="M-68 -200a68 13 0 0 0 136 0v139a68 13 0 0 1 -136 0Z" fill="url(#metal)"/><ellipse cy="-61" rx="68" ry="13" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-73 -75a73 14 0 0 0 146 0v14a73 14 0 0 1 -146 0Z" fill="url(#steel)"/><ellipse cy="-61" rx="73" ry="14" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-64 -60a64 11 0 0 0 128 0v8a64 11 0 0 1 -128 0Z" fill="url(#metal)"/><ellipse cy="-52" rx="64" ry="11" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-59 -53 Q0 -35 59 -53 L28 0 Q0 12 -28 0Z" fill="url(#metal)"/><path d="M-29 -4a29 6 0 0 0 58 0v8a29 6 0 0 1 -58 0Z" fill="url(#steel)"/><ellipse cy="4" rx="29" ry="6" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><ellipse cy="4" rx="14" ry="3.4" fill="#86eaff"/></g><g transform="translate(362.99 78) rotate(52) scale(0.78)"><path d="M-68 -200a68 13 0 0 0 136 0v139a68 13 0 0 1 -136 0Z" fill="url(#metal)"/><ellipse cy="-61" rx="68" ry="13" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-73 -75a73 14 0 0 0 146 0v14a73 14 0 0 1 -146 0Z" fill="url(#steel)"/><ellipse cy="-61" rx="73" ry="14" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-64 -60a64 11 0 0 0 128 0v8a64 11 0 0 1 -128 0Z" fill="url(#metal)"/><ellipse cy="-52" rx="64" ry="11" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><path d="M-59 -53 Q0 -35 59 -53 L28 0 Q0 12 -28 0Z" fill="url(#metal)"/><path d="M-29 -4a29 6 0 0 0 58 0v8a29 6 0 0 1 -58 0Z" fill="url(#steel)"/><ellipse cy="4" rx="29" ry="6" fill="#101f34" stroke="#91adc7" stroke-width=".8"/><ellipse cy="4" rx="14" ry="3.4" fill="#ffb765"/></g><path d="M228 46H242L235 178Z" fill="url(#light)"/><path d="M354 76L365 86L235 178Z" fill="#ffaa60" opacity=".45"/><path d="M234.9 46L235 178" stroke="#96f5ff" fill="none" stroke-width="7" filter="url(#blur)" opacity=".8"/><path d="M234.9 46L235 178" stroke="#96f5ff" fill="none" stroke-width="2"/><path d="M360 80L235 178" stroke="#ffb457" fill="none" stroke-width="7" filter="url(#blur)" opacity=".8"/><path d="M360 80L235 178" stroke="#ffb457" fill="none" stroke-width="2.5"/><circle cx="235" cy="178" r="25" fill="url(#spark)"/><circle cx="245.0" cy="176.0" r="1.3" fill="#ffd59c"/><circle cx="250.4" cy="168.8" r="1.3" fill="#ffd59c"/><circle cx="250.3" cy="157.5" r="1.3" fill="#ffd59c"/><circle cx="242.7" cy="146.0" r="1.3" fill="#ffd59c"/><circle cx="227.9" cy="138.7" r="1.3" fill="#ffd59c"/><circle cx="229.1" cy="167.9" r="1.3" fill="#ffd59c"/><circle cx="220.1" cy="167.8" r="1.3" fill="#ffd59c"/><circle cx="211.0" cy="174.5" r="1.3" fill="#ffd59c"/><circle cx="206.2" cy="164.5" r="1.3" fill="#ffd59c"/><circle cx="209.0" cy="148.3" r="1.3" fill="#ffd59c"/><circle cx="231.9" cy="166.5" r="1.3" fill="#ffd59c"/><circle cx="237.2" cy="159.1" r="1.3" fill="#ffd59c"/><circle cx="247.9" cy="155.8" r="1.3" fill="#ffd59c"/><circle cx="261.2" cy="159.4" r="1.3" fill="#ffd59c"/></svg></div>
+ <div class="copy"><h2>FIB<span>聚焦離子束系統</span></h2><p>操作載台、切割樣品與取出薄片</p>
+ <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></div></a>
+</nav>
 </main>
+</body>
 </html>
