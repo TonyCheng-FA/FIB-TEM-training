@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V6.5</title>
+<title>FIB 雙束 3D 教具 V7.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -142,6 +142,21 @@ button:disabled{opacity:.38}
  #banners{bottom:40px}
  #hint{display:none}
 }
+#tabs button[data-t=trench]{flex:0 0 auto;font-size:12px;padding-inline:6px}
+#chips button,.angles button{min-height:36px}
+#lab7{margin:6px 0;border:1px solid #36506c;border-radius:11px;padding:9px 10px;background:#0e192b}
+#lab7 h3{font-size:14px;margin:0;color:#dbeafe}
+#lab7 .angles{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}
+#lab7 button{flex:1;padding:6px 5px;white-space:nowrap}
+#lab7 .cut7{display:flex;align-items:center;gap:11px;font-size:13px;line-height:1.65}
+#lab7 svg{width:35%;max-width:150px;flex:none}
+#summary7{font-variant-numeric:tabular-nums}
+#lab7 input{margin:0 4px;height:34px;touch-action:pan-y}
+#lab7 .row{margin:0}
+#lab7 .row label{min-width:auto}
+#lab7 output{color:#ffc172;font-weight:bold;font-size:14px}
+#lab7 .angles .on{background:#2357b2;border-color:#67a7ff}
+#s-step .desc:empty{display:none}
 </style>
 </head>
 <body>
@@ -149,7 +164,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V6.5（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.1（示意）</div>
       <div>兩束夾角 52°（固定）｜傾角 <b id="r-tilt">0.0</b>°</div>
       <div>E-beam WD <b id="r-wd">4.00</b> mm｜R <b id="r-rot">0</b>°</div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -194,13 +209,13 @@ button:disabled{opacity:.38}
   </div>
   <div id="panel">
     <div id="panelTools">
-      <button id="view62" title="只回到初始視角，保留加工進度">重設視角</button>
+      <button id="view62" title="回到 E-beam 視角，保留加工進度">重設視角</button>
       <button id="handle">收合／展開控制面板</button>
       <button id="all62" title="清除所有模擬進度，回到初始畫面">全部重設</button>
     </div>
     <div id="tabs">
       <button data-t="angle" class="on">載台 XYZTR</button>
-      <button data-t="trench">溝槽／目標</button>
+      <button data-t="trench">切片大小</button>
       <button data-t="step">切片步驟</button>
       <button data-t="gis">GIS／沉積</button>
       <button data-t="needle">探針</button>
@@ -220,32 +235,45 @@ button:disabled{opacity:.38}
         <div class="btns"><button id="b-stagezero" class="pri">Stage 歸零</button></div>
         <div class="btns"><button id="b-totheta">傾到 52°</button><button id="b-to0">傾回 0°</button><button id="b-wdc">回到交會點高度</button></div>
         <div class="btns"><button id="b-r0">R 0°（線⊥溝槽）</button><button id="b-r90">R 90°（線∥溝槽）</button><button id="b-rm">R −15°</button><button id="b-rp">R +15°</button></div>
-        <div class="note">R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>步驟 1 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「溝槽／目標」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>
+        <div class="note">R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>做 Mark 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「切片大小」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>
         <div class="note" id="n-on">目前在交會點高度（eucentric，WD = <b id="wdc">4.0</b> mm）：兩束打在同一點，傾斜時觀察點不會跑掉。</div>
         <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div>
         <div class="note">WD 越短，SEM 解析度通常越好（景深變小），但離 Pole Piece（物鏡極靴）與 Ion Column Nose 越近；傾斜時樣品台一側會抬高、台面轉向離子柱，安全 WD 會隨傾角改變。間距小於 <b id="warnc">1.0</b> mm 顯示黃色警告。<br>※ 所有 mm 數字都是<b>示意值</b>，要依機台規格設定。</div>
       </section>
       <section id="s-step">
-        <div id="flowbox"><div class="btns"><button id="b-guided">切片引導</button><button id="b-free">自由模式</button><button id="b-flowstep" class="pri">做下一步</button><button id="b-flowdemo">示範至底切</button><button id="stop46" hidden>停止示範</button></div><div id="msg46" class="note" role="status" hidden></div><div class="flow" id="flow"></div></div>
+        <div id="flowbox"><div class="btns"><button id="b-guided">切片引導</button><button id="b-free">自由模式</button><button id="b-flowstep" class="pri">做下一步</button><button id="b-flowdemo">示範全程</button><button id="stop46" hidden>停止示範</button></div><div id="msg46" class="note" role="status" hidden></div><div class="flow" id="flow"></div></div>
         <div class="chips" id="chips"></div>
+<div id="lab7" hidden>
+<h3 id="title7">原位拋光</h3>
+<div class="row"><label for="angle7">細拋傾角</label><input type="range" id="angle7" min="50" max="56" step="0.5" value="53.5"><output id="val7">53.5°</output></div>
+<div class="btns angles" id="angles7"></div>
+<div class="cut7"><svg viewBox="0 0 120 114" aria-label="薄化窗截面，上方為樣品表面" role="img">
+<defs><linearGradient id="cross7" x2="0" y2="1"><stop stop-color="#72cbff"/><stop offset="1" stop-color="#235692"/></linearGradient></defs>
+<path d="M5 9H115 M5 105H115" stroke="#405471" stroke-dasharray="3 3"/>
+<path id="wall7" fill="url(#cross7)" stroke="#8dd9ff" stroke-width="1.4"/>
+<path d="M60 2V112" stroke="white" stroke-opacity=".6" stroke-dasharray="3 3"/>
+</svg><div id="summary7"></div></div>
+<div class="btns"><button class="pri" id="demo7">播放雙面細拋</button><button id="back7">回到粗拋後</button></div>
+<div class="note">只比較薄化窗，橫向放大。粗拋倒梯形的斜度與厚度均為示意。每次改角度都從同一粗拋結果重新試算，不累積去除量。此模型假設 53.5° 可抵消 1.5° 錐度，實際值依材料與束流而異。</div>
+</div>
         <div class="btns"><button id="b-play" class="pri">▶ 播放</button><button id="b-pause">❚❚ 暫停</button><button id="b-replay">↺ 重播</button></div>
         <div class="row"><label for="prog">進度</label><input id="prog" type="range" min="0" max="1" step="0.001" value="1"><span class="val" id="v-prog">100%</span></div>
         <div class="desc" id="stepdesc"></div>
         <div class="desc" id="cuthint"></div>
         <div class="btns"><button id="b-recut" class="pri" style="display:none">傾到 0° 重切</button></div>
-        <div class="note">完成 U-cut 或 J-cut 後，可選擇預薄或直接到「探針」取片。引導模式會在預薄時調整載台至 52°，自由模式可手動調角。樣品為通用假樣品，比例與厚度皆放大（示意）。</div>
+        <div class="note">粗拋、細拋均在原樣品上完成。可直接點任一步預覽，省略的前置步驟會套用標準結果。取片與 Grid 操作另見對應分頁。</div>
       </section>
       <section id="s-gis">
         <div class="desc" id="g-status"></div>
         <div class="btns"><button id="b-gisin" class="pri">插入 C／W GIS</button><button id="b-gisin2" class="pri">插入 Pt GIS</button><button id="b-gisout">退出 GIS</button></div>
         <div class="sub">C／W GIS 的前驅氣體</div>
         <div class="btns"><button id="b-gasC">氣體 C</button><button id="b-gasW" class="pri">氣體 W</button></div>
-        <div class="sub">保護層（步驟 1，預設用 Pt GIS）：EBID 先、IBID 後</div>
+        <div class="sub">0° E-beam 鍍 Pt Mark → 52° I-beam 鍍 C／W 保護層</div>
         <div class="desc" id="g-pt"></div>
-        <div class="btns"><button id="b-ebid" class="pri">① EBID 薄層（E-beam）</button><button id="b-g52">② 傾到 52°</button><button id="b-ibid" class="pri">③ IBID 厚層（I-beam）</button></div>
+        <div class="btns"><button id="b-ebid" class="pri">Pt Mark（E-beam）</button><button id="b-g52">傾到 52°</button><button id="b-ibid" class="pri">C／W 保護層（I-beam）</button></div>
         <div class="btns"><button id="b-depdemo">標準流程示範</button><button id="b-dep0">重設保護層</button><button id="b-g0">傾回 0°</button></div>
         <div class="desc" id="g-msg"></div>
-        <div class="note">有兩根 GIS，<b>一次只能伸一根</b>（要換先退出，不會自動退）：<b>Pt GIS</b>（+y 側，和探針並排錯開）供保護層用；<b>C／W GIS</b>（−y 側，氣體可切 C 或 W）供焊接用，焊接時它和探針一起伸進來。前驅氣體從噴嘴噴到表面、吸附在表面；電子束或離子束掃過時把吸附的分子分解，留下沉積（Pt、C、W 顏色不同）。<b>EBID</b> 溫和、不打入 Ga，但慢、薄、純度較低，通常當第一層；<b>IBID</b> 快、厚，但離子會濺射並植入 Ga，直接打在裸表面會傷到最上層。厚度與時間都是<b>示意值</b>。焊接探針（「探針」頁）要先插入 GIS：預設用 C／W GIS（用 Pt GIS 也可以，會提示）。</div>
+        <div class="note">手動操作時，先在 0° 插入 Pt GIS，使用 E-beam 畫定位線。退出 Pt GIS，傾到 52° 再插入 C／W GIS，用 I-beam 沉積保護層。可選 C 或 W。預覽按鈕會自動切換 GIS。</div>
       </section>
       <section id="s-trench">
         <div class="sub">粗挖溝槽（示意單位）</div>
@@ -268,7 +296,7 @@ button:disabled{opacity:.38}
         <div class="note">(a) 加工中心偏離：<b id="v-toff">0.00</b>（示意）｜載台平移：<b id="v-stage">(0.00, 0.00)</b></div>
         <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div>
         <div class="btns"><button id="b-tdef">目標點恢復預設</button></div>
-        <div class="note">數值為示意單位，比例放大，非實際 µm 尺寸。移動目標點只會移動樣品內的紅點。保護層與溝槽做在「開始加工（步驟 1）當下」I-beam 的落點，所以要先按「移動載台對準目標」再加工；沒對準就加工，紅點會留在薄片旁（切偏）。</div>
+        <div class="note">數值為示意單位，比例放大，非實際 µm 尺寸。移動目標點只會移動樣品內的紅點。教具以對準後的 Mark 位置作為保護層與溝槽中心，所以要先按「移動載台對準目標」再加工；沒對準就加工，紅點會留在薄片旁（切偏）。</div>
       </section>
       <section id="s-needle">
         <div class="btns"><button class="pri" id="nd-in">伸出探針</button><button id="nd-out">收回探針</button></div>
@@ -291,23 +319,23 @@ button:disabled{opacity:.38}
         <div class="desc" id="p-status"></div>
         <div class="sub">薄片放法（移到 post 之前選）</div>
         <div class="btns"><button id="b-pxs" class="pri">剖面（cross-section）</button><button id="b-ppv">平面（plan-view，轉 90°）</button></div>
-        <div class="sub">步驟 5：移到 grid post → 焊上（預設 C／W GIS）→ 切離探針</div>
-        <div class="btns"><button id="b-pgo" class="pri">① 移到 grid post</button><button id="b-pweld" class="pri">② 焊到 post</button><button id="b-pfree" class="pri">③ 切離探針</button></div>
+        <div class="sub">延伸：移到 grid post → 焊上（預設 C／W GIS）→ 切離探針</div>
+        <div class="btns"><button id="b-pgo" class="pri">移到 grid post</button><button id="b-pweld" class="pri">焊到 post</button><button id="b-pfree" class="pri">切離探針</button></div>
         <div class="sub">手動拋光</div>
         <div class="btns"><button id="coarse51">粗拋</button><button id="fine51">細拋</button></div>
         <div class="note">選擇加工方式後，手動設定傾角與 R，再選 A 面或 B 面。切換方式不會自動加工。</div>
-        <div class="btns"><button id="b-p54">傾到 54°</button><button id="b-p50">傾到 50°</button><button id="b-p53">傾到 53°</button><button id="b-p52">傾到 52°</button><button id="b-pr180">R 轉 180°</button><button id="b-palign">對準薄片</button></div>
+        <div class="btns"><button id="b-p54">傾到 54°</button><button id="b-p50">傾到 50°</button><button id="b-p53">傾到 53.5°</button><button id="b-p52">傾到 52°</button><button id="b-pr180">R 轉 180°</button><button id="b-palign">對準薄片</button></div>
         <div class="btns"><button id="b-pa" class="pri">拋 A 面（+X）</button><button id="b-pb" class="pri">拋 B 面（−X）</button><button id="b-preset">重設細拋</button><button id="b-pwrong">示範：角度弄反</button></div>
         <div class="desc" id="p-info"></div>
         <div class="desc" id="p-msg"></div>
-        <div class="note">grid post 是示意的單根銅柱；厚度、taper（粗 2°、細 1°）都是示意值，不是機台參數。拋光一律依「目前傾角、R 下 I-beam 和薄片面的夾角」計算。plan-view 想看到金屬線排列，要先把目標點放在金屬線層（L1，例如 z = −0.08，在「溝槽／目標」頁）。</div>
+        <div class="note">grid post 是示意的單根銅柱；厚度、taper（粗 2°、細 1.5°）都是示意值，不是機台參數。拋光一律依「目前傾角、R 下 I-beam 和薄片面的夾角」計算。plan-view 想看到金屬線排列，要先把目標點放在金屬線層（L1，例如 z = −0.08，在「切片大小」頁）。</div>
       </section>
       <section id="s-view">
         <div class="btns">
-          <button data-v="reset">重設視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
-          <button data-v="ibeam">從 I-beam 看</button><button data-v="detail">看樣品細節</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
+          <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
+          <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
         </div>
-        <div class="note">單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
+        <div class="note">預設從 E-beam 看，重設視角會回到 E-beam。切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
       <section id="s-show"><div class="tg" id="toggles"></div></section>
       <section id="s-help" class="help">
@@ -332,7 +360,7 @@ button:disabled{opacity:.38}
         </ol>
         <p><b>U-cut 與 J-cut</b></p>
         <ol>
-          <li>薄片兩側與下方要切開，才能用探針取出。切口在「切片步驟」的步驟 3 以橘色標示；按「視角 → 看切口剖面」或到「顯示」打開「半透明樣品」「剖開一半」就能看到底切與保留的小連接。</li>
+          <li>薄片兩側與下方要切開，才能用探針取出。切口在「切片步驟」的 U-cut／J-cut 以橘色標示；按「視角 → 看切口剖面」或到「顯示」打開「半透明樣品」「剖開一半」就能看到底切與保留的小連接。</li>
           <li><b>U-cut</b>：切<b>下方（底切）</b>，<b>左右兩側</b>各在頂端留一小段連接（兩個 TAB）。焊上探針後，才把兩段連接都切斷。</li>
           <li><b>J-cut</b>：切<b>下方（底切）</b>與<b>靠探針那側</b>；<b>遠離探針那側</b>在頂端留一小段連接（一個 TAB）。焊上探針後，才切斷這段連接。</li>
           <li>探針從樣品的 +Y 側（薄片的一端）進入。實際切法與順序依製程與習慣而定。</li>
@@ -370,7 +398,7 @@ button:disabled{opacity:.38}
           <li>五軸載台：X、Y 平移，Z 高度（WD），T 傾斜，R 繞樣品台法線旋轉。R 轉的是台面與樣品；E/I 鏡筒、探針固定在腔體上，不會跟著轉。</li>
           <li>本教具把溝槽固定沿傾斜軸畫（這樣傾回 0° 時 I-beam 才能斜著從薄片底下穿過去做底切）。所以要改變「薄片在樣品上的方向」，就要用 R 先把樣品轉好。</li>
           <li>R 繞台面中心轉，目標點會跟著轉離光束；轉完要再按「移動載台對準目標」。（實機多有自動補償的旋轉方式，依機型而異；本教具沒有模擬。）</li>
-          <li>順序：先轉 R → 對準 → 步驟 1 做保護層與溝槽。溝槽做好後再轉 R，溝槽會跟著樣品一起轉。步驟 3 底切時 R 要和加工時相同（或差 180°）；差 90° 時 I-beam 順著薄片長軸走，切不到底部。</li>
+          <li>順序：先轉 R → 對準 → 依序做 Mark、保護層與溝槽。溝槽做好後再轉 R，溝槽會跟著樣品一起轉。底切時 R 要和加工時相同（或差 180°）；差 90° 時 I-beam 順著薄片長軸走，切不到底部。</li>
           <li>R 也會改變樣品角落和 Pole Piece 的距離：矩形樣品的角在某些 R 最靠近鏡筒（本示意在 WD 4、傾 52°、R 約 45° 時會出現間距警告）。</li>
         </ol>
         <p><b>切向怎麼選（薄片 vs 金屬線）</b></p>
@@ -379,45 +407,37 @@ button:disabled{opacity:.38}
           <li><b>垂直切</b>（薄片 ⊥ 線，R 0°）：截面上看到一排線的橫截面，可以看線寬、線距、膜層厚度和線的形狀。最常用、最不挑位置。</li>
           <li><b>平行切</b>（薄片 ∥ 線，R 90°）：截面沿著一條線的長度方向，看得到沿線的變化。但薄片要剛好落在線上，而且要比線寬薄；否則線和旁邊的介電層前後疊在一起，TEM 影像會重疊（TEM 看到的是整個厚度的投影）。</li>
           <li><b>斜切</b>：線在截面上看起來變寬（約 ×1/sin 夾角），量尺寸要換算，通常避免。</li>
-          <li>先想清楚要回答什麼問題（量線的截面？看沿線方向？），再決定切向和 R。教具的「溝槽／目標 → 切向」會即時告訴你截面會看到什麼。</li>
+          <li>先想清楚要回答什麼問題（量線的截面？看沿線方向？），再決定切向和 R。教具的「切片大小 → 切向」會即時告訴你截面會看到什麼。</li>
         </ol>
         <p><b>GIS 與前驅氣體</b></p>
         <ol>
           <li>GIS（氣體注入系統）是一根裝在<b>腔體</b>上的細管，和電子柱、離子柱、探針一樣固定不動；要用時插入，噴嘴停在交會點附近上方，用完退出。本教具有<b>兩根</b>：<b>C／W GIS</b> 在 −y 側，前驅氣體可切換 C 或 W；<b>Pt GIS</b> 在 +y 側，和探針並排、方位角與仰角錯開，兩者位置都是示意值。</li>
-          <li>兩根 GIS 帶<b>不同的前驅氣體</b>，<b>一次只伸出一根</b>：要換另一根，先退出目前這根。保護層預設用 Pt GIS；焊接預設用 C／W GIS（和探針一起伸進來，探針在 +y、它在 −y，互不干擾）。</li>
+          <li>兩根 GIS 帶<b>不同的前驅氣體</b>，<b>一次只伸出一根</b>：要換另一根，先退出目前這根。Pt GIS 用於 Mark；保護層和焊接預設用 C／W GIS（和探針一起伸進來，探針在 +y、它在 −y，互不干擾）。</li>
           <li>常見前驅氣體與用途（公開文獻的概略說法，實際依機台與製程而定）：<b>Pt</b> 最常用，保護層和焊接都用；<b>C</b> 輕元素，影像對比干擾小，常用在保護層或黏接；<b>W</b> 較緻密，常用在保護層或連接。沉積物都含有機殘留（如碳），不是純金屬。</li>
           <li>前驅氣體（例如含 Pt 的有機金屬氣體）噴到表面後<b>吸附</b>在表面；電子束或離子束掃過的地方，吸附的分子被<b>分解</b>，金屬（夾帶碳）留在表面，其餘成為氣體被抽走。只有被束掃到的地方才會長出沉積。</li>
           <li>插入 GIS 前先確認高度：樣品太高（WD 太短）時噴嘴可能碰到樣品，間距小於 0.5 mm（示意）會黃色警告。</li>
         </ol>
-        <p><b>EBID 與 IBID：為什麼順序很重要</b></p>
-        <ol>
-          <li><b>EBID</b>（電子束誘發沉積）：電子束不引入 Ga，仍須留意電子束引發的材料變化，對表面溫和；但沉積慢、通常較薄、純度較低。所以常當第一層，先把表面蓋住。</li>
-          <li><b>IBID</b>（離子束誘發沉積）：沉積快、可以長得厚；但離子同時會濺射表面並植入 Ga。如果直接打在裸表面，最上層在保護層長出來之前就先被打傷。</li>
-          <li>常見流程：<b>先 EBID 薄層 → 傾到 52°（I-beam 垂直樣品面）→ 再 IBID 厚層</b>。EBID 用 E-beam，傾角 0° 或 52° 都看得到表面；IBID 在本教具要傾到 52°。</li>
-          <li>保護層之後才傾 52° 粗挖（步驟 2）。實際參數（束流、時間、厚度）依機台與製程而定；本教具的厚度都是示意值。</li>
-        </ol>
-        <p><b>焊接（lift-out）</b></p>
-        <ol>
-          <li>探針碰到薄片後，用 GIS 在探針尖和薄片之間沉積一小團金屬（本教具預設用 C／W GIS 的 W 或 C，也可用 Pt），把兩者「焊」在一起；焊好才切斷最後的小連接（TAB），再提起。</li>
-          <li>焊好之後不要動載台：探針固定在腔體、薄片還連在樣品上，載台任一軸（X、Y、Z/WD、傾角、R）一動焊點就會被拉斷，教具會警告，直到提起薄片。</li>
-          <li>之後把薄片放到 TEM 銅網柱（grid post）上，也是用 GIS 沉積焊住再切離探針（見下方）。</li>
-        </ol>
+        <p><b>原位切片流程</b></p>
+        <ol style="list-style:disc"><li>0° 用 E-beam 沉積 Pt 細線，標記加工位置。細線只覆蓋局部。</li>
+        <li>退出 Pt GIS，傾到 52°，換 C／W GIS。用 I-beam 沉積完整保護層。</li>
+        <li>維持 52°，粗挖兩側溝槽。</li><li>回到 0°，用 I-beam 切底部與側邊，保留連接。</li>
+        <li>在原位用 54° 與 50° 依序清修兩面，R 不變。粗拋後保留上寬下窄的倒梯形截面。</li>
+        <li>選定細拋傾角，先拋一面，再把載台相對加工方向轉 180°，以同一傾角拋另一面。需要取出時，再到「探針」分頁。</li></ol>
         <p><b>粗挖與細拋的角度</b></p>
         <ol>
           <li>離子束只沿自己的方向打掉材料。<b>粗挖在 52°</b>：I-beam 垂直樣品面，溝壁是直的、深度最好控制。傾角或 R 不對時，溝會沿光束方向斜過去：一側壁變斜、薄片一邊被削薄，偏太多還會挖不到目標（本教具即時算出壁角與偏移）。</li>
-          <li><b>細拋</b>時 I-beam 幾乎沿著薄片面打，只在面上「刮」一層。實際光束有尾巴（tail），所以挖出的壁不是正好平行光束，而是有一點 taper（壁角比光束多幾度）。薄片會變成上薄下厚的楔形。</li>
+          <li><b>細拋</b>時 I-beam 幾乎沿著薄片面打，只在面上「刮」一層。實際光束有尾巴（tail），所以挖出的壁不是正好平行光束，而是有一點 taper（壁角比光束多幾度）。傾角補償不足時，下端較厚；補償過多時，下端較薄。</li>
         </ol>
-        <p><b>為什麼先 54°／50°，再 53°／R180°／53°？</b></p>
-        <ol>
-          <li>設壁的 taper 為 τ（示意：粗拋 2°、細拋 1°）。拋某一面時，讓光束朝那一面多傾 τ，壁角就變成「光束偏角 + τ」剛好抵銷成 0°，這面就是直的。</li>
-          <li>傾角 52° 時光束正好沿薄片面。在 R 不動下，兩面的「多傾」方向相反：一面要 52°+2° = 54°，另一面要 52°−2° = 50°，兩面都直、互相平行，厚度上下一致。</li>
-          <li>細拋 τ ≈ 1°：一面用 53°（52°+1°）。另一面若還用同一個 R，就得 51°；改成 R 轉 180°，另一面轉到原來那一側，一樣用 53° 就行。所以是 53° → R180° → 53°。</li>
-          <li>角度弄反（例如該 54° 的面用 50°），壁角變成 2τ，薄片會變成楔形（一端厚、一端薄）；只拋一面則只有一側變薄。數值都是示意，實際 taper 依束流、材料而定。</li>
-        </ol>
+        <p><b>為什麼先 54°／50°，再 53.5°／R180°／53.5°？</b></p>
+        <ul>
+          <li>粗拋時，先以 54° 清修一面，再以 50° 清修另一面，全程保持 R 不變。模型在上端保留較多材料，粗拋後截面呈上寬下窄的倒梯形。</li>
+          <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面。每次比較都從同一個粗拋截面開始。</li>
+          <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
+        </ul>
         <p><b>grid post</b></p>
         <ol>
           <li>取出後，探針帶著薄片移到 TEM 半圓銅網上的柱子（post）旁邊，貼上後用 GIS 沉積焊住（本教具預設 C／W GIS，一次只能伸一根），再用 I-beam 把探針切開。</li>
-          <li>焊上之後、切離探針之前，載台不能動（任何一軸都會拉斷焊點）。細拋在 post 上做，薄片頂端朝上，跟在樣品上一樣可以傾角拋光。</li>
+          <li>焊上之後、切離探針之前，載台不能動（任何一軸都會拉斷焊點）。延伸練習也可在 post 上拋光，薄片頂端朝上，跟在樣品上一樣可以傾角拋光。</li>
           <li>本教具的 post 是通用示意形狀，位置、大小都不是任何實際產品。</li>
         </ol>
         <p><b>plan-view 和 cross-section</b></p>
@@ -4355,11 +4375,24 @@ function Wo(n, t, e, i) {
     let x = Be(i.tp * 2 - a, 0, 1), m = (n.a - n.T / 2) / n.M, p = Math.min(n.M - 1, Math.floor((n.a - s) / m));
     o = Math.max(o, n.Dw * Be(x * n.M - p, 0, 1));
   }
-  let c = i.pt ?? 0.08, l = i.step >= 1 && c > 1e-5 && s <= n.a + 0.25 && r <= n.L / 2, h = [[-Ht.SAMPLE.thick, o > 0 ? -o : l ? c : 0]];
+  let c = i.pt ?? 0.08;
+  if(i.dep7&&s>.035)c=i.dep7.i>0 ? .02+.06*i.dep7.i : 0;
+  let l = i.step >= 1 && c > 1e-5 && s <= n.a + 0.25 && r <= n.L / 2, h = [[-Ht.SAMPLE.thick, o > 0 ? -o : l ? c : 0]];
   if (i.step >= 2 && Gp(i.rs) || i.step >= 3 && Gp(i.ts)) {
     let x = i.step >= 1 && c > 1e-5 && s <= n.a + 0.25 && r <= n.L / 2;
     h = [[-Ht.SAMPLE.thick, x ? c : 0]];
     for (let [m, p] of _b(n, t, e, i)) h = Fp(h, -p, m <= 1e-9 ? 1 : -m);
+  }
+  // Clip the thin window only. Keep the end supports, bottom kerf and target queries on the same geometry.
+  if(i.finish7 && s<n.a && r<n.L/2-.2){
+    for(const sign of [1,-1]){
+      const [top,bot]=sign>0?i.finish7.pos:i.finish7.neg, x=t*sign;
+      if(x>Math.max(top,bot))h=Fp(h,-n.Dw,1);
+      else if(x>Math.min(top,bot)){
+        const depth=n.Dw*(x-top)/(bot-top);
+        h=bot>top?Fp(h,-depth,1):Fp(h,-n.Dw,-depth);
+      }
+    }
   }
   let u = -n.D, d = false;
   if (i.step >= 4) {
@@ -4433,7 +4466,7 @@ function Iu(n, t) {
   let d = Bp.length, f = o / d, _ = Math.abs(n.tx) < n.a && Math.abs(n.ty) < n.L / 2, x;
   t.step < 2 ? x = "pending" : f >= 0.95 ? x = _ ? "thinned" : "offcut" : c >= l ? f > 0.03 ? x = h >= o / 2 ? "thinned" : "partcut" : n.tz - e < -n.Dw || Math.abs(n.ty) + e > n.L / 2 - 0.2 ? x = "thick" : x = "ok" : x = _ ? "shallow" : "offcut", t.step >= 5 && !i.ok && (x === "ok" || x === "thick") && (x = "stuck");
   let m = c >= l && c > 0 ? "lam" : "sample", p = Math.round(f * 100), v = db[x];
-  return x === "ok" && t.step >= 4 && t.tp != null && t.tp < 1 && (v = "成功取樣：目標點在薄片內（還沒細拋；之後在 grid post 上拋薄，示意）"), (x === "thinned" || x === "partcut") && (v += f >= 0.95 ? "（全部）" : "（約 " + p + "%）"), x === "offcut" && f >= 0.95 && (v = "切偏：目標點的位置被挖成溝槽，已被打掉"), { code: x, msg: v, body: m, removed: f, lamFrac: c / d, sampleFrac: l / d, bbox: o < d ? u : null, bad: ["thinned", "partcut", "shallow", "offcut", "stuck"].includes(x) };
+  return x === "ok" && t.step >= 4 && !t.finish7 && t.tp != null && t.tp < 1 && (v = "成功取樣：目標點在薄片內（尚未完成原位細拋）"), (x === "thinned" || x === "partcut") && (v += f >= 0.95 ? "（全部）" : "（約 " + p + "%）"), x === "offcut" && f >= 0.95 && (v = "切偏：目標點的位置被挖成溝槽，已被打掉"), { code: x, msg: v, body: m, removed: f, lamFrac: c / d, sampleFrac: l / d, bbox: o < d ? u : null, bad: ["thinned", "partcut", "shallow", "offcut", "stuck"].includes(x) };
 }
 function Du(n, t = "J", e = 0) {
   let i = Iu(n, { step: 5, rp: 1, tp: g.preThin ? 1 : 0, cp: 1, mode: t, cut: true, lifted: false, cutTilt: e }), s = [];
@@ -4491,16 +4524,16 @@ function im(n, t, e, i, s) {
 }
 var Au = Object.freeze({ E_MAX: 0.02, I_MAX: 0.06, IBID_TILT_TOL: 1 }), Hr = (n) => Au.E_MAX * (n.e || 0) + Au.I_MAX * (n.i || 0);
 function sm(n, { gisIn: t, gisStatus: e, tilt: i, dep: s, step: r }) {
-  if (r !== 1) return { ok: false, msg: "沉積保護層在步驟 1 做（先到「切片步驟」選 1 保護層）。" };
+  if (r !== 1) return { ok: false, msg: "請先到切片步驟選 Mark 或保護層。" };
   if (!t) return { ok: false, msg: "先插入 GIS：沒有前驅氣體就沒有東西可以沉積。" };
   if (e === "hit") return { ok: false, msg: "GIS 撞到樣品／台面，請先退出 GIS 或調整 WD。" };
-  if (n === "E") return (s.i || 0) > 0 ? { ok: false, msg: "已經有 IBID 層：表面已被離子打過，再補 EBID 也救不回來。請「重設保護層」後照順序做。" } : (s.e || 0) >= 1 ? { ok: false, msg: "EBID 薄層已完成，下一步傾到 52° 做 IBID。" } : { ok: true, msg: "EBID：E-beam 分解吸附在表面的前驅氣體，沉積薄而溫和的第一層（不打入 Ga、不損傷表面）。" };
+  if (n === "E") return (s.i || 0) > 0 ? { ok: false, msg: "已經有 IBID 層：表面已被離子打過，再補 EBID 也救不回來。請「重設保護層」後照順序做。" } : (s.e || 0) >= 1 ? { ok: false, msg: "Pt Mark已完成，下一步傾到 52° 做 IBID。" } : { ok: true, msg: "EBID：E-beam 分解吸附在表面的前驅氣體，沉積薄而溫和的第一層（不打入 Ga、不損傷表面）。" };
   if (Math.abs(i - _e) > Au.IBID_TILT_TOL) return { ok: false, msg: "IBID 要傾到 52°：I-beam 垂直樣品面，保護層才鋪得均勻（目前 " + i.toFixed(1) + "°）。" };
-  if ((s.i || 0) >= 1) return { ok: false, msg: "IBID 厚層已完成，可以進入步驟 2 粗挖。" };
+  if ((s.i || 0) >= 1) return { ok: false, msg: "C／W 保護層已完成，可以進入粗挖。" };
   let a = (s.e || 0) < 1;
-  return { ok: true, bare: a, msg: a ? "⚠ 表面還沒有完整的 EBID 薄層：IBID 一開始，Ga 離子會直接打傷並植入最上層。" : "IBID：I-beam 分解前驅氣體，沉積快、較厚；底下已有 EBID 層保護表面。" };
+  return { ok: true, bare: a, msg: a ? "⚠ 表面還沒有完整的 Pt Mark：IBID 一開始，Ga 離子會直接打傷並植入最上層。" : "IBID：I-beam 分解前驅氣體，沉積快、較厚；Pt 細線標示加工位置。" };
 }
-var pn = Object.freeze({ ROUGH: 2, COARSE: 2, FINE: 1 }), ss = Object.freeze({ COARSE_MARGIN: 0.04, NS: 28, MAX_ALPHA: 12, TOL: 0.012, WEDGE: 0.03, OFFSET: 0.03 });
+var pn = Object.freeze({ ROUGH: 2, COARSE: 2, FINE: 1.5 }), ss = Object.freeze({ COARSE_MARGIN: 0.04, NS: 28, MAX_ALPHA: 12, TOL: 0.012, WEDGE: 0.03, OFFSET: 0.03 });
 function Yo(n, t = 0) {
   let e = Kp(n, t), i = -e[2];
   return { d: e, alpha: Ui(Math.acos(Be(i, -1, 1))), gx: Ui(Math.atan2(e[0], i)), gy: Ui(Math.atan2(e[1], i)), sx: e[0] / i, sy: e[1] / i };
@@ -4604,7 +4637,7 @@ var ku = (n, t) => {
   let e = zu(n), i = Sn(n, t);
   return [i[0] + e[0], i[1] + e[1], i[2]];
 };
-var Xs = me.WD_COINCIDENCE_MM, mm = me.I_NOSE_DIST_MM, gm = me.E_NOSE_DIST_MM, xb = me.I_WD_COINCIDENCE_MM, Ie = me.SAMPLE, Gs = me.PLATE, yb = '"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif', _m = 5092351, xm = 16747069, Ve = (n, t, e) => new P(n, e, -t), D = (n) => document.getElementById(n), $n = (n, t, e) => Math.max(t, Math.min(e, n)), ym = { PE: "保護層（EBID）", P: "保護層", L1: "膜層 1", L2: "膜層 2", L3: "膜層 3", L4: "膜層 4", S: "基板" }, g = { tilt: 0, wd: Xs, step: 0, preset: "reset", vis: { ebeam: true, ibeam: true, cols: true, stage: true, sample: true, labels: true, guides: true, cutmark: true, xray: false, section: false, axes: true, pattern: true }, cutMode: "U", autoSection: false, params: { ...Zc }, target: { ...Vo }, prog: 1, playing: false, stageOff: [0, 0], rot: 0, cutRot: null, gis: { k: 0, want: 0, id: "CW", gas: { CW: "W", PT: "Pt" } }, dep: { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "Pt" }, mill: null, roughPose: null, thinPose: null, preThin: false, guided: false, post: { mode: "xs", phase: "none", prof: null, base: null, pose: null }, cutTilt: null, ndl: { tip: [0, 0, 0], az: 90, el: 35, phase: "approach", weld: null, weldT: null, lamRel: null, fine: false, msg: "" } }, Z = Kc(g.params, g.target), Gu = D("stage"), ds = D("cv"), zi;
+var Xs = me.WD_COINCIDENCE_MM, mm = me.I_NOSE_DIST_MM, gm = me.E_NOSE_DIST_MM, xb = me.I_WD_COINCIDENCE_MM, Ie = me.SAMPLE, Gs = me.PLATE, yb = '"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",sans-serif', _m = 5092351, xm = 16747069, Ve = (n, t, e) => new P(n, e, -t), D = (n) => document.getElementById(n), $n = (n, t, e) => Math.max(t, Math.min(e, n)), ym = { PE: "Pt Mark", P: "保護層", L1: "膜層 1", L2: "膜層 2", L3: "膜層 3", L4: "膜層 4", S: "基板" }, g = { tilt: 0, wd: Xs, step: 0, preset: "reset", vis: { ebeam: true, ibeam: true, cols: true, stage: true, sample: true, labels: true, guides: true, cutmark: true, xray: false, section: false, axes: true, pattern: true }, cutMode: "U", autoSection: false, params: { ...Zc }, target: { ...Vo }, prog: 1, playing: false, stageOff: [0, 0], rot: 0, cutRot: null, gis: { k: 0, want: 0, id: "CW", gas: { CW: "W", PT: "Pt" } }, dep: { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "W" }, mill: null, roughPose: null, thinPose: null, preThin: false, guided: false, post: { mode: "xs", phase: "none", prof: null, base: null, pose: null }, cutTilt: null, ndl: { tip: [0, 0, 0], az: 90, el: 35, phase: "approach", weld: null, weldT: null, lamRel: null, fine: false, msg: "" } }, Z = Kc(g.params, g.target), Gu = D("stage"), ds = D("cv"), zi;
 try {
   zi = new Eo({ canvas: ds, antialias: true, powerPreference: "high-performance" });
 } catch (n) {
@@ -4709,8 +4742,12 @@ function am(n, t, e, i) {
   return a.filter((o, c) => c === 0 || o - a[c - 1] > 1e-4);
 }
 function xi() {
+  if(g.finish7 && (Z.T!==g.params.T || Z.D!==g.params.D || Z.L!==g.params.L || Z.W!==g.params.W)){
+    g.finish7=null;g.phase7=0;note46("切片大小已更改，請重新粗拋。");
+  }
   Z = Kc(g.params, g.target, sd(), wm()), g.target.x = Z.sx, g.target.y = Z.sy, g.target.z = Z.tz, ga.position.set(g.stageOff[0], g.stageOff[1], 0), nr.rotation.z = It(g.rot), qe.position.set(Z.ox, Z.oy, 0), qe.rotation.z = Z.psi, ta.uT2S.value.makeRotationZ(Z.psi).setPosition(Z.ox, Z.oy, 0), ta.uReg.value.set(Z.ox, Z.oy, Z.psi, 0), ta.uRegH.value.set(Z.XRg, Z.YR);
-  let n = (Z.a - Z.T / 2) / Z.M, t = [];
+  let n = (Z.a - Z.T / 2) / Z.M, t = [-.035,.035];
+  for(let q=1;q<55;q++)t.push(Z.a*q/55,-Z.a*q/55);
   for (let a of [-1, 1]) {
     t.push(a * Z.T / 2, a * Z.a, a * (Z.a + Z.W), a * Z.XS, a * (Z.a + 0.25), a * (Z.a + Z.uw));
     for (let o = 1; o < Z.M; o++) t.push(a * (Z.T / 2 + o * n));
@@ -4745,12 +4782,17 @@ var Gi = () => g.mill ? g.mill.rot : g.rot, wm = () => -It(Gi()), eo = () => g.c
 function Js() {
   let n = g.ndl, t = g.step;
   // Pre-thinning uses its own progress over completed U/J cut geometry.
-  return { step: t===3 ? 4 : t, rp: t === 2 ? g.prog : t > 2 ? 1 : 0, tp: t === 3 ? g.prog : t > 3 && g.preThin ? 1 : 0, cp: t === 4 ? g.prog : t===3 || t > 4 ? 1 : 0, mode: g.cutMode, cut: t >= 5 && (n.phase === "cut" || n.phase === "lifted" || g.post.phase !== "none"), lifted: t >= 5 && (n.phase === "lifted" || g.post.phase !== "none"), cutTilt: eo(), rot: Zs(), pt: Hr(g.dep), rs: pl("rough"), ts: pl("thin") };
+  return { dep7:g.dep,finish7:g.finish7,step: t===3 ? 4 : t, rp: t === 2 ? g.prog : t > 2 ? 1 : 0, tp: t === 3 ? g.prog : t > 3 && g.preThin ? 1 : 0, cp: t === 4 ? g.prog : t===3 || t > 4 ? 1 : 0, mode: g.cutMode, cut: t >= 5 && (n.phase === "cut" || n.phase === "lifted" || g.post.phase !== "none"), lifted: t >= 5 && (n.phase === "lifted" || g.post.phase !== "none"), cutTilt: eo(), rot: Zs(), pt: Hr(g.dep), rs: pl("rough"), ts: pl("thin") };
 }
 function Ln() {
   let n = Js(), t = { main: {}, lam: {} };
   for (let i of ["main", "lam"]) for (let [s] of as) t[i][s] = 0;
   let e = (i, s, r, a, o) => {
+    if(s==="PE"&&g.step===1&&g.dep.i===0&&g.dep.e<1){
+      const y=Math.min(r.y1,(g.dep.e-.5)*Z.L);
+      if(y<=r.y0)return;
+      r={...r,y1:y,yc:(r.y0+y)/2};o=.02
+    }
     let c = Hs[i][s], l = t[i][s]++, h = c.instanceMatrix.array, u = l * 16;
     h[u] = r.x1 - r.x0, h[u + 1] = 0, h[u + 2] = 0, h[u + 3] = 0, h[u + 4] = 0, h[u + 5] = r.y1 - r.y0, h[u + 6] = 0, h[u + 7] = 0, h[u + 8] = 0, h[u + 9] = 0, h[u + 10] = o - a, h[u + 11] = 0, h[u + 12] = r.xc, h[u + 13] = r.yc, h[u + 14] = (a + o) / 2, h[u + 15] = 1;
   };
@@ -4758,7 +4800,7 @@ function Ln() {
     let s = Wo(Z, i.xc, i.yc, n);
     for (let [r, a, o] of as) for (let [c, l] of s.solids) {
       let h = Math.max(c, a), u = Math.min(l, o);
-      u - h < 1e-5 || (s.lam && h >= s.lamFrom - 1e-6 ? e("lam", r, i, h, u) : e("main", r, i, h, u));
+      u - h < 1e-5 || (s.lam && h >= s.lamFrom - 1e-6 ? e("lam", r==="PE"&&Math.abs(i.xc)>.035?"P":r, i, h, u) : e("main", r==="PE"&&Math.abs(i.xc)>.035?"P":r, i, h, u));
     }
   }
   for (let i of ["main", "lam"]) for (let [s] of as) {
@@ -5068,7 +5110,7 @@ function kn() {
   Qo.visible = n.ebeam && Qo.userData.under !== false && !i, Vs.visible = n.ibeam && !Yr() && !s, od.visible = n.ebeam && !r;
   for (let [l, h] of [[Qo, s], [Vs, i]]) l.children[0].visible = !h, l.userData.glowMat.opacity = h ? 0.1 : l === Vs && Math.abs(_e - g.tilt) < 0.26 ? 0.6 : 0.28;
   na.visible = n.cols && !i, ia.visible = n.cols && !s, $u.opacity = r ? 0.1 : 0.3, ju.opacity = r ? 0.1 : 0.3;
-  let a = r || t === "detail" || t === "under";
+  let a = r || t === "under";
   Cm.visible = !r, cm.g.visible = n.axes && !a, lm.g.visible = n.axes && !a, Jr.visible = n.stage, _l.visible = n.stage, Sm.visible = n.stage, ui.visible = n.sample, js.visible = n.guides && !e, Kr.visible = n.guides;
   let o = n.labels;
   for (let l of Qs) l.s.visible = o;
@@ -5088,6 +5130,11 @@ function kn() {
   if(t==="post"||t==="postface"){
     for(let a of [ne.coin,ne.tgt,ne.lam,ne.film,ne.sub,ne.smp,ne.stg,...Object.values(hi),...cm.labs,...lm.labs])a.s.visible=false;
     cm.g.visible=lm.g.visible=false;
+  }
+  if(g.step===1&&g.mark7===1){
+    Vs.visible=ne.i.s.visible=false;
+  }else if((g.step===1&&g.mark7===2)||g.finish7&&g.step===4){
+    Qo.visible=od.visible=ne.e.s.visible=false;
   }
   for (let l of Qs) l.want = l.s.visible;
   Ce();
@@ -5142,7 +5189,7 @@ function yi(n, t) {
   g.prog = $n(n, 0, 1), g.step === 2 && (g.roughPose = g.prog >= 1 ? g.roughPose ?? { tilt: g.tilt, rot: g.rot } : null), g.step === 3 && (g.thinPose = g.prog >= 1 ? g.thinPose ?? { tilt: g.tilt, rot: g.rot } : null), g.step === 4 && (g.cutTilt = g.prog >= 1 ? g.cutTilt ?? g.tilt : null, g.cutRot = g.prog >= 1 ? g.cutRot ?? g.rot : null), g.playing = !!t && g.prog < 1, D("prog").value = String(g.prog), D("v-prog").textContent = Math.round(g.prog * 100) + "%", Ln(), bl(), kn(), xa(), Jm(), Cl();if(g.step<=4&&g.ndl.inserted)be();
 }
 function xa() {
-  let n = g.step >= 2 && g.step <= 4;
+  let n = !g.finish7 && g.step >= 2 && g.step <= 4;
   for (let t of ["b-play", "b-pause", "b-replay", "prog"]) D(t).disabled = !n;
   D("b-play").textContent = g.playing ? "播放中…" : "▶ 播放"; D("b-play").disabled=!n||g.playing;D("b-pause").disabled=!g.playing;
 }
@@ -5236,7 +5283,7 @@ function zb() {
 function ul(n) {
   if(g.ndl.phase!=="cut" || Um?.strain)return false;
   let t = g.ndl;
-  if (!zb()) return t.msg = "提不起來：薄片底部還連著樣品（步驟 3 的角度無法底切）", le("b-liftfail", true), be(), false;
+  if (!zb()) return t.msg = "提不起來：薄片底部還連著樣品（切割時的角度無法底切）", le("b-liftfail", true), be(), false;
   le("b-liftfail", false), t.msg = "", t.phase = "lifted", t.liftPose = { tilt: g.tilt, rot: g.rot }, Ln();
   let e = 0.03, i = -Z.D + 0.05, s = [];
   for (let a of [-Z.a + e, Z.a - e]) for (let o of [-Z.L / 2 + e, Z.L / 2 - e]) {
@@ -5352,7 +5399,7 @@ function Xb() {
   let n = Uu(Z), t = D("t-cutdir");
   if (!t) return n;
   let e = { perp: "垂直切（薄片 ⊥ 金屬線）", parallel: "平行切（薄片 ∥ 金屬線）", oblique: "斜切" }[n.kind], i = Gi(), s = !!g.mill;
-  t.innerHTML = '<div class="' + (n.kind === "oblique" ? "warnc" : "okc") + '">' + e + "｜夾角 " + St(n.phi, 0) + "°｜目標點" + (n.targetOnLine ? "在金屬線上" : "在兩條線之間") + "</div><div>截面會看到：" + n.msg.replace(/^[^：]{1,6}切：/, "") + '</div><div class="note">' + (s ? "溝槽已在 R = " + St(i, 0) + "° 時做好，切向已固定；現在轉 R 會連溝槽一起轉。" : "溝槽永遠沿傾斜軸（畫面左右）畫，切向由步驟 1 當下的 R 決定。") + "</div>";
+  t.innerHTML = '<div class="' + (n.kind === "oblique" ? "warnc" : "okc") + '">' + e + "｜夾角 " + St(n.phi, 0) + "°｜目標點" + (n.targetOnLine ? "在金屬線上" : "在兩條線之間") + "</div><div>截面會看到：" + n.msg.replace(/^[^：]{1,6}切：/, "") + '</div><div class="note">' + (s ? "溝槽已在 R = " + St(i, 0) + "° 時做好，切向已固定；現在轉 R 會連溝槽一起轉。" : "溝槽永遠沿傾斜軸（畫面左右）畫，切向由做 Mark 當下的 R 決定。") + "</div>";
   let r = D("nd-cutdir");
   return r && (r.innerHTML = "<div>切向：" + e + "。截面：" + n.msg.replace(/^[^：]{1,6}切：/, "") + "</div>"), D("r-cut").textContent = { perp: "⊥ 線", parallel: "∥ 線", oblique: "斜 " + St(n.phi, 0) + "°" }[n.kind], n;
 }
@@ -5368,7 +5415,7 @@ function Jm() {
     }
   }
   if (g.step < 4) {
-    n.innerHTML = '<div class="note">本例步驟 3 選擇 0° 底切：I-beam 與樣品法線夾 52°，才能斜著從薄片底下切過去。</div>', le("b-nocut", false), D("b-recut").style.display = "none";
+    n.innerHTML = '<div class="note">本例選擇 0° 底切：I-beam 與樣品法線夾 52°，才能斜著從薄片底下切過去。</div>', le("b-nocut", false), D("b-recut").style.display = "none";
     return;
   }
   let t = Fi(Z, eo(), Zs());
@@ -5397,11 +5444,14 @@ function tr(n, t) {
   let e = sm(n, { gisIn: g.gis.k >= 0.999, gisStatus: gs ? gs.status : "ok", tilt: g.tilt, dep: g.dep, step: g.step });
   if (!e.ok) return fl(e.msg, "bad"), false;
   if (We) return false;
+  if(n==="E"&&(Math.abs(g.tilt)>.1||g.gis.id!=="PT"))return fl("請回到 0° 並插入 Pt GIS。","bad"),false;
+  if(n==="I"&&g.gis.id!=="CW")return fl("請退出 Pt GIS，改用 C／W GIS。","bad"),false;
+  g.mark7=n==="E"?1:2;kn();Cl();
   let i = g.dep;
   return i.auto = false, i.first || (i.first = n), n === "E" ? i.gasE = Ks() : i.gasI = Ks(), n === "I" && e.bare && (i.damage = true), fl(e.msg, e.bare ? "bad" : "okc"), t ? (i[n === "E" ? "e" : "i"] = 1, Ln(), $r(), pi(), true) : (We = { kind: n, t0: performance.now(), dur: n === "E" ? 3500 : 2600, from: i[n === "E" ? "e" : "i"] }, $r(), true);
 }
 function Sl() {
-  We || (g.dep = { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "Pt" }, $s.length = 0, Ln(), $r(), fl(""));
+  We || (g.dep = { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "W" }, $s.length = 0, Ln(), $r(), fl(""));
 }
 function fd() {
   if (g.gis.k > 1e-3 && g.gis.id !== "PT") {
@@ -5410,13 +5460,13 @@ function fd() {
   }
   g.step !== 1 && Ae(1, true), Sl(), $s.push(() => en(true, false, "PT"), () => {
     Math.abs(g.tilt) > 0.5 && ti(0);
-  }, () => tr("E"), () => ti(_e), () => tr("I"));
+  }, () => tr("E"), () => en(false), () => ti(_e), () => en(true,false,"CW"), () => tr("I"), () => en(false));
 }
 function $r() {
   let n = g.dep, t = D("g-pt");
   if (!t) return;
   let e = (r) => Math.round(r * 100) + "%";
-  t.innerHTML = "<div>EBID 薄層" + (n.e > 0 ? "（" + n.gasE + "）" : "") + "：<b>" + e(n.e) + "</b>｜IBID 厚層" + (n.i > 0 ? "（" + n.gasI + "）" : "") + "：<b>" + e(n.i) + "</b>｜保護層總厚 <b>" + St(Hr(n), 3) + "</b>（示意單位）</div>" + (n.auto ? '<div class="note">（跳過步驟 1：已自動補上標準保護層 EBID → IBID）</div>' : "") + (n.damage ? '<div class="bad">⚠ IBID 先打在裸表面：最上層被 Ga 離子打傷、植入（紅色薄層，示意）。實際要重做或換位置。</div>' : "") + (n.e >= 1 && n.i >= 1 && !n.damage ? '<div class="okc">✓ 保護層完成（EBID 薄層在下、IBID 厚層在上），可以進入步驟 2 粗挖。</div>' : ""), le("b-ibidfirst", n.damage && g.step <= 2), hs.visible = n.damage && g.step >= 1 && g.step <= 1, hs.visible && (hs.scale.set(2 * (Z.a + 0.25), Z.L, 0.03), hs.position.set(0, 0, -0.012));
+  t.innerHTML = "<div>Pt Mark" + (n.e > 0 ? "（" + n.gasE + "）" : "") + "：<b>" + e(n.e) + "</b>｜C／W 保護層" + (n.i > 0 ? "（" + n.gasI + "）" : "") + "：<b>" + e(n.i) + "</b>｜中心總厚 <b>" + St(Hr(n), 3) + "</b>（示意單位）</div>" + (n.auto ? '<div class="note">（已套用前置步驟的標準結果）</div>' : "") + (n.damage ? '<div class="bad">⚠ IBID 先打在裸表面：最上層被 Ga 離子打傷、植入（紅色薄層，示意）。實際要重做或換位置。</div>' : "") + (n.e >= 1 && n.i >= 1 && !n.damage ? '<div class="okc">✓ 保護層完成（Pt Mark在下、C／W 保護層在上），可以進入粗挖。</div>' : ""), le("b-ibidfirst", n.damage && g.step <= 2), hs.visible = n.damage && g.step >= 1 && g.step <= 1, hs.visible && (hs.scale.set(2 * (Z.a + 0.25), Z.L, 0.03), hs.position.set(0, 0, -0.012));
   let i = !!We;
   for (let r of ["b-ebid", "b-ibid", "b-dep0", "b-depdemo", "b-gisout", "b-gasC", "b-gasW"]) {
     let a = D(r);
@@ -5433,7 +5483,7 @@ function qb() {
   let n = D("g-status");
   if (!n || !gs) return;
   let t = g.gis.k, e = gs, i = g.gis.id, s = cs[i], r = g.gis.gas[i], a = qr, o = t >= 0.999, c = t <= 1e-3, l = (u) => u === "hit" ? "bad" : u === "warn" ? "warnc" : "okc", h = (u) => '<span style="display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-1px;border:1px solid #888;background:#' + Tn[u].color.toString(16).padStart(6, "0") + '"></span> ' + u;
-  n.innerHTML = "<div>GIS：<b>" + (c ? "兩根都已退出" : s.name + (o ? " 已插入" : " 移動中…") + "（氣體 " + r + "）") + "</b>｜一次只能伸一根，都固定在腔體上</div>" + (c ? '<div class="note">C／W GIS 在 −y 側（焊接預設用它，和探針一起伸）；Pt GIS 在 +y 側、和探針並排（保護層預設用它）。位置都是示意。</div>' : '<div class="' + l(e.status) + '">噴嘴／管子到樣品或台面最小間距 ' + St(e.min, 2) + " mm（示意）" + (e.status === "hit" ? "：已干涉！請退出 GIS 或加大 WD" : e.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>") + (!c && jn.visible ? '<div class="' + l(a.status) + '">GIS 到探針最小間距 ' + St(a.min, 2) + " mm（示意）" + (a.status === "hit" ? "：撞到探針！" : a.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>" : "") + '<div class="note">沉積顏色：' + h("Pt") + "（銀白）　" + h("C") + "（黑灰）　" + h("W") + "（紫）</div>";
+  n.innerHTML = "<div>GIS：<b>" + (c ? "兩根都已退出" : s.name + (o ? " 已插入" : " 移動中…") + "（氣體 " + r + "）") + "</b>｜一次只能伸一根，都固定在腔體上</div>" + (c ? '<div class="note">C／W GIS 在 −y 側（焊接預設用它，和探針一起伸）；Pt GIS 在 +y 側、和探針並排（Pt Mark 用它）。位置都是示意。</div>' : '<div class="' + l(e.status) + '">噴嘴／管子到樣品或台面最小間距 ' + St(e.min, 2) + " mm（示意）" + (e.status === "hit" ? "：已干涉！請退出 GIS 或加大 WD" : e.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>") + (!c && jn.visible ? '<div class="' + l(a.status) + '">GIS 到探針最小間距 ' + St(a.min, 2) + " mm（示意）" + (a.status === "hit" ? "：撞到探針！" : a.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>" : "") + '<div class="note">沉積顏色：' + h("Pt") + "（銀白）　" + h("C") + "（黑灰）　" + h("W") + "（紫）</div>";
 }
 function Yb() {
   let n = Z, t = D("t-x"), e = D("t-y"), i = D("t-z");
@@ -5442,21 +5492,22 @@ function Yb() {
   let s = Du(n, g.cutMode, 0), r = s.warnings.find((o) => o.level === "bad"), a = { deep: "溝槽太淺：目標點會留在基板", thin: "目標點會被削掉", partcut: "目標點會被切割口打掉一部分", offcut: "切偏：目標點不在薄片範圍" };
   D("b-target").textContent = r ? a[r.code] : "", le("b-target", !!r && !(g.step >= 5 && g.ndl.phase === "lifted")), D("t-warn").innerHTML = '<div class="note">預測（依目前設定，在 0° 底切並取出，未計入後續細拋）：</div>' + (s.warnings.length ? s.warnings.map((o) => '<div class="' + (o.level === "bad" ? "bad" : "warnc") + '">⚠ ' + o.msg + "</div>").join("") : '<div class="okc">✓ 目標點會包在薄片的薄化區內</div>'), wn.material.color.setHex(r ? 16719904 : 16726843), Bi !== null && Ee();
 }
-var Zb = ["<b>原始樣品</b>：多層薄膜疊在基板上。紅點是要觀察的<b>目標點</b>（可在「溝槽／目標」改位置與深度）。若目標點不在光束下，按「移動載台對準目標」。", "<b>1 保護層沉積（GIS）</b>：到「GIS／沉積」頁：插入 <b>Pt GIS</b>（一次只能伸一根）→ <b>EBID 薄層</b>（E-beam，溫和）→ 傾到 52° → <b>IBID 厚層</b>（I-beam，快、厚）。保護層蓋在薄片位置上方，之後粗挖與薄化時保護表面。也可以按「標準流程示範」。", "<b>2 兩側粗挖 trench（52°）</b>：離子束由外往內一行行掃，分幾次加深，形成外淺內深的階梯溝，中間留下較厚的薄壁。材料只會沿 I-beam 方向被打掉：傾到 52° 時 I-beam 垂直樣品面，溝壁才是直的；在其他傾角／R 做，溝會跟著光束挖歪（下方即時計算）。", "<b>（選用）原位預薄</b>：保留已完成的底切與連接部位，再修薄薄片兩側。自由模式請自行調整傾角與 R。完成後可到「探針」取片。", { U: "<b>3 U-cut</b>：切<b>下方（底切）</b>，<b>左右兩側</b>各在頂端留一小段連接撐住薄片（兩側都不切斷）。順序：底切 → 靠探針側 → 遠離探針側。<b>要先傾回 0°</b>：材料只能沿 I-beam 方向打掉，0° 時 I-beam 與法線夾 52°，才能斜著切過薄片底下；在 52° 只會往正下方挖深。橘色斜柱是光束打掉的範圍；按「看切口剖面」看得最清楚。", J: "<b>3 J-cut</b>：切<b>下方（底切）</b>與<b>靠探針那側</b>，<b>遠離探針那側</b>在頂端留一小段連接。順序：底切 → 靠探針側 → 遠離探針側。<b>要先傾回 0°</b>：材料只能沿 I-beam 方向打掉，0° 時 I-beam 與法線夾 52°，才能斜著切過薄片底下；在 52° 只會往正下方挖深。橘色斜柱是光束打掉的範圍；按「看切口剖面」看得最清楚。" }, { U: "<b>4 取出（lift-out）</b>：到「探針」頁移動探針靠近薄片 → 接觸 → 焊接 → <b>切斷兩側的小連接</b> → 提起。也可以按「自動示範」。", J: "<b>4 取出（lift-out）</b>：到「探針」頁移動探針靠近薄片 → 接觸 → 焊接 → <b>切斷遠離探針側的小連接</b> → 提起。也可以按「自動示範」。" }, "<b>5 grid post</b>：到「Grid／細拋」頁：移到 grid post → 用 GIS 焊到 post（預設 C／W GIS）→ 用 I-beam 切離探針。焊好、切離之前不要動載台。可先選剖面或 plan-view。", "<b>6 細拋：54° 與 50°</b>：薄片在 grid post 上，I-beam 幾乎沿著薄片面打。光束尾巴讓壁有約 2° 的 taper（示意），所以一面用 54°、另一面用 50°（各多傾 2°），兩面才會平行。到「Grid／細拋」頁按 A 面／B 面拋光。", "<b>7 細拋：53° → R 180° → 53°</b>：用更小束流再拋（taper 約 1°，示意）。53° 拋一面後，R 轉 180°（另一面轉到同一邊），一樣用 53° 拋另一面，兩面都多傾 1°，厚度均勻。"], Jb = (n) => {
-  let t = Zb[n];
-  return typeof t == "string" ? t : t[g.cutMode];
-}, Kb = (n) => ["原始樣品", "1 保護層沉積", "2 粗挖（52°）", "（選用）原位預薄", "3 " + g.cutMode + "-cut", "4 取出 lift-out（" + g.cutMode + "-cut）", "5 grid post", "手動粗拋","手動細拋"][n];
+var Zb = ["原始樣品","Pt Mark 與保護層","<b>兩側粗挖 · 52°</b>　I-beam 從外向內逐行掃描，挖出兩側階梯溝，中央留下較厚的薄壁。","原位修薄",{
+ U:"<b>U-cut · 0°</b>　用 I-beam 斜切底部，依序切靠探針端和遠端，兩側頂端各留一個連接點。可到「視角」看切口剖面。",
+ J:"<b>J-cut · 0°</b>　用 I-beam 斜切底部及靠探針側，遠端頂部保留一個連接點。可到「視角」看切口剖面。"
+}], Jb=n=>n===4?Zb[4][g.cutMode]:Zb[n], Kb=n=>["原始樣品","Pt Mark","粗挖","原位修薄",g.cutMode+"-cut","取出 lift-out","grid post","手動粗拋","手動細拋"][n];
 function Ae(n, t, e) {
+  if(n<=4){g.finish7=null;g.phase7=0;}
   if(n===3&&!canThin62())return false;
   const park=n===0||(n<5&&g.step>=5);
   if (n < 5 && g.step>=5) {De=null;Xe=null;rl=false;gi.length=0;xe=null;mi();}
   if(park){travel51=null;g.ndl.az=fn*90;g.ndl.el=35;D("n-az").value=g.ndl.az;D("n-el").value=g.ndl.el;D("v-az").textContent=g.ndl.az+"°";D("v-el").textContent="35°";Nm();g.ndl.inserted=false;g.ndl.tip=park51();$e()}
-  if(n===0){Bn=Jn=xe=Fn=null;gi.length=0;g.gis.k=g.gis.want=0;We=null;$s.length=0;rl=false;note46("");}
+  if(n===0){g.mark7=0;Bn=Jn=xe=Fn=null;gi.length=0;g.gis.k=g.gis.want=0;We=null;$s.length=0;rl=false;note46("");}
   if(n!==1){We=null;$s.length=0;}
   if(n===6 && g.ndl.phase!=="lifted" && g.post.phase==="none")return false;
   if(n>=7 && g.post.phase!=="free")return false;
   let i = g.step, s = g.cutMode;
-  e && (g.cutMode = e), g.step = n, n === 0 && (g.dep = { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "Pt" }, We = null, $s.length = 0), n >= 2 && Hr(g.dep) < 1e-6 && (g.dep = { e: 1, i: 1, first: "E", damage: false, auto: true, gasE: "Pt", gasI: "Pt" }), n === 0 && g.mill ? (g.mill = null, xi()) : n >= 1 && !g.mill && (g.mill = sd(), xi()), n <= 2 ? (g.cutTilt = null, g.cutRot = null) : n >= 5 && g.cutTilt == null && (g.cutTilt = g.tilt, g.cutRot = g.rot), n === 4 && (i !== 4 || s !== g.cutMode) && (g.cutTilt = null, g.cutRot = null), n <= 2 && (g.roughPose = null), (n < 3 || n===4) && (g.thinPose = null, g.preThin = false), n === 3 && (g.thinPose = null, g.preThin = true), n <= 5 && i >= 6 && tg(), n < 5 && (Rm(), le("b-liftfail", false)), D("stepnote").textContent = "步驟：" + Kb(n), document.querySelectorAll("#chips button").forEach((r) => r.classList.toggle("on", +r.dataset.s === n && (+r.dataset.s != 4 || r.dataset.m === g.cutMode))), D("stepdesc").innerHTML = n>4 ? "切片階段已結束。重新選擇切片步驟會重設後續操作。" : Jb(n), De = null, n === 5 && (i !== 5 || s !== g.cutMode) && mi(), n >= 2 && n <= 4 && !t ? yi(0, true) : yi(1, false), Ln(), be(), Jm(), $r(), pi(), kn(), Pn(), Vb(), Ce();
+  e && (g.cutMode = e), g.step = n, n === 0 && (g.dep = { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "W" }, We = null, $s.length = 0), n >= 2 && Hr(g.dep) < 1e-6 && (g.dep = { e: 1, i: 1, first: "E", damage: false, auto: true, gasE: "Pt", gasI: g.gis.gas.CW }), n === 0 && g.mill ? (g.mill = null, xi()) : n >= 1 && !g.mill && (g.mill = sd(), xi()), n <= 2 ? (g.cutTilt = null, g.cutRot = null) : n >= 5 && g.cutTilt == null && (g.cutTilt = g.tilt, g.cutRot = g.rot), n === 4 && (i !== 4 || s !== g.cutMode) && (g.cutTilt = null, g.cutRot = null), n <= 2 && (g.roughPose = null), (n < 3 || n===4) && (g.thinPose = null, g.preThin = false), n === 3 && (g.thinPose = null, g.preThin = true), n <= 5 && i >= 6 && tg(), n < 5 && (Rm(), le("b-liftfail", false)), D("stepnote").textContent = (n>4?"延伸：":"步驟：") + Kb(n), document.querySelectorAll("#chips button").forEach((r) => r.classList.toggle("on", +r.dataset.s === n && (+r.dataset.s != 4 || r.dataset.m === g.cutMode))), D("stepdesc").innerHTML = n>4 ? "切片階段已結束。重新選擇切片步驟會重設後續操作。" : Jb(n), De = null, n === 5 && (i !== 5 || s !== g.cutMode) && mi(), n >= 2 && n <= 4 && !t ? yi(0, true) : yi(1, false), Ln(), be(), Jm(), $r(), pi(), kn(), Pn(), Vb(), Ce();
 }
 var Re = new Wc(Me, ds);
 Re.enableDamping = true;
@@ -5479,10 +5530,6 @@ function $b(n) {
       return { target: Ve(0, 0, 0), pos: Ve(0, -0.05, 15) };
     case "ibeam":
       return { target: Ve(0, 0, 0), pos: Ve(14 * Math.sin(It(_e)), -0.05, 14 * Math.cos(It(_e))) };
-    case "detail": {
-      let i = Ke(It(g.tilt), Sn(It(g.rot - Gi()), [-0.82, -0.42, 0.42])), s = Math.hypot(...i), r = 7.2;
-      return { target: Ve(e[0], e[1], e[2] - 0.1), pos: Ve(e[0] + i[0] / s * r, e[1] + i[1] / s * r, e[2] + i[2] / s * r - 0.1) };
-    }
     case "needle": {
       let i = Ke(It(g.tilt), [-0.75, 0.6, 0.35]), s = Math.hypot(...i), r = 9;
       return { target: Ve(e[0], e[1], e[2]), pos: Ve(e[0] + i[0] / s * r, e[1] + i[1] / s * r, e[2] + i[2] / s * r) };
@@ -5540,13 +5587,13 @@ Re.addEventListener("change", () => {
 });
 var gi = [], Bn = null, ks = (n) => n * n * (3 - 2 * n);
 function Qn(n, t) {
-  t || (Bn = null), g.tilt = Math.round(n * 100) / 100, D("tilt").value = String(g.tilt), g.step === 4 && g.prog < 1 && Ln(), Ee(), (g.preset === "detail" || g.preset === "needle" || g.preset === "under" || g.preset==="post" || g.preset==="postface") && !An && !Ws && !D("s-step").classList.contains("on") && vi(g.preset, true);
+  t || (Bn = null), g.tilt = Math.round(n * 100) / 100, D("tilt").value = String(g.tilt), g.step === 4 && g.prog < 1 && Ln(), Ee();
 }
 function ua(n) {
-  g.wd = $n(Math.round(n * 100) / 100, me.WD_MIN_MM, me.WD_MAX_MM), D("wd").value = String(g.wd), Ee(), (g.preset === "detail" || g.preset === "needle" || g.preset === "under" || g.preset==="post" || g.preset==="postface") && !An && !Ws && !D("s-step").classList.contains("on") && vi(g.preset, true);
+  g.wd = $n(Math.round(n * 100) / 100, me.WD_MIN_MM, me.WD_MAX_MM), D("wd").value = String(g.wd), Ee();
 }
 function xs(n, t) {
-  t || (Jn = null), g.rot = Math.round((n % 360 + 360) % 360 * 100) / 100, g.step === 4 && g.prog < 1 && Ln(), Ee(), (g.preset === "detail" || g.preset === "needle" || g.preset === "under" || g.preset==="post" || g.preset==="postface") && !An && !Ws && !D("s-step").classList.contains("on") && vi(g.preset, true);
+  t || (Jn = null), g.rot = Math.round((n % 360 + 360) % 360 * 100) / 100, g.step === 4 && g.prog < 1 && Ln(), Ee();
 }
 var Jn = null;
 function ys(n) {
@@ -5769,7 +5816,14 @@ function pm() {
   let n = g.ndl, t = g.post;
   n.phase = "atpost", t.phase = "atpost";
   let e = Js();
-  t.base = rm(Z, t.mode, { rs: pl("rough"), ts: g.preThin ? pl("thin") : null, tp: g.preThin ? 1 : 0, pt: Hr(g.dep) }), t.base.source = Vr ? {...Vr} : null, t.prof = t.base, Ne.visible = false, to(), nn("薄片已貼到 grid post 側面。下一步：用 GIS 焊到 post（預設 C／W GIS）。", "okc"), be(), Pn();
+  t.base = rm(Z, t.mode, { rs: pl("rough"), ts: g.preThin ? pl("thin") : null, tp: g.preThin ? 1 : 0, pt: Hr(g.dep) }); if(g.finish7&&t.mode==="xs"){
+    const p=t.base;
+    p.ds.forEach((z,k)=>{if(z<=Z.Dw){
+      const at=([a,b])=>a+(b-a)*Math.max(0,z)/Z.Dw;
+      p.fp[k]=at(g.finish7.pos);p.fm[k]=-at(g.finish7.neg);
+    }});
+  }
+  t.base.source = Vr ? {...Vr} : null, t.prof = t.base, Ne.visible = false, to(), nn("薄片已貼到 grid post 側面。下一步：用 GIS 焊到 post（預設 C／W GIS）。", "okc"), be(), Pn();
 }
 function wl(n) {
   let t = g.ndl, e = g.post;
@@ -5816,7 +5870,7 @@ function Hi(n, t) {
   let s = g.step === 8, r = s ? pn.FINE : pn.COARSE, a = Fu(e.prof, n, i.gx, r, Ou(e.prof, n, s));
   Object.assign(a.passes[a.passes.length - 1], { step: g.step, tilt: g.tilt, rot: g.rot });
   let o = n * i.gx + r;
-  return nn((s ? "細拋 " : "粗拋 ") + rE(n) + "：傾角 " + St(g.tilt, 1) + "°、R " + St(g.rot, 0) + "°，光束在截面上斜 " + St(i.gx, 1) + "°，加上約 " + r.toFixed(0) + "° taper（示意），這一面的壁" + (Math.abs(o) < 0.3 ? "<b>垂直</b>。" : (o > 0 ? "往外斜 " : "往內斜 ") + St(Math.abs(o), 1) + "°（" + (o > 0 ? "下方較厚" : "下方較薄") + "）。"), Math.abs(o) < 0.3 ? "okc" : "warnc"), t ? (e.prof = a, to(), Pn(), true) : (_i = { t0: performance.now(), dur: 1400, from: e.prof, to: a, face: n }, true);
+  return nn((s ? "細拋 " : "粗拋 ") + rE(n) + "：傾角 " + St(g.tilt, 1) + "°、R " + St(g.rot, 0) + "°，光束在截面上斜 " + St(i.gx, 1) + "°，加上約 " + r.toFixed(1) + "° taper（示意），這一面的壁" + (Math.abs(o) < 0.3 ? "<b>垂直</b>。" : (o > 0 ? "往外斜 " : "往內斜 ") + St(Math.abs(o), 1) + "°（" + (o > 0 ? "下方較厚" : "下方較薄") + "）。"), Math.abs(o) < 0.3 ? "okc" : "warnc"), t ? (e.prof = a, to(), Pn(), true) : (_i = { t0: performance.now(), dur: 1400, from: e.prof, to: a, face: n }, true);
 }
 function md() {
   let n = g.post;
@@ -5858,7 +5912,7 @@ function Pn() {
   }, c = "";
   if (s || n.phase !== "none") {
     let l = g.step === 8, h = l ? pn.FINE : pn.COARSE;
-    c += "<div>目前傾角 <b>" + St(g.tilt, 1) + "°</b>、R（相對加工時）<b>" + St(a, 0) + "°</b>：I-beam 和薄片面夾 <b>" + St(r.alpha, 1) + "°</b>（截面上斜 " + St(r.gx, 1) + "°）</div>", c += '<div class="note">' + (l ? "手動細拋（taper 約 1°，示意）" : "手動粗拋（taper 約 2°，示意）") + "：要讓壁垂直，A 面需 " + o(1, h) + "、B 面需 " + o(-1, h) + "（照目前 R）。</div>";
+    c += "<div>目前傾角 <b>" + St(g.tilt, 1) + "°</b>、R（相對加工時）<b>" + St(a, 0) + "°</b>：I-beam 和薄片面夾 <b>" + St(r.alpha, 1) + "°</b>（截面上斜 " + St(r.gx, 1) + "°）</div>", c += '<div class="note">' + (l ? "手動細拋（taper 約 1.5°，示意）" : "手動粗拋（taper 約 2°，示意）") + "：要讓壁垂直，A 面需 " + o(1, h) + "、B 面需 " + o(-1, h) + "（照目前 R）。</div>";
   }
   if (n.prof) {
     let l = Gr(n.prof);
@@ -5880,6 +5934,7 @@ function stop46(){
   Bn=Jn=xe=We=Xe=Rn=_i=De=Fn=null;gi.length=0;$s.length=0;rl=false;g.playing=false;
   g.gis.k=0;g.gis.want=0;
   if(g.step>=5){Ae(4,true,g.cutMode);}
+  if(g.finish7&&g.phase7<6){if(g.phase7===5){xs(Gi());Qn(50);ud(true);apply7(model7(false,54))}else{g.finish7=null;g.phase7=0;Ln()}}
   xa();Ee();$r();Pn();note46("示範已停止。可自由操作、做下一步，或從頭示範。");
 }
 var ig = () => !travel51 && !Bn && !Jn && !xe && !Fn && !We && !Xe && !Rn && !$s.length && !De && !g.playing && !_i && !gi.length, de = () => new Promise((n) => {
@@ -5891,7 +5946,14 @@ var ig = () => !travel51 && !Bn && !Jn && !xe && !Fn && !We && !Xe && !Rn && !$s
 }, aE = () => {
   let n = da("rough");
   return n.std || Zo(Z, n.tilt, ei(n.rot)).std;
-}, ps = [{ name: "1 保護層（Pt GIS：EBID → 52° IBID）", done: () => g.step >= 1 && g.dep.e >= 1 && g.dep.i >= 1 && !g.dep.damage, hint: () => "到「GIS／沉積」：插入 Pt GIS → EBID 薄層 → 傾到 52° → IBID 厚層。" }, { name: "2 粗挖（52°）", done: () => (g.step > 2 || g.step === 2 && g.prog >= 1) && aE(), hint: () => "傾到 52°（I-beam 垂直樣品面），選「2 粗挖」。" + (Math.abs(g.tilt - _e) > 0.3 ? "目前 " + St(g.tilt, 1) + "°，溝會挖歪。" : "") }, { name: "3 U-cut／J-cut（0°）", done: () => (g.step===3 || g.step > 4 || g.step === 4 && g.prog >= 1) && Fi(Z, eo(), Zs()).ok, hint: () => "傾回 0°（I-beam 與法線夾 52°，才能斜切到薄片底下），選「3 U-cut」或「3 J-cut」。" }];
+}, ps = [
+ {name:"Pt Mark · 0°",done:()=>g.dep.e>=1&&g.dep.gasE==="Pt"&&!g.dep.damage,hint:()=>"用 E-beam 鍍一條 Pt 細線，標示加工位置。"},
+ {name:"C／W 保護層 · 52°",done:()=>g.dep.i>=1&&g.dep.gasI!=="Pt",hint:()=>"退出 Pt GIS，換 C／W GIS，以 I-beam 覆蓋加工區。"},
+ {name:"粗挖 · 52°",done:()=> (g.step>2||g.step===2&&g.prog>=1)&&aE(),hint:()=>"保持 52°，挖出兩側階梯溝槽。"},
+ {name:"U-cut／J-cut · 0°",done:()=> (g.step>4||g.step===4&&g.prog>=1)&&zb(),hint:()=>"傾回 0°，用 I-beam 切開底部及側邊。可直接點 U-cut 或 J-cut。"},
+ {name:"原位粗拋 · 54° → 50°",done:()=>g.phase7>=5,hint:()=>"分別清修兩側，載台 R 不轉動。"},
+ {name:"原位細拋 · R +180°",done:()=>g.phase7===6,hint:()=>"以選定的同一傾角先後細拋兩面，中間旋轉 180°。"}
+];
 function Rl() {
   let n = ps.findIndex((t) => !t.done());
   return n < 0 ? ps.length : n;
@@ -5900,6 +5962,7 @@ function canThin62(){
  return (g.step===3 || g.step===4&&g.prog>=1) && g.cutTilt!=null && zb();
 }
 function Cl(){
+ render7();
  const btn=document.querySelector('#chips [data-s="3"]');
  if(btn){btn.disabled=!canThin62()||!!Ws;btn.title=btn.disabled?"請先完成有效的 U-cut 或 J-cut":"保留切口並預薄";}
 
@@ -5913,10 +5976,10 @@ function Cl(){
  const t=Rl(),done=t>=ps.length;
  D("b-flowstep").disabled=Ws||done;D("b-flowdemo").disabled=Ws;
  let issue=g.post.prof && Gr(g.post.prof);
- let msg=done?'<div class="okc">'+(g.step===3?(g.prog<1?"預薄中，已保留底切。":"預薄完成，可到「探針」取片。"):g.step===4?"底切完成，可選擇預薄或到「探針」取片。":"切片步驟完成。")+'</div>':
+ let msg=done?'<div class="okc">原位切片完成。可比較角度，或到「探針」練習取片。</div>':
  '<div class="fi cur">→ '+ps[t].name+'</div><div class="fh">'+ps[t].hint()+'</div>';
  if(!done && !Ws && issue && issue.bad)msg+='<div class="bad">'+issue.msg+'</div>';
- n.innerHTML=msg+'<details '+(n.querySelector("details[open]")?'open':'')+'><summary style="cursor:pointer">流程進度　'+t+' / 3</summary>'+ps.map((p,i)=>'<div class="fi '+(i<t?'done':i===t?'cur':'')+'">'+(i<t?'✓ ':i===t?'→ ':'・ ')+p.name+'</div>').join('')+'</details>';
+ n.innerHTML=msg+'<details '+(n.querySelector("details[open]")?'open':'')+'><summary style="cursor:pointer">流程進度</summary>'+ps.map((p,i)=>'<div class="fi '+(i<t?'done':i===t?'cur':'')+'">'+(i<t?'✓ ':i===t?'→ ':'・ ')+p.name+'</div>').join('')+'</details>';
 }
 var Xr = async (n, t) => {
   Math.abs(g.tilt - n) < 0.01 || (t ? Qn(n) : (ti(n), await wait46()));
@@ -5924,12 +5987,23 @@ var Xr = async (n, t) => {
 async function gd(n, t) {
   if(cancel46||n>=ps.length)return;
 
-  if(n===2 && Math.abs(ei(g.rot))>0.1) xs(Gi());
-  let e = g.cutMode;
-  if (n === 0) (g.step > 1 || !g.mill) && (Ae(0, true), ud(t), t || await wait46()), g.gis.k > 1e-3 && g.gis.id !== "PT" && (en(false, t), t || await wait46()), g.step !== 1 && Ae(1, true), t ? (en(true, true, "PT"), Qn(0), Sl(), tr("E", true), Qn(_e), tr("I", true), en(false, true)) : (fd(), await wait46(), en(false), await wait46());
-  else if (n === 1) await Xr(_e, t), Ae(2, t), t || await wait46();
-  else if (n === 2) await Xr(0,t), Ae(4,t,e), t || await wait46();
-
+  if(n<4){g.phase7=0;g.finish7=null;g.mark7=n+1;}
+  if(g.gis.k>.001){en(false,t);if(!t)await wait46()}
+  if(n===0){
+    Ae(0,true);await Xr(0,t);ud(t);if(!t)await wait46();
+    Ae(1,true);g.mark7=1;
+  }
+  if(n<2){
+    if(n===1){if(g.step!==1)Ae(1,true);g.mark7=2;g.dep.i=0;g.dep.damage=false;Ln();await Xr(52,t)}
+    en(true,t,n?"CW":"PT");if(!t)await wait46();
+    if(!tr(n?"I":"E",t)){en(false,true);note46(D("g-msg").textContent);return}
+    if(!t)await wait46();en(false,t);if(!t)await wait46();Cl();return
+  }
+  if(n<4){
+    xs(Gi());await Xr(n===2?52:0,t);ud(t);if(!t)await wait46();
+    Ae(n===2?2:4,t,g.cutMode);if(!t)await wait46();return
+  }
+  await polish7(n===5,t)
 }
 async function wait46(){await de(); if(cancel46)throw Error("STOP46");}
 async function Pl(n) {
@@ -5947,7 +6021,7 @@ var sg = (n = false) => Pl(async () => {
   if(t<ps.length){await gd(t,n);if(Rl()===t)note46("此步未完成。請檢查目標位置、角度與 GIS 狀態，或從頭示範。");}
 }), rg = (n = false) => Pl(async () => {
   g.guided = true;
-  if(!n) {
+  {
     const mode=g.post.mode;Ae(0,true);g.post.mode=mode;
     Bn=Jn=xe=Fn=null;en(false,true);ua(Xs);Qn(0);Ee();
   }
@@ -5961,7 +6035,7 @@ var sg = (n = false) => Pl(async () => {
   }
 }), og = (n = false) => Pl(async () => {
   if (g.post.phase !== "free") {
-    nn("先把薄片放到 grid post（步驟 5）。", "bad");
+    nn("先把薄片放到 grid post（延伸操作）。", "bad");
     return;
   }
   Ae(7, true), md();
@@ -5971,17 +6045,129 @@ var sg = (n = false) => Pl(async () => {
     await Xr(s, n), Hi(i, n), n || await wait46();
   }
   Ae(8, true);
-  let e = [1, -1].find((i) => zs(-i, pn.FINE, t()) === 53) ?? 1;
-  await Xr(53, n), Hi(e, n), n || await wait46(), n ? xs(g.rot + 180) : (ys(g.rot + 180), await wait46()), Zr(n), n || await wait46(), Hi(-e, n), n || await wait46(), nn("錯誤示範：每次都拋到「不該用這個角度」的那一面，兩面的壁都往外斜 → 楔形（上薄下厚）。對照「完整流程」的角度。", "bad");
+  let e = [1, -1].find((i) => zs(-i, pn.FINE, t()) === 53.5) ?? 1;
+  await Xr(53.5, n), Hi(e, n), n || await wait46(), n ? xs(g.rot + 180) : (ys(g.rot + 180), await wait46()), Zr(n), n || await wait46(), Hi(-e, n), n || await wait46(), nn("錯誤示範：每次都拋到「不該用這個角度」的那一面，兩面的壁都往外斜 → 楔形（上薄下厚）。對照「完整流程」的角度。", "bad");
 });
-var lE = [[0, "原樣"], [1, "1 保護層"], [2, "2 粗挖"], [4, "3 U-cut", "U"], [4, "3 J-cut", "J"], [3, "選用：預薄"]];
-for (let [n, t, e] of lE) {
-  let i = document.createElement("button");
-  i.textContent = t, i.dataset.s = n, e && (i.dataset.m = e), i.onclick = () => {
-    if(n===3 && g.guided){Qn(_e);xs(Gi())}
-    Ae(n,false,e);
-  }, D("chips").appendChild(i);
+const labels7=["原樣","Mark","保護層","粗挖","底切","粗拋","細拋"];
+const notes7=[
+ "預設從 E-beam 看。切換或拖曳視角後，全程沿用該視角。按「切片引導」可依序示範。",
+ "<b>Mark · 0°</b>　用 E-beam 在加工位置鍍一條 Pt 細線。可用雙指或滑鼠滾輪放大。",
+ "<b>保護層 · 52°</b>　退出 Pt GIS，插入 C／W GIS，用 I-beam 沉積保護層。材料可在「GIS／沉積」選 C 或 W。",
+ Zb[2],"",
+ "<b>原位粗拋</b>　以 54° 清修第一面，再以 50° 清修另一面。R 不轉動，保留兩端支撐，截面呈上寬下窄的倒梯形。",
+ "<b>原位細拋</b>　以選定傾角拋第一面，載台 R 旋轉 180° 並重新對準，以同一傾角修另一面。"
+];
+function active7(){
+ return g.step===0?0:g.step===1?(g.dep.i>0||g.mark7===2?2:1):g.step===2?3:g.step===4?(g.phase7||4):-1
 }
+function render7(){
+ if(!D("chip70"))return;
+ const k=active7(),lab=D("lab7"),on=g.step===4&&!!g.finish7;
+ lab.hidden=!on;
+ for(const b of D("chips").children){
+  b.classList.toggle("on",+b.dataset.k7===k&&(!b.dataset.cut||g.cutMode===b.dataset.cut));
+  b.disabled=!!Ws;
+ }
+ if(k>=0){
+  const title=k===4?g.cutMode+"-cut":labels7[k];
+  D("stepnote").textContent="步驟："+title;
+  D("stepdesc").innerHTML=k===4?Jb(4):notes7[k];
+ }
+ D("cuthint").hidden=on||k<3;
+ for(const id of ["b-play","prog"])D(id).parentElement.hidden=on||k===1||k===2;
+ if(!on)return;
+ const m=g.finish7,top=m.pos[0]+m.neg[0],bot=m.pos[1]+m.neg[1];
+ const scale=46/Math.max(...m.pos,...m.neg,.01);
+ const edge=(i,side)=>60+side*scale*Math.max(0,(side===1?m.pos:m.neg)[i]);
+ const bottom=bot<=0?9+96*top/(top-bot):105;
+ D("wall7").setAttribute("d","M"+edge(0,-1)+" 9H"+edge(0,1)+"L"+(bot<=0?60:edge(1,1))+" "+bottom+"H"+(bot<=0?60:edge(1,-1))+"Z");
+ D("title7").textContent=m.text;
+ if(Ws&&g.phase7<6){
+  const fine=m.text.startsWith("細");
+  D("stepnote").textContent=fine?"步驟：細拋":"步驟：粗拋";
+  for(const b of D("chips").children)b.classList.toggle("on",+b.dataset.k7===(fine?6:5));
+  D("stepdesc").innerHTML=notes7[fine?6:5];
+ }
+ const state=m.coarse&&top>bot?"倒梯形 · 上寬下窄":bot<=0?"下端打穿":Math.abs(top-bot)<.0001?"上下等厚":top>bot?"上厚下薄":"上薄下厚";
+ D("summary7").innerHTML='<b class="'+(bot<=0?'bad':Math.abs(top-bot)<.0001?'okc':'warnc')+'">'+state+'</b><br>上端　'+top.toFixed(3)+'<br>下端　'+Math.max(0,bot).toFixed(3)+'<br>差值　'+Math.abs(top-Math.max(0,bot)).toFixed(3);
+ for(const b of lab.querySelectorAll("button,input"))b.disabled=!!Ws;
+ for(const b of D("angles7").children)b.classList.toggle("on",+b.value===+D("angle7").value);
+}
+function model7(fine,angle,pass=2,f=1){
+ const margin=Z.T/2+.06, half=Z.T/2, end=Math.min(margin,half+Z.Dw*Math.tan(It(53.5-angle)));
+ // Coarse profile in model units. Preserve stock on both faces for the subsequent fine cut.
+ const coarse=[margin+.04,margin];
+ const pre=fine?coarse:[Z.a,Z.a];
+ const side=p=>{
+  const ratio=pass>p?1:pass===p?f:0;
+  return (fine?[half,end]:coarse).map((v,j)=>pre[j]+(v-pre[j])*ratio)
+ };
+ const first=zs(1,2,0)===54?1:-1;
+ return {coarse:!fine,pos:side(first===1?1:2),neg:side(first===1?2:1),text:(fine?"細拋 "+angle+"° · R +180°":"粗拋 54° → 50° · R 不變")+(f<1?(pass===1?"　清修一面":"　清修另一面"):"　截面")};
+}
+function apply7(m){
+ g.finish7=m;Ln();xa();render7();kn();Ce()
+}
+function prepare7(k){
+ if(g.step>=5||!g.mill){Ae(0,true);Qn(0);ud(true);Ae(1,true)}
+ if(k>1&&(!g.dep.e||g.dep.e<1||g.dep.damage||g.dep.gasE!=="Pt")){
+  Object.assign(g.dep,{e:1,i:0,gasE:"Pt",first:"E",damage:false,auto:true})
+ }
+ if(k>=3&&(!g.dep.i||g.dep.i<1||g.dep.gasI==="Pt"))Object.assign(g.dep,{i:1,gasI:g.gis.gas.CW,auto:true});
+ if(k>=4&&!ps[2].done()){xs(Gi());Qn(52);Ae(2,true)}
+ if(k>=5&&!ps[3].done()){xs(Gi());Qn(0);Ae(4,true,g.cutMode)}
+ if(k===6&&!g.finish7){g.phase7=5;apply7(model7(false,54))}
+}
+async function polish7(fine,fast){
+ const angle=+D("angle7").value;
+ const start=Gi();
+ g.phase7=fine?5:4;
+ 
+ xs(start);ud(true);
+ apply7(model7(fine,angle,1,0));
+ for(const pass of [1,2]){
+   if(fine&&pass===2){
+     if(fast)xs(start+180);else{ys(start+180);await wait46()}
+   }
+   await Xr(fine?angle:pass===1?54:50,fast);ud(true);
+   if(fast)apply7(model7(fine,angle,pass,1));
+   else {
+    gi.push({t0:performance.now(),dur:1250,fn:p=>apply7(model7(fine,angle,pass,p)),end:()=>{}});
+    await wait46()
+   }
+ }
+ g.phase7=fine?6:5;
+ apply7(model7(fine,angle));Cl();
+ if(D("s-step").classList.contains("on")){
+   requestAnimationFrame(()=>{
+     const body=D("body"),lab=D("lab7");
+     const gap=lab.querySelector(".cut7").getBoundingClientRect().bottom-body.getBoundingClientRect().bottom;
+     if(gap>0)body.scrollTop+=Math.min(gap+12,Math.max(0,lab.getBoundingClientRect().top-body.getBoundingClientRect().top-4));
+   })
+ }
+}
+function run7(k,mode){
+ if(Ws||!ig()){note46("請等目前動作完成，或先暫停播放。");return}
+ if(!k){D("angle7").value=53.5;D("val7").textContent="53.5°";Ae(0,true);return}
+ if(mode)g.cutMode=mode;
+ Pl(async()=>{if(k>1)prepare7(k);await gd(k-1,false)})
+}
+for(const [i,label,mode] of [[0,"原樣"],[1,"Mark"],[2,"保護層"],[3,"粗挖"],[4,"U-cut","U"],[4,"J-cut","J"],[5,"粗拋"],[6,"細拋"]]){
+ const b=document.createElement("button");b.id="chip7"+i+(mode||"");b.textContent=label;b.dataset.k7=i;if(mode)b.dataset.cut=mode;
+ b.onclick=()=>run7(i,mode);D("chips").append(b)
+}
+function angle7change(){
+ if(Ws||g.step!==4||!g.finish7)return;
+ const a=+D("angle7").value;
+ D("val7").textContent=a+"°";g.phase7=6;
+ xs(Gi()+180);Qn(a);ud(true);apply7(model7(true,a));Cl()
+}
+D("angle7").oninput=angle7change;
+for(const a of [51,52,53,53.5,54,55]){
+ const b=document.createElement("button");b.textContent=a+"°";b.value=a;b.onclick=()=>{D("angle7").value=a;angle7change()};D("angles7").append(b)
+}
+D("demo7").onclick=()=>run7(6);
+D("back7").onclick=()=>{g.phase7=5;xs(Gi());Qn(50);ud(true);apply7(model7(false,54));Cl()};
 var hE = [["ebeam", "E-beam 光束"], ["ibeam", "I-beam 光束"], ["cols", "Pole Piece／Ion Column Nose"], ["axes", "座標軸（腔體／樣品）"], ["stage", "樣品台"], ["sample", "樣品"], ["labels", "文字標示"], ["guides", "輔助線"], ["cutmark", "切口標示（橘色）"], ["pattern", "金屬線圖案（示意）"], ["xray", "半透明樣品（看底切）"], ["section", "剖開一半（看切口剖面）"]];
 for (let [n, t] of hE) {
   let e = document.createElement("label"), i = document.createElement("input");
@@ -5995,7 +6181,12 @@ D("wd").value = String(g.wd);
 D("wdc").textContent = Xs.toFixed(1);
 D("wdc2").textContent = Xs.toFixed(1);
 D("warnc").textContent = me.WARN_CLEARANCE_MM.toFixed(1);
-D("tilt").addEventListener("input", (n) => Qn(parseFloat(n.target.value)));
+D("tilt").addEventListener("input", n=>{
+ const a=+n.target.value;
+ if(g.phase7===6&&g.step===4&&a>=50&&a<=56&&Math.abs(ei(g.rot))>179.99){
+  D("angle7").value=a;angle7change()
+ }else Qn(a)
+});
 D("rot").addEventListener("input", (n) => xs(parseFloat(n.target.value)));
 D("sx").addEventListener("input", (n) => pd(parseFloat(n.target.value), g.stageOff[1]));
 D("sy").addEventListener("input", (n) => pd(g.stageOff[0], parseFloat(n.target.value)));
@@ -6018,7 +6209,7 @@ D("b-ppv").onclick = () => {
   g.post.phase === "none" && (g.post.mode = "pv", Pn());
 };
 D("b-pgo").onclick = () => {
-  if(Tl(false)) vi("post");
+  Tl(false);
 };
 D("b-pweld").onclick = () => wl(false);
 D("b-pfree").onclick = () => {Al(false);be();kn()};
@@ -6030,20 +6221,20 @@ D("b-preset").onclick = md;
 D("b-palign").onclick = () => Zr(false);
 D("b-p54").onclick = () => ti(54);
 D("b-p50").onclick = () => ti(50);
-D("b-p53").onclick = () => ti(53);
+D("b-p53").onclick = () => ti(53.5);
 D("b-p52").onclick = () => ti(_e);
 D("b-pr180").onclick = () => ys(g.rot + 180);
 D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
 D("quickXray").onclick=()=>document.querySelector('#toggles input[data-k="xray"]').click();
-D("view62").onclick=()=>vi("reset");
+D("view62").onclick=()=>vi("ebeam");
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
   location.reload();
 };
 document.addEventListener("click",e=>{
  let b=e.target.closest("button");if(!b)return;
- if(b.id==="quickXray"||b.closest("#panelTools")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
+ if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#panelTools")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
  }
@@ -6065,7 +6256,7 @@ D("b-free").onclick = () => {
 };
 D("b-flowstep").onclick = () => sg(false);
 D("b-flowdemo").onclick = () => {
-  rg(false);
+  D("body").scrollTop=0;rg(false);
 };
 D("b-r0").onclick = () => ys(0);
 D("b-r90").onclick = () => ys(90);
@@ -6080,6 +6271,7 @@ D("b-play").onclick = () => {
   g.prog >= 1 ? yi(0, true) : (g.playing = true, xa());
 };
 D("b-pause").onclick = () => {
+  if(Ws){stop46();return}
   g.playing = false, xa();
 };
 D("b-replay").onclick = () => yi(0, true);
@@ -6140,7 +6332,7 @@ D("b-contact").onclick=()=>{
 D("b-cut").onclick = hl;
 D("b-lift").onclick = () => ul(false);
 D("b-nreset").onclick = ()=>{if(g.step>5)Ae(5,true);mi();Ee()};
-D("b-demo").onclick = () => {El(false);vi("needle")};
+D("b-demo").onclick = () => {El(false);};
 document.querySelectorAll("[data-v]").forEach((n) => n.onclick = () => vi(n.dataset.v));
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
   if(n.dataset.t==="post")Pn();if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
@@ -6297,7 +6489,7 @@ xi();
 Ae(0, true);
 Ee();
 Ll();
-vi("reset", true);
+vi("ebeam", true);
 xa();
 Nm();
 D("v-az").textContent = g.ndl.az + "°";
@@ -6306,9 +6498,7 @@ function cg(n) {
   requestAnimationFrame(cg), Qb(n), Fm();
   let t = Re.update();
   if(Vu||t){
-   if(g.step>=5 && (g.preset==="post"||g.preset==="postface")){
-      if(!An){const next=$b(g.preset);Me.position.add(next.target.clone().sub(Re.target));Re.target.copy(next.target);Me.lookAt(Re.target);Me.updateMatrixWorld(true);}
-   }
+
    if(g.post.phase!=="none"||g.ndl.phase==="lifted")hud46();
    Vu=false;Hm();zi.render(ms,Me);
  }
