@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.9.2</title>
+<title>FIB 雙束 3D 教具 V7.9.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -353,7 +353,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.9.2（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.9.3（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -4957,7 +4957,7 @@ function xi() {
       l.count = 0, l.frustumCulled = false, o.add(l), Hs[a][c] = l;
     }
   }
-  Ln(), Yb(), tE(), Ce();
+  ca();Ln(), Yb(), tE(), Ce();
 }
 function sd() {
   if (g.mill) return g.mill;
@@ -5234,10 +5234,36 @@ function Fm() {
   let e = tl.normal.toArray().map((i) => i.toFixed(4)) + "|" + tl.constant.toFixed(4);
   e !== hm && (hm = e, Ce());
 }
+// Cache both sample materials. Color and collision tint stay shared.
+const pairs793=new WeakMap();
+for(const [set,kind] of [[ra,"outer"],[Ys,"col"]]){
+ for(const [key,solid] of Object.entries(set)){
+  const ghost=om(key,kind);
+  ghost.color=solid.color;ghost.emissive=solid.emissive;
+  ghost.transparent=true;ghost.opacity=.32;ghost.depthWrite=false;
+  const pair=[solid,ghost];
+  pairs793.set(solid,pair);pairs793.set(ghost,pair);
+ }
+}
+let section793=null,refresh793=false;
 function ca() {
-  let n = g.vis.xray, t = g.vis.section, e = t ? [tl] : [];
-  for (let i of Tm()) i.transparent = n, i.opacity = n ? 0.32 : 1, i.depthWrite = !n, i.side = t ? gn : oi, i.clippingPlanes = e, i.needsUpdate = true;
-  qu.clippingPlanes = e, qu.needsUpdate = true, zi.localClippingEnabled = true, Fm(), Ce();
+  const section=!!g.vis.section;
+  if(section793!==section){
+    section793=section;
+    const planes=section?[tl]:[];
+    for(const base of Tm())for(const mat of pairs793.get(base)){
+      mat.side=section?gn:oi;mat.clippingPlanes=planes;mat.needsUpdate=true;
+    }
+    qu.clippingPlanes=planes;qu.needsUpdate=true;zi.localClippingEnabled=true;Fm();
+  }
+  const index=g.vis.xray?1:0;
+  for(const group of [Xu.children,Object.values(Hs.main),Object.values(Hs.lam)]){
+    for(const mesh of group){
+      const pair=pairs793.get(mesh.material);
+      if(pair)mesh.material=pair[index];
+    }
+  }
+  Ce();
 }
 var Bm = { under: false, needle: false, far: false };
 function zm() {
@@ -5316,7 +5342,7 @@ function kn() {
     const pressed=String(btn.dataset.v===g.preset);
     if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);
   }
-  D("quickXray").setAttribute("aria-pressed",String(!!g.vis.xray));
+  if(D("quickXray").getAttribute("aria-pressed")!==String(!!g.vis.xray))D("quickXray").setAttribute("aria-pressed",String(!!g.vis.xray));
   let n = g.vis, t = g.preset, e = Ml() < 14;
   km = e;
   let i = t === "ebeam", s = t === "ibeam", r = i || s;
@@ -6588,7 +6614,8 @@ var hE = [["ebeam", "E-beam 光束"], ["ibeam", "I-beam 光束"], ["cols", "Pole
 for (let [n, t] of hE) {
   let e = document.createElement("label"), i = document.createElement("input");
   i.type = "checkbox", i.checked = !!g.vis[n], i.dataset.k = n, i.onchange = () => {
-    g.vis[n] = i.checked, n === "section" && (g.autoSection = false), (n === "xray" || n === "section") && ca(), n === "pattern" && Ee(), n === "cutmark" && ld(), kn();
+    if(n==="xray")return setXray793(i.checked);
+    g.vis[n] = i.checked, n === "section" && (g.autoSection = false), n === "section" && ca(), n === "pattern" && Ee(), n === "cutmark" && ld(), kn();
   }, e.append(i, document.createTextNode(t)), D("toggles").appendChild(e);
 }
 D("wd").min = String(me.WD_MIN_MM);
@@ -6642,7 +6669,22 @@ D("b-p52").onclick = () => ti(_e);
 D("b-pr180").onclick = () => ys(g.rot + 180);
 D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
-D("quickXray").onclick=()=>document.querySelector('#toggles input[data-k="xray"]').click();
+const xray793=D("quickXray"),check793=document.querySelector('#toggles input[data-k="xray"]');
+function setXray793(on){
+  g.vis.xray=on;check793.checked=on;
+  xray793.setAttribute("aria-pressed",String(on));
+  refresh793=true;ca();
+}
+let touched793=false;
+xray793.addEventListener("pointerdown",e=>{
+ touched793=e.isPrimary && e.button===0 && e.pointerType==="touch";
+ if(touched793)setXray793(!g.vis.xray);
+});
+xray793.onclick=e=>{
+ const handled=touched793 && (e.detail>0 || e.pointerType==="touch");
+ touched793=false;
+ if(!handled)setXray793(!g.vis.xray);
+};
 D("view62").onclick=()=>{vi("ebeam");mode72("free")};
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -6962,7 +7004,7 @@ function cg(n) {
   // Avoid piling up stale frames on slow mobile GPUs. Input remains live.
   if(pending792){
     const status=gpu792.clientWaitSync(pending792,0,0);
-    if(status===gpu792.TIMEOUT_EXPIRED && n-submitted792<150)return;
+    if(status===gpu792.TIMEOUT_EXPIRED && n-submitted792<(refresh793?32:150))return;
     gpu792.deleteSync(pending792);pending792=null;
   }
   Qb(n);Fm();
@@ -6970,7 +7012,7 @@ function cg(n) {
   if(Vu||t){
 
    if(g.post.phase!=="none"||g.ndl.phase==="lifted")hud46();
-   Vu=false;compass72();Hm();zi.render(ms,Me);
+   refresh793=false;Vu=false;compass72();Hm();zi.render(ms,Me);
    if(mobile75.matches && (Ws||g.playing) && gpu792.fenceSync && !gpu792.isContextLost()){
      pending792=gpu792.fenceSync(gpu792.SYNC_GPU_COMMANDS_COMPLETE,0);
      submitted792=n;
@@ -6978,6 +7020,15 @@ function cg(n) {
  }
 }
 requestAnimationFrame(cg);
+// Prepare the alternate shaders before the first tap. No draw or scene change.
+{
+ const sample=new se();
+ for(const mesh of [Xu.children[0],Hs.main.L1]){
+  const mat=pairs793.get(mesh.material)[1];
+  sample.add(mesh.isInstancedMesh?new Ac(mesh.geometry,mat,1):new Ft(mesh.geometry,mat));
+ }
+ zi.compile(sample,Me,ms);
+}
 detail75(false);window.__fib.ready = true;
 
 })();
