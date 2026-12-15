@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.6</title>
+<title>FIB 雙束 3D 教具 V7.9</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -242,6 +242,110 @@ button:disabled{opacity:.38}
  #hud:focus-visible{outline:2px solid #80caff}
 }
 @container(max-height:205px){#stage #hud:not(.expanded75):has(~ .open){left:auto;right:5px;top:34px}}
+.inner:has(:is(#s-angle,#s-trench).on){max-width:940px}
+#s-angle,#s-trench{font-variant-numeric:tabular-nums}
+.grid77{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.unit77,.depth77{background:#152339;border:1px solid #354a68;border-radius:13px;padding:12px}
+.unit77{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px}
+.unit77 label,.heading77{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#c8d9ef}
+.unit77 strong{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#24477b;color:#a8d5ff;font:bold 16px system-ui}
+.unit77 b,.heading77 b{font-size:21px;text-align:right;white-space:nowrap;color:white}
+.rail77,.keys77,.aux77,.ends77{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+.rail77 input{width:0;flex:1;margin:0 3px;accent-color:#669cff}
+:is(.unit77,.aux77,.depth77) button{font-weight:500;font-family:inherit;font-size:13px;background:#1d304c;color:#d5e6ff;border:1px solid #3b5578;border-radius:8px;min-height:34px;padding:0 10px;cursor:pointer;touch-action:manipulation}
+.keys77 button{flex:1;white-space:nowrap}
+.rail77 button{font:500 20px system-ui;padding:0;width:36px}
+:is(.unit77,.aux77,.depth77) button:is(:hover,:active){background:#244e91;color:white}
+.aux77,.ends77,.fold77 summary{justify-content:space-between}
+.aux77{margin:8px 0}
+.aux77 button{background:#162236}
+.fold77{border-top:1px solid #2e405b;margin-top:6px}
+.fold77 summary{display:flex;align-items:center;list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:#c6d9f3;min-height:40px}
+.fold77 summary::-webkit-details-marker{display:none}
+.fold77 summary:after{content:"";border:solid #9fb8da;border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(45deg);margin-right:6px}
+.fold77[open] summary:after{transform:rotate(225deg)}
+.heading77 small,.ends77{font-size:12px;font-weight:400;color:#a7bdd8}
+.heading77 strong{margin-left:auto;color:#9cceff;background:#203e66;padding:4px 10px;border-radius:7px}
+.heading77 label:before{content:"";display:inline-block;background:#ff676a;border-radius:50%;width:9px;height:9px;margin-right:7px}
+.layers77{margin:12px 54px 2px;position:relative;display:grid;grid-template-columns:9fr 20fr 25fr 25fr 85fr;text-align:center;font-size:12px;line-height:24px;color:#102138;font-weight:700}
+.layers77 span{background:#c3c9d3;border-right:1px solid #141c2d}
+.layers77 span:first-child{background:#7fb2e5;border-radius:5px 0 0 5px}
+.layers77 span:nth-child(3){background:#8fd18f}
+.layers77 span:nth-child(4){background:#e0a96d}
+.layers77 span:nth-child(5){background:#405573;color:#dae8fd;border-radius:0 5px 5px 0}
+.layers77 .here{outline:2px solid white;outline-offset:-2px}
+.layers77 i{position:absolute;left:var(--pos);top:100%;height:21px;border-left:2px solid #ff7074;transform:translateX(-1px)}
+.depth77 input{accent-color:#ff7074}
+.ends77{margin:0 45px}
+#resetDepth77{background:transparent;border:0;color:#a6caff;min-height:28px;padding:0}
+#t-warn{margin:7px 0}
+#t-warn .note{margin:0}
+#s-trench>.btns button{flex:1 1 auto}
+@media(max-width:789px){
+ .grid77{grid-template-columns:1fr;gap:0;background:#152339;border:1px solid #354a68;border-radius:12px;padding:0 10px}
+ .unit77{grid-template-columns:auto 1fr auto;gap:3px 6px;border:0;border-radius:0;border-bottom:1px solid #334762;padding:6px 0;background:none}
+ .unit77:last-child{border:0}
+ .unit77 b{font-size:17px;text-align:left}
+ .unit77 label{font-size:13px;gap:5px}
+ .unit77 strong{height:23px;width:23px;font-size:14px}
+ .unit77 .keys77{grid-row:1;grid-column:3;gap:4px}
+ .unit77 .keys77 button{padding:0 8px;min-height:31px;min-width:40px}
+ .depth77{padding:9px}
+ .heading77{gap:6px}
+}
+@media(max-width:360px){
+ #body:has(:is(#s-angle,#s-trench).on){padding-inline:6px}
+ .unit77 .keys77 button{min-width:33px;padding:0 5px;font-size:12px}
+ .ends77{margin:0 25px}
+ .heading77 small{font-size:10px}
+}
+.unit77 .keys77 button.match77{border-color:#618ede;background:#244987;color:white}
+@media(min-width:790px){.aux77{flex-direction:row-reverse}.aux77 .keys77{width:calc((100% - 20px)/3)}}
+.rail77 input{--tone:#6fa5ff;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--tone) var(--fill),#415572 var(--fill)) center/100% 5px no-repeat;border:0}
+.rail77 #t-z{--tone:#ff7074}
+.rail77 input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--tone);border:2px solid #e1edff;box-shadow:0 1px 4px #0004}
+.rail77 input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--tone);border:2px solid #e1edff}
+
+#work78{--hi:#84c8ff;--line:#31496a;--soft:#1c304e;font-size:13px}
+#work78 button{font:inherit;color:#cdddf5;background:var(--soft);border:1px solid #3a5374;border-radius:8px;min-height:32px;cursor:pointer;touch-action:manipulation;padding:0 9px;white-space:nowrap}
+#work78 button:is(:active,[aria-pressed=true]){background:#264f92;border-color:#70a2f4;color:white}
+#work78 button:disabled{cursor:default}
+.bar78,.chips78,.switch78{display:flex;gap:5px;align-items:center}
+.bar78{margin:0 0 6px;gap:10px}
+.bar78 strong{font-size:15px}
+.bar78 small{font-size:12px;color:#a8bcd6}
+#b-pdef{margin-left:auto}
+.layout78,.pics78{display:grid;gap:10px;grid-template-columns:1.18fr 1fr}
+.pics78{grid-template-columns:1fr 1fr;gap:6px}
+.pics78>div{display:flex;flex-direction:column;justify-content:center;position:relative;border-radius:12px;background:radial-gradient(#263852 0.7px,transparent 1px) 0 0/13px 13px,#0f1929;border:1px solid #304562;overflow:hidden}
+.pics78 b{text-align:center;color:#b5cbe8;font-size:13px;margin-bottom:8px}
+.pics78 svg{display:block;width:100%;overflow:visible;touch-action:manipulation}
+.pics78 [data-part]{cursor:pointer}
+.pics78 text{font:600 14px system-ui;paint-order:stroke;stroke:#101b2d;stroke-width:3px;stroke-linejoin:round}
+.row78{display:grid;align-items:center;grid-template-columns:84px 45px 34px 1fr 34px;gap:6px;border-radius:9px;padding:4px 5px;border:1px solid transparent}
+.row78.sel{background:#1b304e;border-color:#416eaa}
+#work78 .row78 button[data-key78]{background:none;border:0;text-align:left;padding:0 0 0 4px;color:#bcd0eb}
+#work78 .row78.sel button[data-key78]{color:var(--hi);font-weight:600}
+.row78 output{font-size:16px;font-weight:700}
+.row78 input{margin:0;width:100%;accent-color:#6ca7ff}
+#work78 [data-nudge]{padding:0;font-size:19px}
+#tip78{margin-top:6px;line-height:1.5;color:#afc5e2;font-size:12px}
+#tip78 b{color:#ffcf83}
+.switch78,.chips78{display:none}
+@media(max-width:859px){
+.bar78 strong,.pics78 b,#work78[data-plane=top] .pics78>div+div,#work78[data-plane=side] .pics78>div:first-child,.row78:not(.sel){display:none}
+.layout78,.pics78{display:block}
+.switch78,.chips78{display:flex}
+.pics78 svg{height:clamp(108px,16dvh,151px)}
+.chips78{margin:6px 0}
+.chips78 button{flex:1;padding:0 3px!important}
+.row78{grid-template-columns:72px 40px 34px 1fr 34px;gap:4px}
+#work78 .row78 button[data-key78]{padding:0}
+.row78 output{font-size:15px}
+#tip78{margin-top:4px}
+}
+@media(max-width:360px){#work78 button{padding:0 6px}.bar78{gap:5px}}
+
 </style>
 </head>
 <body>
@@ -249,7 +353,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.6（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.9（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -327,19 +431,9 @@ button:disabled{opacity:.38}
     </div>
     <div id="body"><div class="inner">
       <section id="s-angle" class="on">
-        <div class="sub">五軸載台（X、Y 平移｜Z 高度｜T 傾斜｜R 旋轉）</div>
-        <div class="row"><label for="sx">X 平移<br><small>（示意）</small></label><input id="sx" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sx">0.00</span></div>
-        <div class="row"><label for="sy">Y 平移<br><small>（示意）</small></label><input id="sy" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sy">0.00</span></div>
-        <div class="row"><label for="wd">Z 對應 WD<br><small>（0° 時）</small></label><input id="wd" type="range" step="0.1" value="4"><span class="val" id="v-wd">4.0 mm</span></div>
-        <div class="row"><label for="tilt">T：傾角</label><input id="tilt" type="range" min="-10" max="60" step="0.5" value="0"><span class="val" id="v-tilt">0°</span></div>
-        <div class="row"><label for="rot">R：旋轉</label><input id="rot" type="range" min="0" max="359" step="1" value="0"><span class="val" id="v-rot">0°</span></div>
-        <div class="btns"><button id="b-stagezero" class="pri">Stage 歸零</button></div>
-        <div class="btns"><button id="b-totheta">傾到 52°</button><button id="b-to0">傾回 0°</button><button id="b-wdc">回到交會點高度</button></div>
-        <div class="btns"><button id="b-r0">R 0°（線⊥溝槽）</button><button id="b-r90">R 90°（線∥溝槽）</button><button id="b-rm">R −15°</button><button id="b-rp">R +15°</button></div>
-        <div class="note">R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>做 Mark 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「切片大小」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>
-        <div class="note" id="n-on">目前在交會點高度（eucentric，WD = <b id="wdc">4.0</b> mm）：兩束打在同一點，傾斜時觀察點不會跑掉。</div>
-        <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div>
-        <div class="note">WD 越短，SEM 解析度通常越好（景深變小），但離 Pole Piece（物鏡極靴）與 Ion Column Nose 越近；傾斜時樣品台一側會抬高、台面轉向離子柱，安全 WD 會隨傾角改變。間距小於 <b id="warnc">1.0</b> mm 顯示黃色警告。<br>※ 所有 mm 數字都是<b>示意值</b>，要依機台規格設定。</div>
+<div class="grid77"><div class="unit77"><label for="wd"><strong>Z</strong>WD（0°）</label><b id="v-wd"></b><div class="rail77"><button data-nudge="wd" data-dir="-1" aria-label="WD（0°）減少 0.1 mm">−</button><input id="wd" type="range" step="0.1" value="4"><button data-nudge="wd" data-dir="1" aria-label="WD（0°）增加 0.1 mm">+</button></div><div class="keys77"><button id="b-wdc">交會點</button></div></div><div class="unit77"><label for="tilt"><strong>T</strong>傾角</label><b id="v-tilt"></b><div class="rail77"><button data-nudge="tilt" data-dir="-1" aria-label="傾角減少 0.5°">−</button><input id="tilt" type="range" min="-10" max="60" step="0.5" value="0"><button data-nudge="tilt" data-dir="1" aria-label="傾角增加 0.5°">+</button></div><div class="keys77"><button id="b-to0">0°</button><button id="b-totheta">52°</button><button id="b-fine77">53.5°</button></div></div><div class="unit77"><label for="rot"><strong>R</strong>旋轉</label><b id="v-rot"></b><div class="rail77"><button data-nudge="rot" data-dir="-1" aria-label="旋轉減少 1°">−</button><input id="rot" type="range" min="0" max="359" step="1" value="0"><button data-nudge="rot" data-dir="1" aria-label="旋轉增加 1°">+</button></div><div class="keys77"><button id="b-r0">0°</button><button id="b-r90">90°</button><button id="b-half77">180°</button></div></div></div><div class="aux77"><div class="keys77"><button id="b-rm">R −15°</button><button id="b-rp">R +15°</button></div><button id="b-stagezero">載台歸零</button></div><details class="fold77"><summary>X、Y 平移</summary>        <div class="row"><label for="sx">X 平移<br><small>（示意）</small></label><input id="sx" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sx">0.00</span></div>
+        <div class="row"><label for="sy">Y 平移<br><small>（示意）</small></label><input id="sy" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sy">0.00</span></div></details>        <div class="note" id="n-on">目前在交會點高度（eucentric，WD = <b id="wdc">4.0</b> mm）：兩束打在同一點，傾斜時觀察點不會跑掉。</div>
+        <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div><details class="fold77"><summary>載台操作與工作距離</summary>        <div class="note">R 0° 時金屬線垂直溝槽，90° 時平行。R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>做 Mark 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「切片大小」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>        <div class="note">WD 越短，SEM 解析度通常越好（景深變小），但離 Pole Piece（物鏡極靴）與 Ion Column Nose 越近；傾斜時樣品台一側會抬高、台面轉向離子柱，安全 WD 會隨傾角改變。間距小於 <b id="warnc">1.0</b> mm 顯示黃色警告。<br>※ 所有 mm 數字都是<b>示意值</b>，要依機台規格設定。</div></details>
       </section>
       <section id="s-step">
         <div id="flowbox"><div class="btns"><button id="b-guided">切片引導</button><button id="b-free">自由模式</button><button id="b-flowstep" class="pri">做下一步</button><button id="b-flowdemo">示範全程</button><button id="stop46" hidden>停止示範</button></div><div id="msg46" class="note" role="status" hidden></div><div class="flow" id="flow"></div></div>
@@ -377,26 +471,21 @@ button:disabled{opacity:.38}
         <div class="note">手動操作時，先在 0° 插入 Pt GIS，使用 E-beam 畫定位線。退出 Pt GIS，傾到 52° 再插入 C／W GIS，用 I-beam 沉積保護層。可選 C 或 W。預覽按鈕會自動切換 GIS。</div>
       </section>
       <section id="s-trench">
-        <div class="sub">粗挖溝槽（示意單位）</div>
-        <div class="row"><label for="p-W">溝寬</label><input id="p-W" type="range" step="0.05"><span class="val" id="v-W"></span></div>
-        <div class="row"><label for="p-L">溝長</label><input id="p-L" type="range" step="0.05"><span class="val" id="v-L"></span></div>
-        <div class="row"><label for="p-D">溝深</label><input id="p-D" type="range" step="0.05"><span class="val" id="v-D"></span></div>
-        <div class="row"><label for="p-T">試片厚度</label><input id="p-T" type="range" step="0.01"><span class="val" id="v-T"></span></div>
-        <div class="btns"><button id="b-pdef">溝槽恢復預設</button></div>
-        <div class="sub">目標點（只移動紅點）</div>
-        <div class="row"><label for="t-x">X 位置</label><input id="t-x" type="range" step="0.05"><span class="val" id="v-tx"></span></div>
-        <div class="row"><label for="t-y">Y 位置</label><input id="t-y" type="range" step="0.05"><span class="val" id="v-ty"></span></div>
-        <div class="row"><label for="t-z">深度</label><input id="t-z" type="range" step="0.01" style="direction:rtl"><span class="val" id="v-tz"></span></div>
-        <div class="note">目標點所在層：<b id="v-tlayer"></b></div>
-        <div class="desc" id="t-warn"></div>
-        <div class="desc" id="t-fate"></div>
+<div id="work78" data-plane="top">
+<div class="bar78"><div class="switch78"><button data-plane78="top">俯視圖</button><button data-plane78="side">截面圖</button></div><strong>加工尺寸</strong><small>尺寸示意</small><button id="b-pdef">恢復尺寸</button></div>
+<div class="layout78"><div class="pics78">
+<div><b>俯視圖</b><svg id="top78" viewBox="0 0 300 156" aria-label="溝槽與保護層俯視規劃"></svg></div>
+<div><b>截面圖</b><svg id="side78" viewBox="0 0 300 156" aria-label="粗挖與薄化尺寸示意"></svg></div></div>
+<div><div class="chips78"><button data-key78="W">溝寬</button><button data-key78="L">溝長</button><button data-key78="D">溝深</button><button data-key78="P">保護層</button><button data-key78="T">試片</button></div><div class="row78" data-row78="W"><button data-key78="W">單側溝寬</button><output for="p-W" id="v-W"></output><button data-nudge="p-W" data-dir="-1" aria-label="單側溝寬 變窄">−</button><input aria-label="單側溝寬" id="p-W" type="range" step="0.05"><button data-nudge="p-W" data-dir="1" aria-label="單側溝寬 加寬">+</button></div><div class="row78" data-row78="L"><button data-key78="L">溝槽長度</button><output for="p-L" id="v-L"></output><button data-nudge="p-L" data-dir="-1" aria-label="溝槽長度 縮短">−</button><input aria-label="溝槽長度" id="p-L" type="range" step="0.05"><button data-nudge="p-L" data-dir="1" aria-label="溝槽長度 加長">+</button></div><div class="row78" data-row78="D"><button data-key78="D">溝槽深度</button><output for="p-D" id="v-D"></output><button data-nudge="p-D" data-dir="-1" aria-label="溝槽深度 變淺">−</button><input aria-label="溝槽深度" id="p-D" type="range" step="0.05"><button data-nudge="p-D" data-dir="1" aria-label="溝槽深度 加深">+</button></div><div class="row78" data-row78="P"><button data-key78="P">保護層寬</button><output for="p-P" id="v-P"></output><button data-nudge="p-P" data-dir="-1" aria-label="保護層寬 變窄">−</button><input aria-label="保護層寬" id="p-P" type="range" step="0.05"><button data-nudge="p-P" data-dir="1" aria-label="保護層寬 加寬">+</button></div><div class="row78" data-row78="T"><button data-key78="T">試片厚度</button><output for="p-T" id="v-T"></output><button data-nudge="p-T" data-dir="-1" aria-label="試片厚度 變薄">−</button><input aria-label="試片厚度" id="p-T" type="range" step="0.01"><button data-nudge="p-T" data-dir="1" aria-label="試片厚度 加厚">+</button></div></div></div>
+<div id="tip78"></div></div>
+<details class="fold77"><summary>目標點位置與深度</summary><div class="depth77"><div class="heading77"><label for="t-z">目標點深度</label><b id="v-tz"></b><small>示意單位</small><strong id="v-tlayer"></strong></div>
+<div class="layers77" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>基板</span><i></i></div><div class="rail77"><button data-nudge="t-z" data-dir="-1" aria-label="目標點深度減少 0.01">−</button><input id="t-z" type="range" step="0.01" style="direction:rtl"><button data-nudge="t-z" data-dir="1" aria-label="目標點深度增加 0.01">+</button></div><div class="ends77"><span>淺　0.06</span><button id="resetDepth77">預設 0.47</button><span>1.70　深</span></div></div>        <div class="row"><label for="t-x">X 位置</label><input id="t-x" type="range" step="0.05"><span class="val" id="v-tx"></span></div>
+        <div class="row"><label for="t-y">Y 位置</label><input id="t-y" type="range" step="0.05"><span class="val" id="v-ty"></span></div>        <div class="btns"><button id="b-tdef">目標點恢復預設</button></div></details><div class="desc" id="t-warn"></div>        <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div><div class="desc" id="t-fate"></div>
         <div class="sub">切向（薄片 vs 金屬線）</div>
         <div class="desc" id="t-cutdir"></div>
         <div class="sub">載台對準</div>
         <div class="desc" id="t-align"></div>
         <div class="note">(a) 加工中心偏離：<b id="v-toff">0.00</b>（示意）｜載台平移：<b id="v-stage">(0.00, 0.00)</b></div>
-        <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div>
-        <div class="btns"><button id="b-tdef">目標點恢復預設</button></div>
         <div class="note">數值為示意單位，比例放大，非實際 µm 尺寸。移動目標點只會移動樣品內的紅點。教具以對準後的 Mark 位置作為保護層與溝槽中心，所以要先按「移動載台對準目標」再加工；沒對準就加工，紅點會留在薄片旁（切偏）。</div>
       </section>
       <section id="s-needle">
@@ -4374,12 +4463,12 @@ function Cu(n, t, e = [0, 0], i = 0) {
 var Up = (n, t) => {
   let e = ko[n].toLocal(t);
   return qp(e[0], e[1], e[2], ko[n].N);
-}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 0.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: -0.47 });
+}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 0.4], P: [0.1, 1.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16, P: 0.9 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: -0.47 });
 function Kc(n, t = Vo, e = null, i = 0) {
   let s = {};
   for (let q in Go) s[q] = Be(Number.isFinite(+n[q]) ? +n[q] : Zc[q], ...Go[q]);
   let r = s.T, a = r + 0.24, o = a / 2, c = s.W, l = s.L, h = s.D, u = o + 1.6 * c, d = u + 0.15, f = l / 2 + 0.4, _ = d + 0.5, x = Math.abs(Math.cos(i)), m = Math.abs(Math.sin(i)), p = Math.max(0, Ht.SAMPLE.hx - (x * d + m * f) - 0.05), v = Math.max(0, Ht.SAMPLE.hy - (m * d + x * f) - 0.05), y = Ht.SAMPLE.hx - 0.3, M = Ht.SAMPLE.hy - 0.3, C = Be(+t.x || 0, -y, y), S = Be(+t.y || 0, -M, M), R = e || { x: C, y: S }, O = Be(+R.x || 0, -p, p), b = Be(+R.y || 0, -v, v), A = Sn(-i, [C - O, S - b, 0]), F = Be(t.z ?? Vo.z, ...Jc);
-  return { ...s, Tr: a, a: o, Dw: 0.75 * h, shallowD: 0.6 * h, XS: u, XR: d, YR: f, M: 4, N: 3, UC: 0.3, uw: 0.35 * c, TAB: Vp, SIDE: 0.2, ox: O, oy: b, oxMax: p, oyMax: v, txMax: y, tyMax: M, tx: A[0], ty: A[1], tz: F, sx: C, sy: S, psi: i, XRg: _, GX0: -_, GX1: _ };
+  return { ...s, Tr: a, a: o, Dw: 0.75 * h, XS: u, XR: d, YR: f, M: 4, N: 6, UC: 0.3, uw: 0.35 * c, TAB: Vp, SIDE: 0.2, ox: O, oy: b, oxMax: p, oyMax: v, txMax: y, tyMax: M, tx: A[0], ty: A[1], tz: F, sx: C, sy: S, psi: i, XRg: _, GX0: -_, GX1: _ };
 }
 function kr(n, t, e) {
   let i = Sn(n.psi || 0, [t, e, 0]);
@@ -4398,8 +4487,11 @@ function Pu(n) {
   return "S";
 }
 var as = [["P", 0.02, 0.08], ["PE", 0, 0.02], ["L1", -0.15, 0], ["L2", -0.35, -0.15], ["L3", -0.6, -0.35], ["L4", -0.85, -0.6], ["S", -Ht.SAMPLE.thick, -0.85]];
-function Jp(n, t, e) {
-  return t <= n.a ? 0 : t < n.a + n.W && e < n.L / 2 ? n.D : t < n.XS && e < n.L / 2 + 0.2 ? n.shallowD : 0;
+// Inner flat followed by five equal outer treads. Width is measured in units of W.
+function tread79(level){return .6+.2*level}
+function cut79(n,pass){
+ const j=n.N-1-pass;
+ return [n.a+n.W*tread79(j),n.L/2+.04*j]
 }
 function $c(n, t) {
   let e = Be(t, 0, 1);
@@ -4467,27 +4559,16 @@ function $p(n, t, e = 1, i = 0, s = 0, r = false) {
 }
 function Wo(n, t, e, i) {
   let s = Math.abs(t), r = Math.abs(e), a = t < 0 ? 0 : 1, o = 0;
-  if (i.step >= 2) {
-    let x = Jp(n, s, r);
-    if (x > 0) {
-      let m = Be(i.rp * 2 - a, 0, 1), p;
-      if (m >= 1) p = n.N;
-      else {
-        let v = Math.floor(m * n.N), y = m * n.N - v, M = (n.XS - s) / (n.XS - n.a);
-        p = Math.min(n.N, v + (M < y ? 1 : 0));
-      }
-      o = x * p / n.N;
-    }
-  }
+  if (i.step >= 2) o = mb(n,t,e,i.rp);
   if (i.step >= 3 && s > n.T / 2 && s < n.a && r < n.L / 2 - 0.2) {
     let x = Be(i.tp * 2 - a, 0, 1), m = (n.a - n.T / 2) / n.M, p = Math.min(n.M - 1, Math.floor((n.a - s) / m));
     o = Math.max(o, n.Dw * Be(x * n.M - p, 0, 1));
   }
   let c = i.pt ?? 0.08;
   if(i.dep7&&s>.035)c=i.dep7.i>0 ? .02+.06*i.dep7.i : 0;
-  let l = i.step >= 1 && c > 1e-5 && s <= n.a + 0.25 && r <= n.L / 2, h = [[-Ht.SAMPLE.thick, o > 0 ? -o : l ? c : 0]];
+  let l = i.step >= 1 && c > 1e-5 && s <= n.P / 2 && r <= n.L / 2, h = [[-Ht.SAMPLE.thick, o > 0 ? -o : l ? c : 0]];
   if (i.step >= 2 && Gp(i.rs) || i.step >= 3 && Gp(i.ts)) {
-    let x = i.step >= 1 && c > 1e-5 && s <= n.a + 0.25 && r <= n.L / 2;
+    let x = i.step >= 1 && c > 1e-5 && s <= n.P / 2 && r <= n.L / 2;
     h = [[-Ht.SAMPLE.thick, x ? c : 0]];
     for (let [m, p] of _b(n, t, e, i)) h = Fp(h, -p, m <= 1e-9 ? 1 : -m);
   }
@@ -4650,16 +4731,15 @@ function Zo(n, t, e = 0, i = "rough") {
   let s = Yo(t, e), r = s.alpha < 1, a = i === "rough" ? n.a : n.T / 2, o = i === "rough" ? n.D : n.Dw, c = o * s.sx, l = -n.tz * s.sx, h = n.tx - l, u = Math.abs(h) > a, d = !u && Math.abs(h) + Ht.TARGET_R > a, f = i === "rough" ? "粗挖" : "原位薄化", _;
   return r ? _ = f + "：I-beam 垂直樣品面（傾角 52°、R 同加工時），溝壁沿光束垂直往下，薄片直立、上下一樣厚（只剩光束尾巴造成約 " + pn.ROUGH.toFixed(0) + "° 的 taper，示意）。這就是粗挖用 52° 的原因。" : (_ = f + "：I-beam 和樣品法線夾 " + s.alpha.toFixed(1) + "°。材料只會沿光束被打掉，所以溝壁跟著斜 " + Math.abs(s.gx).toFixed(1) + "°（薄片截面上），整片薄片歪向一邊，溝底在深 " + o.toFixed(2) + " 處橫移 " + Math.abs(c).toFixed(2) + "（示意）。", Math.abs(s.gy) > 1 && (_ += "溝槽兩端也斜 " + Math.abs(s.gy).toFixed(1) + "°。"), _ += u ? "目標點深度處，薄片已經偏離目標點：目標點會被挖掉。" : d ? "目標點已經靠到薄片邊緣，會被挖掉一部分。" : "目標點還在薄片裡，但薄片是斜的。"), { ...s, std: r, kind: i, shiftD: c, shiftT: l, tgtOff: h, lost: u, part: d, msg: _ };
 }
-function mb(n, t, e, i) {
-  let s = Math.abs(t), r = Math.abs(e), a = t < 0 ? 0 : 1, o = Jp(n, s, r);
-  if (!(o > 0)) return 0;
-  let c = Be(i * 2 - a, 0, 1), l;
-  if (c >= 1) l = n.N;
-  else {
-    let h = Math.floor(c * n.N), u = c * n.N - h, d = (n.XS - s) / (n.XS - n.a);
-    l = Math.min(n.N, h + (d < u ? 1 : 0));
-  }
-  return o * l / n.N;
+function mb(n,t,e,i){
+ const x=Math.abs(t)-n.a,y=Math.abs(e)-n.L/2;
+ if(x<=0||x>=1.6*n.W||y>=.2)return 0;
+ const progress=Be(i*2-(t<0?0:1),0,1)*n.N;
+ const pass=Math.floor(progress);
+ const band=Math.max(0,Math.floor((x/n.W-.6)*5+1e-9)+1,Math.floor(y*25+1e-9)+1);
+ let layers=Math.min(pass,n.N-band);
+ if(pass<n.N-band && x>n.W*tread79(n.N-1-pass)*(1-progress+pass))layers++;
+ return n.D*layers/n.N
 }
 function gb(n, t, e, i) {
   let s = Math.abs(t), r = Math.abs(e), a = t < 0 ? 0 : 1;
@@ -4857,11 +4937,12 @@ function xi() {
   let n = (Z.a - Z.T / 2) / Z.M, t = [-.035,.035];
   for(let q=1;q<55;q++)t.push(Z.a*q/55,-Z.a*q/55);
   for (let a of [-1, 1]) {
-    t.push(a * Z.T / 2, a * Z.a, a * (Z.a + Z.W), a * Z.XS, a * (Z.a + 0.25), a * (Z.a + Z.uw));
+    for(let j=0;j<Z.N;j++)t.push(a*(Z.a+Z.W*tread79(j)));
+    t.push(a * Z.T / 2, a * Z.a, a * (Z.a + Z.W), a * Z.XS, a * (Z.P / 2), a * (Z.a + Z.uw));
     for (let o = 1; o < Z.M; o++) t.push(a * (Z.T / 2 + o * n));
   }
   for (let a = -(Z.a + 0.32); a <= Z.a + 0.32 + 1e-9; a += 0.04) t.push(a);
-  let e = am(Z.GX0, Z.GX1, 0.1, t), i = am(-Z.YR, Z.YR, 10, [-(Z.L / 2 + 0.2), -Z.L / 2, -(Z.L / 2 - 0.2), Z.L / 2 - 0.2, Z.L / 2, Z.L / 2 + 0.2]), s = [], r = (a, o) => {
+  let e = am(Z.GX0, Z.GX1, 0.1, t), i = am(-Z.YR, Z.YR, 10, [...Array.from({length:Z.N},(_,j)=>[-Z.L/2-.04*j,Z.L/2+.04*j]).flat(),-(Z.L / 2 + 0.2), -Z.L / 2, -(Z.L / 2 - 0.2), Z.L / 2 - 0.2, Z.L / 2, Z.L / 2 + 0.2]), s = [], r = (a, o) => {
     let c = kr(Z, a, o);
     return Math.abs(c[0]) <= Ie.hx && Math.abs(c[1]) <= Ie.hy;
   };
@@ -5200,6 +5281,13 @@ function Ee() {
     const range=g.step>=6||Math.abs(g.stageOff[j])>2.5?Math.max(6,Math.ceil(Math.abs(g.stageOff[j]))):2.5;
     D(k).min=-range;D(k).max=range;D(k).step=g.step>=6?.01:.05;
   }
+  for(const [id,match] of [["wdc",g.wd===Xs],["to0",g.tilt===0],["totheta",g.tilt===_e],["fine77",g.tilt===53.5],["r0",g.rot===0],["r90",g.rot===90],["half77",g.rot===180]])D("b-"+id).classList.toggle("match77",match);
+  for(const id of ["wd","tilt","rot","t-z"]){
+    const ctrl=D(id),v=({wd:g.wd,tilt:g.tilt,rot:g.rot,"t-z":Z.tz})[id];
+    const ratio=(v-ctrl.min)/(ctrl.max-ctrl.min);
+    const fill=Math.min(1,Math.max(0,id==="t-z"?1-ratio:ratio));
+    ctrl.style.setProperty("--fill","calc("+fill*100+"% + "+(8.5-17*fill)+"px)");
+  }
   D("r-rot").textContent = St(g.rot, 0), D("v-rot").textContent = St(g.rot, 0) + "°", D("v-sx").textContent = St(g.stageOff[0], 2), D("v-sy").textContent = St(g.stageOff[1], 2), D("rot").value = String(g.rot), D("sx").value = String(g.stageOff[0]), D("sy").value = String(g.stageOff[1]), Xb(), Vb(), (g.step === 2 || g.step === 3) && g.prog < 1 && !g.playing && Ln(), Jm(), bl(), be(), kn(), Pn(), Ce();
 }
 function le(n, t) {
@@ -5282,8 +5370,8 @@ function Ob() {
     return [x.sg * M, C, v];
   }
   if (g.step === 2) {
-    let h = Math.min(n.N - 1, Math.floor(i * n.N)), u = i * n.N - h, d = n.XS - u * (n.XS - n.a), f = d < n.a + n.W ? n.D : n.shallowD, _ = s(jo * 3.2) * (d < n.a + n.W ? n.L / 2 : n.L / 2 + 0.2);
-    return [e * d, _, -f * (h + 1) / n.N];
+    const h=Math.min(n.N-1,Math.floor(i*n.N)),u=i*n.N-h,[outer,half]=cut79(n,h);
+    return [e*(outer-u*(outer-n.a)),s(jo*3.2)*half,-n.D*(h+1)/n.N];
   }
   let r = (n.a - n.T / 2) / n.M, a = Math.min(n.M - 1, Math.floor(i * n.M)), o = i * n.M - a, c = n.a - (a + 0.5) * r, l = s(jo * 4) * (n.L / 2 - 0.2);
   return [e * c, l, -n.Dw * o];
@@ -5574,7 +5662,7 @@ function $r() {
   let n = g.dep, t = D("g-pt");
   if (!t) return;
   let e = (r) => Math.round(r * 100) + "%";
-  t.innerHTML = "<div>Pt Mark" + (n.e > 0 ? "（" + n.gasE + "）" : "") + "：<b>" + e(n.e) + "</b>｜C／W 保護層" + (n.i > 0 ? "（" + n.gasI + "）" : "") + "：<b>" + e(n.i) + "</b>｜中心總厚 <b>" + St(Hr(n), 3) + "</b>（示意單位）</div>" + (n.auto ? '<div class="note">（已套用前置步驟的標準結果）</div>' : "") + (n.damage ? '<div class="bad">⚠ IBID 先打在裸表面：最上層被 Ga 離子打傷、植入（紅色薄層，示意）。實際要重做或換位置。</div>' : "") + (n.e >= 1 && n.i >= 1 && !n.damage ? '<div class="okc">✓ 保護層完成（Pt Mark在下、C／W 保護層在上），可以進入粗挖。</div>' : ""), le("b-ibidfirst", n.damage && g.step <= 2), hs.visible = n.damage && g.step >= 1 && g.step <= 1, hs.visible && (hs.scale.set(2 * (Z.a + 0.25), Z.L, 0.03), hs.position.set(0, 0, -0.012));
+  t.innerHTML = "<div>Pt Mark" + (n.e > 0 ? "（" + n.gasE + "）" : "") + "：<b>" + e(n.e) + "</b>｜C／W 保護層" + (n.i > 0 ? "（" + n.gasI + "）" : "") + "：<b>" + e(n.i) + "</b>｜中心總厚 <b>" + St(Hr(n), 3) + "</b>（示意單位）</div>" + (n.auto ? '<div class="note">（已套用前置步驟的標準結果）</div>' : "") + (n.damage ? '<div class="bad">⚠ IBID 先打在裸表面：最上層被 Ga 離子打傷、植入（紅色薄層，示意）。實際要重做或換位置。</div>' : "") + (n.e >= 1 && n.i >= 1 && !n.damage ? '<div class="okc">✓ 保護層完成（Pt Mark在下、C／W 保護層在上），可以進入粗挖。</div>' : ""), le("b-ibidfirst", n.damage && g.step <= 2), hs.visible = n.damage && g.step >= 1 && g.step <= 1, hs.visible && (hs.scale.set(2 * (Z.P / 2), Z.L, 0.03), hs.position.set(0, 0, -0.012));
   let i = !!We;
   for (let r of ["b-ebid", "b-ibid", "b-dep0", "b-depdemo", "b-gisout", "b-gasC", "b-gasW"]) {
     let a = D(r);
@@ -5593,14 +5681,86 @@ function qb() {
   let t = g.gis.k, e = gs, i = g.gis.id, s = cs[i], r = g.gis.gas[i], a = qr, o = t >= 0.999, c = t <= 1e-3, l = (u) => u === "hit" ? "bad" : u === "warn" ? "warnc" : "okc", h = (u) => '<span style="display:inline-block;width:.9em;height:.9em;border-radius:3px;vertical-align:-1px;border:1px solid #888;background:#' + Tn[u].color.toString(16).padStart(6, "0") + '"></span> ' + u;
   n.innerHTML = "<div>GIS：<b>" + (c ? "兩根都已退出" : s.name + (o ? " 已插入" : " 移動中…") + "（氣體 " + r + "）") + "</b>｜一次只能伸一根，都固定在腔體上</div>" + (c ? '<div class="note">C／W GIS 在 −y 側（焊接預設用它，和探針一起伸）；Pt GIS 在 +y 側、和探針並排（Pt Mark 用它）。位置都是示意。</div>' : '<div class="' + l(e.status) + '">噴嘴／管子到樣品或台面最小間距 ' + St(e.min, 2) + " mm（示意）" + (e.status === "hit" ? "：已干涉！請退出 GIS 或加大 WD" : e.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>") + (!c && jn.visible ? '<div class="' + l(a.status) + '">GIS 到探針最小間距 ' + St(a.min, 2) + " mm（示意）" + (a.status === "hit" ? "：撞到探針！" : a.status === "warn" ? "：小於 " + me.WARN_CLEARANCE_MM.toFixed(1) + " mm" : "") + "</div>" : "") + '<div class="note">沉積顏色：' + h("Pt") + "（銀白）　" + h("C") + "（黑灰）　" + h("W") + "（紫）</div>";
 }
+function pick78(k,plane){
+ const work=D("work78");
+ work.dataset.key=k;
+ work.dataset.plane=plane||(k==="L"?"top":k==="D"||k==="T"?"side":work.dataset.plane);
+ draw78()
+}
+function draw78(){
+ const box=D("work78"),k=box.dataset.key||"W",plane=box.dataset.plane;
+ const {W,L,D:depth,T,P,Tr,tx,ty,tz}=Z;
+ const sig=[k,plane,W,L,depth,T,P,tx,ty,tz].join("/");
+ if(box.dataset.sig===sig)return;
+ box.dataset.sig=sig;
+ for(const el of box.querySelectorAll("[data-key78]"))el.setAttribute("aria-pressed",String(el.dataset.key78===k));
+ for(const el of box.querySelectorAll("[data-plane78]"))el.setAttribute("aria-pressed",String(el.dataset.plane78===plane));
+ for(const row of box.querySelectorAll(".row78")){
+  const key=row.dataset.row78;
+  row.classList.toggle("sel",key===k);
+  for(const btn of row.querySelectorAll("[data-dir]"))btn.disabled=btn.dataset.dir==="1"?Z[key]>=Go[key][1]:Z[key]<=Go[key][0]
+ }
+ const blue="#70beff",gold="#cca9ff",mint="#68eed1",ink="#b1c4df",accent=key=>key==="P"?gold:key==="T"?mint:blue;
+ const rect=(x,y,w,h,c,b="none",r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" stroke="${b}"/>`;
+ const line=(x,y,X,Y,c,d="")=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c}" stroke-width="1.4" stroke-dasharray="${d}"/>`;
+ const txt=(x,y,label,c,anchor="middle")=>`<text x="${x}" y="${y}" fill="${c}" text-anchor="${anchor}">${label}</text>`;
+ const group=(key,body)=>`<g data-part="${key}">${body}</g>`;
+ const pin=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.4" fill="#ff5666" stroke="white" stroke-width="1" pointer-events="none"/>`;
+ const dim=(key,x,y,len,vertical,label,lx,ly,anchor="middle")=>{
+ const c=k===key?accent(key):ink;
+ const d=Math.min(4,len/3);
+ return group(key,`<g transform="translate(${x} ${y}) rotate(${vertical?90:0})">`+line(0,0,len,0,c)+line(0,-4,0,4,c)+line(len,-4,len,4,c)+`<path d="M0 0L${d} -3v6Z M${len} 0l-${d} -3v6Z" fill="${c}"/>`+rect(0,-8,len,16,"transparent")+"</g>"+txt(lx,ly,label,c,anchor))
+ };
+ const w=W*25,h=Tr*25/2,p=P*25/2,l=L*53,x=150-l/2,y=85;
+ const trench=k==="W"||k==="L"||k==="D";
+ let top="";
+ for(const sign of [-1,1]){
+  for(let j=Z.N-1;j>=0;j--){
+   const span=w*tread79(j),extra=.04*j*53;
+   top+=group("W",rect(x-extra,y+sign*h-(sign<0?span:0),l+extra*2,span,`hsl(210 60% ${(trench?27:20)+j*6}%)`,j===5?blue:"#79bcf099",.4))
+  }
+ }
+ top+=group("P",rect(x,y-p,l,2*p,"#b585ff66",gold,1)+rect(x,y-Math.min(h,p),l,2*Math.min(h,p),k==="P"?gold:"#9666db")+line(x,y,x+l,y,"#fff4cf","4 3"));
+ top+=dim("L",x,21,l,false,"溝長 "+L.toFixed(2),150,14);
+ top+=dim("W",x+l+14,y+h,w*1.6,true,"開口",x+l+20,y+h+w*.8+5,"start");
+ top+=dim("P",x-11,y-p,2*p,true,"保護層",x-16,y+4,"end");
+ if(Math.abs(ty)*53<142&&Math.abs(tx)*25<62)top+=pin(150+ty*53,y+tx*25);
+ D("top78").innerHTML=top;
+ const a=Tr*29,t=T*29,u=W*58,cap=P*29,z=37,d=depth*50,outer=a+1.6*u;
+ let side="";
+ for(const [lo,hi,color] of [[0,.15,"#7fb2e5"],[.15,.35,"#c3c9d3"],[.35,.6,"#8fd18f"],[.6,.85,"#e0a96d"],[.85,2.32,"#52637b"]])side+=rect(8,z+lo*50,284,(hi-lo)*50,color);
+ for(const sign of [-1,1]){
+  const X=150+sign*a;
+  let path=`M${X} ${z}V${z+d}`;
+  for(let j=0;j<Z.N;j++)path+=`H${X+sign*u*tread79(j)}V${z+d*(Z.N-j-1)/Z.N}`;
+  side+=group("D",`<path d="${path}" fill="${k==="D"?"#204d77":"#142942"}" stroke="${blue}" stroke-width="1.6" stroke-linejoin="round"/>`);
+  side+=group("T",rect(sign<0?150-a:150+t,z,a-t,d*.75,"#0d2031a8")+line(150+sign*t,z,150+sign*t,z+.75*d,mint,"3 2"));
+ }
+ side+=group("T",rect(150-t,z,2*t,d*.75,k==="T"?"#21dabe66":"transparent",mint));
+ const rem=Math.min(a,cap);
+ side+=group("P",rect(150-cap,z-9,cap*2,9,"#cca9ff33",gold)+rect(150-rem,z-9,rem*2,9,gold)+txt(150,17,"保護層 "+P.toFixed(2),gold));
+ side+=dim("D",18,z,d,true,"溝深",25,z+d/2+5,"start");
+ side+=dim("W",150+a,z+d+7,u*1.6,false,"開口 "+(1.6*W).toFixed(2),150+a+u*.8,z+d+22);
+ side+=group("T",line(150-t,z+d*.75,116,139,mint)+txt(114,146,"試片 "+T.toFixed(2),mint,"end"));
+ if(Math.abs(tx)*58<140&&Math.abs(ty)<L/2)side+=pin(150+tx*58,z-tz*50);
+ D("side78").innerHTML=side;
+ const notes={W:"單側開口為溝寬設定值的 1.6 倍，平底寬為 0.6 倍。",L:"溝槽與保護層等長，兩端同步伸縮。",D:"靠近試片的槽底最深，外側分五階升至表面。",P:"紫框為沉積範圍，實色為粗挖後留下的保護層。",T:"綠框為預計薄化區，粗挖時兩側各多留 0.12。"};
+ D("tip78").innerHTML=notes[k]+(P<Tr-1e-6?" <b>保護層未覆蓋整個粗挖薄壁。</b>":"");
+}
+
 function Yb() {
   let n = Z, t = D("t-x"), e = D("t-y"), i = D("t-z");
   t.min = String(-n.txMax), t.max = String(n.txMax), e.min = String(-n.tyMax), e.max = String(n.tyMax), t.value = String(n.sx), e.value = String(n.sy), i.value = String(n.tz), D("v-tx").textContent = St(n.sx, 2), D("v-ty").textContent = St(n.sy, 2), D("v-tz").textContent = St(-n.tz, 2), D("v-tlayer").textContent = ym[Pu(n.tz)];
-  for (let o of ["W", "L", "D", "T"]) D("p-" + o).value = String(n[o]), D("v-" + o).textContent = St(n[o], 2);
+  i.setAttribute("aria-valuetext",St(-n.tz,2)+"，"+ym[Pu(n.tz)]);
+  const strip=document.querySelector(".layers77");
+  strip.style.setProperty("--pos",100*(Jc[1]-n.tz)/(Jc[1]-Jc[0])+"%");
+  [...strip.querySelectorAll("span")].forEach((el,j)=>el.classList.toggle("here",Pu(n.tz)===["L1","L2","L3","L4","S"][j]));
+  for (let o of ["W", "L", "D", "T", "P"]) D("p-" + o).value = String(n[o]), D("v-" + o).textContent = St(n[o], 2);
+  draw78();
   let s = Du(n, g.cutMode, 0), r = s.warnings.find((o) => o.level === "bad"), a = { deep: "溝槽太淺：目標點會留在基板", thin: "目標點會被削掉", partcut: "目標點會被切割口打掉一部分", offcut: "切偏：目標點不在薄片範圍" };
   D("b-target").textContent = r ? a[r.code] : "", le("b-target", !!r && !(g.step >= 5 && g.ndl.phase === "lifted")), D("t-warn").innerHTML = '<div class="note">預測（依目前設定，在 0° 底切並取出，未計入後續細拋）：</div>' + (s.warnings.length ? s.warnings.map((o) => '<div class="' + (o.level === "bad" ? "bad" : "warnc") + '">⚠ ' + o.msg + "</div>").join("") : '<div class="okc">✓ 目標點會包在薄片的薄化區內</div>'), wn.material.color.setHex(r ? 16719904 : 16726843), Bi !== null && Ee();
 }
-var Zb = ["原始樣品","Pt Mark 與保護層","<b>兩側粗挖 · 52°</b>　I-beam 從外向內逐行掃描，挖出兩側階梯溝，中央留下較厚的薄壁。","原位修薄",{
+var Zb = ["原始樣品","Pt Mark 與保護層","<b>兩側粗挖 · 52°</b>　I-beam 由外向內掃描，逐層縮小開口，形成平底與階梯外壁，中央留下較厚的薄壁。","原位修薄",{
  U:"<b>U-cut · 0°</b>　用 I-beam 斜切底部，依序切靠探針端和遠端，兩側頂端各留一個連接點。可到「視角」看切口剖面。",
  J:"<b>J-cut · 0°</b>　用 I-beam 斜切底部及靠探針側，遠端頂部保留一個連接點。可到「視角」看切口剖面。"
 }], Jb=n=>n===4?Zb[4][g.cutMode]:Zb[n], Kb=n=>["原始樣品","Pt Mark","粗挖","原位修薄",g.cutMode+"-cut","取出 lift-out","grid post","手動粗拋","手動細拋"][n];
@@ -6497,6 +6657,21 @@ D("b-flowstep").onclick = () => sg(false);
 D("b-flowdemo").onclick = () => {
   D("body").scrollTop=0;rg(false);
 };
+D("b-half77").onclick=()=>ys(180);
+D("b-fine77").onclick=()=>ti(53.5);
+function set77(input,value){
+ input.value=String(value);
+ input.dispatchEvent(new Event("input",{bubbles:true}));
+}
+D("resetDepth77").onclick=()=>set77(D("t-z"),Vo.z);
+for(const b of document.querySelectorAll("[data-nudge]"))b.onclick=()=>{
+ const id=b.dataset.nudge,input=D(id),dir=Number(b.dataset.dir);
+ if(input.disabled)return;
+ if(id==="rot")Jn=null;
+ if(id==="tilt")Bn=null;
+ const next=+input.value+dir*(+input.step)*(id==="t-z"?-1:1);
+ set77(input,id==="rot"?(next+360)%360:next);
+};
 D("b-r0").onclick = () => ys(0);
 D("b-r90").onclick = () => ys(90);
 D("b-rm").onclick = () => ys(g.rot - 15);
@@ -6515,12 +6690,24 @@ D("b-pause").onclick = () => {
 };
 D("b-replay").onclick = () => yi(0, true);
 D("prog").addEventListener("input", (n) => yi(parseFloat(n.target.value), false));
-for (let n of ["W", "L", "D", "T"]) {
+for (let n of ["W", "L", "D", "T", "P"]) {
   let t = D("p-" + n);
   t.min = String(Go[n][0]), t.max = String(Go[n][1]), t.addEventListener("input", () => {
     g.params[n] = parseFloat(t.value), xi(), g.step >= 5 && (g.step>5 && Ae(5,true),mi()), Ee();
   });
 }
+D("work78").addEventListener("click",e=>{
+ const node=e.target.closest("[data-part],[data-key78],[data-plane78]");
+ if(!node)return;
+ const plane=node.dataset.plane78;
+ if(plane)pick78(plane==="side"?"D":"W",plane);
+ else pick78(node.dataset.part||node.dataset.key78);
+});
+for(const row of D("work78").querySelectorAll(".row78")){
+ row.addEventListener("focusin",()=>pick78(row.dataset.row78));
+ row.addEventListener("pointerdown",()=>pick78(row.dataset.row78));
+}
+draw78();
 D("b-pdef").onclick = () => {
   g.params = { ...Zc }, xi(), g.step >= 5 && (g.step>5 && Ae(5,true),mi()), Ee();
 };
@@ -6686,7 +6873,7 @@ window.__fib = { state: g, SC: me, stageZero: jm, v33: { flowAuto: (n, t = true)
   return Ne.getWorldPosition(n), te.worldToLocal(n), n.toArray();
 })(), lamParent: Ne.parent === fi ? "needle" : "trench", targetParent: wn.parent === Ne ? "lam" : "trench", targetVisible: wn.visible, ghost: ls.visible }), recut: () => {
   Qn(0), yi(1, false);
-}, info: () => ({ landing: zn, collision: Bi && { min: Bi.min, status: Bi.status, E: Bi.E, I: Bi.I }, readouts: bu(_e, g.tilt), scene: uE(), trench: { W: Z.W, L: Z.L, D: Z.D, T: Z.T, ox: Z.ox, oy: Z.oy, tz: Z.tz, tx: Z.tx, ty: Z.ty, psi: Z.psi }, rot: g.rot, targetCheck: Du(Z, g.cutMode, 0), banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), hud: { tilt: D("r-tilt").textContent, wd: D("r-wd").textContent, sep: D("r-sep").textContent, clr: D("r-clr").textContent, i: D("r-i").textContent, e: D("r-e").textContent } }), orient: () => {
+}, info: () => ({ landing: zn, collision: Bi && { min: Bi.min, status: Bi.status, E: Bi.E, I: Bi.I }, readouts: bu(_e, g.tilt), scene: uE(), trench: { W: Z.W, L: Z.L, D: Z.D, T: Z.T, P: Z.P, ox: Z.ox, oy: Z.oy, tz: Z.tz, tx: Z.tx, ty: Z.ty, psi: Z.psi }, rot: g.rot, targetCheck: Du(Z, g.cutMode, 0), banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), hud: { tilt: D("r-tilt").textContent, wd: D("r-wd").textContent, sep: D("r-sep").textContent, clr: D("r-clr").textContent, i: D("r-i").textContent, e: D("r-e").textContent } }), orient: () => {
   Me.updateMatrixWorld(true);
   let n = Me.matrixWorld.elements, t = new P(n[0], n[1], n[2]), e = new P(n[4], n[5], n[6]), i = (o) => [o.x, -o.z, o.y], s = i(t), r = i(e), a = (o) => {
     let c = [["+X 樣品", 0, 1], ["+Y 傾斜軸", 1, 1], ["+Z 上", 2, 1], ["-X", 0, -1], ["-Y 傾斜軸", 1, -1], ["-Z", 2, -1]], l = null, h = -2;
