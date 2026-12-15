@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.1</title>
+<title>FIB 雙束 3D 教具 V7.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -157,6 +157,44 @@ button:disabled{opacity:.38}
 #lab7 output{color:#ffc172;font-weight:bold;font-size:14px}
 #lab7 .angles .on{background:#2357b2;border-color:#67a7ff}
 #s-step .desc:empty{display:none}
+#orbit72{display:flex;gap:5px;align-items:center;justify-content:center;flex:none;padding:5px 6px;border-bottom:1px solid #283c57;background:#0f192a}
+#orbit72 button{background:#1b2940;border:1px solid #344966;border-radius:8px;color:#e6efff;min-width:42px;min-height:38px;font:600 14px system-ui;padding:0 11px;white-space:nowrap;touch-action:manipulation;cursor:pointer}
+#orbit72 button:disabled{opacity:.43;cursor:default}
+#orbit72 [data-axis]{color:var(--ink,#dcecff)}
+#orbit72 [aria-pressed=true]{background:#224b88;border-color:var(--ink,#75abff);box-shadow:inset 0 -2px var(--ink,#75abff)}
+#orbit72 button:active:not(:disabled){background:#2b579c}
+#orbit72 button:focus-visible{outline:2px solid #a9d9ff}
+#orbit72 .axisLabel{color:#bcd2ee;font-size:13px;margin-right:5px}
+#orbit72 #minus72,#orbit72 #undo72{margin-left:7px}
+#compass72{position:absolute;pointer-events:none;right:9px;top:43px;width:92px;height:92px;background:#0c1629c9;border:1px solid #344861;border-radius:50%;font:700 13px system-ui}
+#hint.axisHint{opacity:1!important;white-space:nowrap}
+#stage{container-type:size}
+@container (max-height:265px){#compass72{display:none}}
+@media(max-width:600px){
+ #compass72{width:78px;height:78px}
+ #orbit72{gap:4px}
+ #orbit72 .axisLabel{display:none}
+ #orbit72 button{min-width:0;padding:0 2px;flex:1;min-height:40px;font-size:13px}
+ #orbit72 button:first-of-type,#orbit72 #undo72{flex:1.55}
+ #orbit72 #minus72,#orbit72 #plus72{flex:1.28}
+ #orbit72 #minus72,#orbit72 #undo72{margin-left:3px}
+}
+@media(max-height:510px) and (min-width:540px){
+ #bar72{display:flex;justify-content:space-evenly;align-items:center;border-bottom:1px solid #283c57}
+ #orbit72{padding:2px;gap:3px;border:0}
+ #orbit72 button{min-width:29px;padding:0 4px;font-size:12px;min-height:34px}
+ #orbit72 .axisLabel,#panelTools #handle:before{display:none}
+ #orbit72 #minus72,#orbit72 #undo72{margin-left:0}
+ #panelTools{padding:2px;gap:3px}
+ #panelTools #view62,#panelTools #all62{padding:3px;font-size:12px}
+ #panelTools #handle{font-size:0;width:38px}
+ #panelTools #handle:after{content:"收合";font-size:12px}
+ #panel.closed #handle:after{content:"展開"}
+}
+#bar72{flex:none}
+@media(min-width:760px){@container (min-height:155px) and (max-height:265px){#compass72{display:block;width:64px;height:64px;top:37px}}}
+@media(max-width:360px){#orbit72 #undo72{flex:1.75}}
+#stage:has(.banner.on) #hint{display:none}
 </style>
 </head>
 <body>
@@ -164,7 +202,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.1（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.2（示意）</div>
       <div>兩束夾角 52°（固定）｜傾角 <b id="r-tilt">0.0</b>°</div>
       <div>E-beam WD <b id="r-wd">4.00</b> mm｜R <b id="r-rot">0</b>°</div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -175,6 +213,7 @@ button:disabled{opacity:.38}
       <div><span id="what46">(a) 加工中心偏離</span> <b id="r-ta">0.00</b></div>
       <div>投影偏移 (b) SEM <b id="r-tb">0.000</b>｜(c) FIB <b id="r-tc">0.000</b></div>
     </div>
+    <svg id="compass72" viewBox="-48 -48 96 96" aria-hidden="true"></svg>
     <div id="stepnote">步驟：原始樣品</div>
     <div id="banners">
       <div class="banner" id="b-hit">撞到 Pole Piece／Ion Column Nose！</div>
@@ -204,14 +243,25 @@ button:disabled{opacity:.38}
       <button data-v="ibeam" title="從 I-beam 看" aria-label="從 I-beam 看">I-beam</button>
       <button id="quickXray" title="半透明樣品（看底切）">半透明樣品</button>
     </div>
-    <div id="hint">拖曳旋轉・滾輪或雙指縮放</div>
+    <div id="hint">自由拖曳，或選 X、Y、Z 鎖定旋轉軸</div>
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
   </div>
   <div id="panel">
+    <div id="bar72">
+    <div id="orbit72" role="group" aria-label="視角旋轉模式">
+      <span class="axisLabel">旋轉視角</span>
+      <button data-axis="free" aria-pressed="true">自由</button>
+      <button data-axis="X" aria-pressed="false" title="繞腔體 X 軸旋轉" style="--ink:#ff939a">X</button>
+      <button data-axis="Y" aria-pressed="false" title="繞腔體 Y 軸旋轉" style="--ink:#76e7ba">Y</button>
+      <button data-axis="Z" aria-pressed="false" title="繞腔體 Z 軸旋轉" style="--ink:#80caff">Z</button>
+      <button id="minus72" disabled>−15°</button><button id="plus72" disabled>＋15°</button>
+      <button id="undo72" title="復原上一次視角變動" disabled>↶ 返回</button>
+    </div>
     <div id="panelTools">
       <button id="view62" title="回到 E-beam 視角，保留加工進度">重設視角</button>
       <button id="handle">收合／展開控制面板</button>
       <button id="all62" title="清除所有模擬進度，回到初始畫面">全部重設</button>
+    </div>
     </div>
     <div id="tabs">
       <button data-t="angle" class="on">載台 XYZTR</button>
@@ -335,7 +385,7 @@ button:disabled{opacity:.38}
           <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
           <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
         </div>
-        <div class="note">預設從 E-beam 看，重設視角會回到 E-beam。切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
+        <div class="note"><b>旋轉視角</b>　選 X、Y 或 Z，左拖往負向轉，右拖往正向轉，或按 ±15°。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「↶ 返回」復原上一次視角變化，包含平移和縮放。「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
       <section id="s-show"><div class="tg" id="toggles"></div></section>
       <section id="s-help" class="help">
@@ -4145,8 +4195,14 @@ this.update=(function(){
  const speed6=i.enableDamping?i.dampingFactor:1;
  const angle6=Math.hypot(c.phi,c.theta);
  if(angle6>1e-10 && o.radius>0){
-   axis6.set(c.phi,c.theta,0).normalize().applyQuaternion(i.object.quaternion);
-   turn6.setFromAxisAngle(axis6,angle6*speed6);
+   if(i.chamberAxis){
+     // Locked orbit consumes only horizontal input, with no residual spin.
+     turn6.setFromAxisAngle(i.chamberAxis,-c.theta*i.domElement.clientHeight/900);
+     c.theta=c.phi=0;
+   }else{
+     axis6.set(c.phi,c.theta,0).normalize().applyQuaternion(i.object.quaternion);
+     turn6.setFromAxisAngle(axis6,angle6*speed6);
+   }
    L.applyQuaternion(turn6);
    i.object.up.set(0,1,0).applyQuaternion(i.object.quaternion).applyQuaternion(turn6).normalize();
  }
@@ -5142,7 +5198,7 @@ function kn() {
 var Ko = new P();
 function Hm() {
   let n = ds.clientWidth, t = ds.clientHeight, e = ds.getBoundingClientRect(), i = [], s = [];
-  for (let a of [D("quickViews"), D("hud"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
+  for (let a of [D("quickViews"), D("hud"), D("compass72"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
     let o = a.getBoundingClientRect();
     o.width > 0 && i.push([o.left - e.left, o.top - e.top, o.right - e.left, o.bottom - e.top]);
   }
@@ -5548,6 +5604,88 @@ function $b(n) {
   }
 }
 var An = null, $m = new P(0, 1, 0);
+const axes72={X:Ve(1,0,0),Y:Ve(0,1,0),Z:Ve(0,0,1)};
+const axisBtns72=[...D("orbit72").querySelectorAll("[data-axis]")];
+let lock72="free",timer72,wheel72=-Infinity;
+const past72=[],contacts72=new Set();
+const parts72=Object.entries(axes72).map(([name,axis],i)=>{
+ const ns="http://www.w3.org/2000/svg",root=D("compass72");
+ function node(type,parent,attrs){
+  const el=document.createElementNS(ns,type);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  parent.appendChild(el);return el
+ }
+ const color=axisBtns72[i+1].style.getPropertyValue("--ink");
+ const line=node("line",root,{stroke:color,"stroke-width":2});
+ const group=node("g",root,{});
+ const dot=node("circle",group,{r:10,fill:"#13233c",stroke:color});
+ const label=node("text",group,{"text-anchor":"middle",y:4.6,fill:color});
+ label.textContent=name;
+ return {axis,name,line,group,dot,label,color}
+});
+for(const p of parts72)D("compass72").appendChild(p.group);
+function compass72(){
+ const inv=Me.quaternion.clone().invert();
+ const points=parts72.map(p=>p.axis.clone().applyQuaternion(inv));
+ const dots=points.map(v=>({x:v.x*34,y:-v.y*34}));
+ // Separate projected labels near an edge-on view; keep each leader anchored to the origin.
+ for(let i=0;i<3;i++)for(let j=0;j<i;j++){
+   const a=dots[i],b=dots[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
+   if(d>=23)continue;
+   const u=a.x+b.x,w=a.y+b.y,r=Math.hypot(u,w)||1;
+   const shift=Math.sqrt(23*23-d*d)/2*(dx*(-w)+dy*u>=0?1:-1);
+   a.x-=w/r*shift;a.y+=u/r*shift;b.x+=w/r*shift;b.y-=u/r*shift;
+ }
+ for(const [idx,p] of parts72.entries()){
+  const v=points[idx],{x,y}=dots[idx];
+  p.line.setAttribute("x2",x);p.line.setAttribute("y2",y);
+  p.line.setAttribute("stroke-dasharray",v.z<-.05?"3 3":"none");
+  p.group.setAttribute("transform","translate("+x+","+y+")");
+  p.dot.setAttribute("fill",p.name===lock72?p.color:"#13233c");
+  p.label.setAttribute("fill",p.name===lock72?"#0b1424":p.color);
+  p.group.setAttribute("opacity",v.z<-.05&&lock72!==p.name ? .72 : 1);
+ }
+}
+function mode72(key){
+ Re.clearMotion();lock72=key;Re.chamberAxis=axes72[key]||null;
+ for(const b of axisBtns72)b.setAttribute("aria-pressed",String(b.dataset.axis===key));
+ D("minus72").disabled=D("plus72").disabled=!Re.chamberAxis;
+ const h=D("hint");h.textContent=Re.chamberAxis?"繞腔體 "+key+" 軸 · 左拖 −，右拖 ＋":"自由旋轉 · 雙指或滾輪縮放";
+ clearTimeout(timer72);h.classList.add("axisHint");timer72=setTimeout(()=>h.classList.remove("axisHint"),2800);
+ compass72();Ce()
+}
+function saveView72(){
+ const last=past72.at(-1);
+ if(last&&last.pos.distanceTo(Me.position)<1e-6&&last.target.distanceTo(Re.target)<1e-6&&last.up.distanceTo(Me.up)<1e-6&&last.preset===g.preset&&last.mode===lock72)return;
+ past72.push({pos:Me.position.clone(),target:Re.target.clone(),up:Me.up.clone(),preset:g.preset,mode:lock72,auto:g.autoSection,section:g.vis.section});
+ if(past72.length>40)past72.shift();
+ D("undo72").disabled=false
+}
+function step72(angle){
+ if(!Re.chamberAxis)return;
+ saveView72();An=null;Re.clearMotion();g.preset="free";
+ const q=new En().setFromAxisAngle(Re.chamberAxis,It(angle));
+ Me.position.sub(Re.target).applyQuaternion(q).add(Re.target);
+ Me.up.set(0,1,0).applyQuaternion(Me.quaternion).applyQuaternion(q).normalize();
+ Re.update();kn();Ce()
+}
+for(const b of axisBtns72)b.onclick=()=>mode72(b.dataset.axis);
+D("minus72").onclick=()=>step72(-15);
+D("plus72").onclick=()=>step72(15);
+D("undo72").onclick=()=>{
+ const state=past72.pop();if(!state)return;
+ An=null;mode72(state.mode);
+ if(g.autoSection||state.auto){g.autoSection=state.auto;g.vis.section=state.section;ca();Zu()}
+ g.preset=state.preset;Me.position.copy(state.pos);Me.up.copy(state.up);Re.target.copy(state.target);
+ Re.update();kn();Ce();D("undo72").disabled=!past72.length;
+};
+ds.addEventListener("pointerdown",e=>{
+ if(!contacts72.size){saveView72();wheel72=-Infinity}
+ contacts72.add(e.pointerId)
+},true);
+for(const type of ["pointerup","pointercancel","lostpointercapture"])ds.addEventListener(type,e=>contacts72.delete(e.pointerId),true);
+ds.addEventListener("wheel",()=>{const now=performance.now();if(now-wheel72>350)saveView72();wheel72=now},{capture:true,passive:true});
+
 function jb(n) {
   if (n === "ibeam") return new P(0, -1, 0);
   if (n === "ebeam") return new P(1, 0, 0);
@@ -5564,6 +5702,7 @@ function Zu() {
   });
 }
 function vi(n, t) {
+  if(!t)saveView72();
   n === "under" ? (g.vis.section = true, g.vis.cutmark = true, g.autoSection = true, ca(), Zu()) : g.autoSection && (g.vis.section = false, g.autoSection = false, ca(), Zu()), g.preset = n, kn();
   const e=$b(n),up=jb(n);
   Re.clearMotion();
@@ -6227,14 +6366,14 @@ D("b-pr180").onclick = () => ys(g.rot + 180);
 D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
 D("quickXray").onclick=()=>document.querySelector('#toggles input[data-k="xray"]').click();
-D("view62").onclick=()=>vi("ebeam");
+D("view62").onclick=()=>{vi("ebeam");mode72("free")};
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
   location.reload();
 };
 document.addEventListener("click",e=>{
  let b=e.target.closest("button");if(!b)return;
- if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#panelTools")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
+ if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#bar72")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
  }
@@ -6500,7 +6639,7 @@ function cg(n) {
   if(Vu||t){
 
    if(g.post.phase!=="none"||g.ndl.phase==="lifted")hud46();
-   Vu=false;Hm();zi.render(ms,Me);
+   Vu=false;compass72();Hm();zi.render(ms,Me);
  }
 }
 requestAnimationFrame(cg);
