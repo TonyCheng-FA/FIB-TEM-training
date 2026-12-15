@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V6.4</title>
+<title>FIB 雙束 3D 教具 V6.5</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -112,6 +112,36 @@ button:disabled{opacity:.38}
  #panelTools #handle{height:40px;white-space:nowrap}
  #panelTools #handle:before{background:#7893b7}
 }
+
+/* Keep the common camera and sample controls inside the viewport. */
+#quickViews{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 12px));display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;gap:4px}
+#quickViews button{font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;min-width:0;min-height:40px;padding:0 3px;background:#16243aef;border:1px solid #405676;border-radius:9px;color:#dce8fa;box-shadow:0 2px 6px #0004;cursor:pointer;touch-action:manipulation}
+#quickViews [data-v=ebeam]{color:#80ccff}
+#quickViews [data-v=ibeam]{color:#ffb576}
+#quickViews button[aria-pressed=true],#quickViews button:active,#s-view button[aria-pressed=true]{background:#2556be;color:white;border-color:#82aeff}
+#quickViews #quickXray[aria-pressed=true]{background:#136358;border-color:#5eead4;color:white}
+#quickViews button:focus-visible{outline:2px solid white}
+#hint{bottom:51px}
+#banners{bottom:52px}
+#stage:has(.banner.on) #hint{display:none}
+@media(max-width:500px){
+ #quickViews{grid-template-columns:1fr 1fr 1fr 1.25fr}
+ #quickViews button{font-size:clamp(12px,3.5vw,14px)}
+ #quickViews .longView{display:none}
+}
+@media(min-width:760px) and (max-height:490px){
+ #quickViews{left:auto;right:6px;transform:none}
+}
+@media(max-height:490px) and (max-width:759px), (max-width:759px) and (max-height:650px){
+ #hud{max-height:calc(100% - 58px);overflow-y:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+ #stage{touch-action:auto}
+}
+@media(max-height:490px){
+ #quickViews{bottom:3px}
+ #quickViews button{min-height:34px}
+ #banners{bottom:40px}
+ #hint{display:none}
+}
 </style>
 </head>
 <body>
@@ -119,7 +149,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V6.4（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V6.5（示意）</div>
       <div>兩束夾角 52°（固定）｜傾角 <b id="r-tilt">0.0</b>°</div>
       <div>E-beam WD <b id="r-wd">4.00</b> mm｜R <b id="r-rot">0</b>°</div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -152,6 +182,12 @@ button:disabled{opacity:.38}
       <div class="banner" id="b-target">目標點沒有包在薄片裡</div>
       <div class="banner" id="b-alignhint">目標點不在光束下，請按「移動載台對準目標」</div>
       <div class="banner" id="b-normal">I-beam 垂直樣品面</div>
+    </div>
+    <div id="quickViews" role="group" aria-label="常用視角與樣品顯示">
+      <button data-v="front" title="正面看光束平面" aria-label="正面看光束平面">正面<span class="longView">看光束平面</span></button>
+      <button data-v="ebeam" title="從 E-beam 看" aria-label="從 E-beam 看">E-beam</button>
+      <button data-v="ibeam" title="從 I-beam 看" aria-label="從 I-beam 看">I-beam</button>
+      <button id="quickXray" title="半透明樣品（看底切）">半透明樣品</button>
     </div>
     <div id="hint">拖曳旋轉・滾輪或雙指縮放</div>
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
@@ -5021,6 +5057,11 @@ function le(n, t) {
 }
 var km = false, Ml = () => Me.position.distanceTo(Re.target);
 function kn() {
+  for(const btn of document.querySelectorAll('[data-v]')){
+    const pressed=String(btn.dataset.v===g.preset);
+    if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed);
+  }
+  D("quickXray").setAttribute("aria-pressed",String(!!g.vis.xray));
   let n = g.vis, t = g.preset, e = Ml() < 14;
   km = e;
   let i = t === "ebeam", s = t === "ibeam", r = i || s;
@@ -5054,7 +5095,7 @@ function kn() {
 var Ko = new P();
 function Hm() {
   let n = ds.clientWidth, t = ds.clientHeight, e = ds.getBoundingClientRect(), i = [], s = [];
-  for (let a of [D("hud"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
+  for (let a of [D("quickViews"), D("hud"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
     let o = a.getBoundingClientRect();
     o.width > 0 && i.push([o.left - e.left, o.top - e.top, o.right - e.left, o.bottom - e.top]);
   }
@@ -5994,6 +6035,7 @@ D("b-p52").onclick = () => ti(_e);
 D("b-pr180").onclick = () => ys(g.rot + 180);
 D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
+D("quickXray").onclick=()=>document.querySelector('#toggles input[data-k="xray"]').click();
 D("view62").onclick=()=>vi("reset");
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
@@ -6001,7 +6043,7 @@ D("all62").onclick=()=>{
 };
 document.addEventListener("click",e=>{
  let b=e.target.closest("button");if(!b)return;
- if(b.closest("#panelTools")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
+ if(b.id==="quickXray"||b.closest("#panelTools")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
  }
