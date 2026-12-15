@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.2</title>
+<title>FIB 雙束 3D 教具 V7.3</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -195,6 +195,59 @@ button:disabled{opacity:.38}
 @media(min-width:760px){@container (min-height:155px) and (max-height:265px){#compass72{display:block;width:64px;height:64px;top:37px}}}
 @media(max-width:360px){#orbit72 #undo72{flex:1.75}}
 #stage:has(.banner.on) #hint{display:none}
+/* The view controls float above the existing quick views and never resize the stage. */
+#dock73{position:absolute;left:max(6px,env(safe-area-inset-left));bottom:56px;z-index:4;--stroke:#60799b;--glint:#d0e2ff}
+#trigger73{width:42px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#11233bf2;color:var(--glint);border:1px solid var(--stroke);border-radius:11px;box-shadow:0 2px 7px #0004;font:600 12px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
+#trigger73:focus-visible{outline:2px solid #8abaff}
+#dock73 #orbit72{display:none}
+#dock73.open{padding:4px;display:grid;grid-template-columns:42px 51px;grid-template-rows:repeat(4,39px);gap:4px;border-radius:13px;background:#0d1729f7;box-shadow:0 4px 16px #0005;border:1px solid #405674}
+#dock73.open #orbit72{display:contents}
+#dock73.open #trigger73{grid-area:4/1;width:100%;height:100%;font-size:12px;box-shadow:none;background:#263e60;color:#dfecff}
+#dock73.open #trigger73 svg{display:none}
+#dock73 #orbit72 button{margin:0;min-width:0;min-height:0;font:600 13px system-ui;padding:0;line-height:1;white-space:nowrap}
+#dock73 [data-axis=X]{grid-area:1/1}
+#dock73 [data-axis=Y]{grid-area:2/1}
+#dock73 [data-axis=Z]{grid-area:3/1}
+#dock73 [data-axis=free]{grid-area:1/2}
+#dock73 #plus72{grid-area:2/2}
+#dock73 #minus72{grid-area:3/2}
+#dock73 #undo72{grid-area:4/2;font-size:12px}
+#stage:has(.open) #hint{display:none}
+#stage:has(.open) #banners{left:117px;right:4px;width:auto;transform:none}
+@media(max-width:899.98px) and (orientation:portrait){
+ #panel:not(.closed){max-height:var(--panelLimit,calc(50dvh - 38px))}
+}
+@container (max-height:420px){
+ #dock73.open{grid-template-columns:repeat(3,39px) 51px;grid-template-rows:repeat(2,37px)}
+ #dock73 [data-axis=Y]{grid-area:1/2}
+ #dock73 [data-axis=Z]{grid-area:1/3}
+ #dock73 [data-axis=free]{grid-area:1/4}
+ #dock73 #minus72{grid-area:2/2}
+ #dock73 #plus72{grid-area:2/3}
+ #dock73 #undo72{grid-area:2/4}
+ #dock73.open #trigger73{grid-area:2/1}
+ #banners:has(~ .open){left:201px}
+}
+@container (max-height:355px){
+ #hud{max-height:calc(100% - 110px);overflow:auto;pointer-events:auto;touch-action:pan-y}
+ #hud:has(~ .open){max-height:calc(100% - 154px)}
+}
+@container (max-height:260px){
+ #dock73{bottom:45px}
+ #hud{left:55px;max-height:calc(100% - 55px);max-width:31%;font-size:10px;line-height:1.36;padding:4px 6px}
+ #hud:has(~ .open){left:auto;right:6px;top:36px;max-width:31%;max-height:calc(100% - 85px)}
+ #hud:has(~ .open) ~ #compass72{display:none}
+}
+@container (max-height:260px) and (max-width:510px){
+ #hud:has(~ .open){left:6px;max-width:62%;max-height:calc(100% - 146px)}
+}
+@media(max-height:510px) and (min-width:540px){
+ #bar72{display:block}
+ #panelTools{padding-inline:6px}
+ #panelTools #handle{font-size:12px;width:100%}
+ #panelTools #handle:after,#panel.closed #handle:after{display:none}
+}
+#stage{touch-action:auto}
 </style>
 </head>
 <body>
@@ -202,7 +255,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.2（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.3（示意）</div>
       <div>兩束夾角 52°（固定）｜傾角 <b id="r-tilt">0.0</b>°</div>
       <div>E-beam WD <b id="r-wd">4.00</b> mm｜R <b id="r-rot">0</b>°</div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -243,13 +296,13 @@ button:disabled{opacity:.38}
       <button data-v="ibeam" title="從 I-beam 看" aria-label="從 I-beam 看">I-beam</button>
       <button id="quickXray" title="半透明樣品（看底切）">半透明樣品</button>
     </div>
-    <div id="hint">自由拖曳，或選 X、Y、Z 鎖定旋轉軸</div>
-    <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
-  </div>
-  <div id="panel">
-    <div id="bar72">
+    <div id="dock73">
+      <button id="trigger73" aria-controls="orbit72" aria-expanded="false" title="旋轉視角" aria-label="選擇旋轉軸，目前為自由模式">
+       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13V3m-3 3 3-3 3 3M12 13 3 18l1-4m-1 4 4 1m5-6 9 5-1-4m1 4-4 1"/></svg>
+       <span id="tag73">軸向</span>
+      </button>
     <div id="orbit72" role="group" aria-label="視角旋轉模式">
-      <span class="axisLabel">旋轉視角</span>
+      
       <button data-axis="free" aria-pressed="true">自由</button>
       <button data-axis="X" aria-pressed="false" title="繞腔體 X 軸旋轉" style="--ink:#ff939a">X</button>
       <button data-axis="Y" aria-pressed="false" title="繞腔體 Y 軸旋轉" style="--ink:#76e7ba">Y</button>
@@ -257,6 +310,12 @@ button:disabled{opacity:.38}
       <button id="minus72" disabled>−15°</button><button id="plus72" disabled>＋15°</button>
       <button id="undo72" title="復原上一次視角變動" disabled>↶ 返回</button>
     </div>
+    </div>
+    <div id="hint">點左側「軸向」可鎖定旋轉方向</div>
+    <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
+  </div>
+  <div id="panel">
+    <div id="bar72">
     <div id="panelTools">
       <button id="view62" title="回到 E-beam 視角，保留加工進度">重設視角</button>
       <button id="handle">收合／展開控制面板</button>
@@ -385,7 +444,7 @@ button:disabled{opacity:.38}
           <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
           <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
         </div>
-        <div class="note"><b>旋轉視角</b>　選 X、Y 或 Z，左拖往負向轉，右拖往正向轉，或按 ±15°。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「↶ 返回」復原上一次視角變化，包含平移和縮放。「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
+        <div class="note"><b>旋轉視角</b>　點左側「軸向」選 X、Y 或 Z。拖曳畫面時選單會自動收起，已選的軸仍會保持鎖定。左拖往負向轉，右拖往正向轉，或按 ±15°。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「↶ 返回」復原上一次視角變化，包含平移和縮放。「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
       <section id="s-show"><div class="tg" id="toggles"></div></section>
       <section id="s-help" class="help">
@@ -5198,7 +5257,7 @@ function kn() {
 var Ko = new P();
 function Hm() {
   let n = ds.clientWidth, t = ds.clientHeight, e = ds.getBoundingClientRect(), i = [], s = [];
-  for (let a of [D("quickViews"), D("hud"), D("compass72"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
+  for (let a of [D("quickViews"), D("hud"), D("compass72"), D("dock73"), ...document.querySelectorAll(".banner.on"), D("stepnote")]) {
     let o = a.getBoundingClientRect();
     o.width > 0 && i.push([o.left - e.left, o.top - e.top, o.right - e.left, o.bottom - e.top]);
   }
@@ -5646,8 +5705,29 @@ function compass72(){
   p.group.setAttribute("opacity",v.z<-.05&&lock72!==p.name ? .72 : 1);
  }
 }
+const dock73=D("dock73"), trigger73=D("trigger73");
+function dockState73(){
+ const open=dock73.classList.contains("open"),free=lock72==="free";
+ const ink=free?"#d0e2ff":axisBtns72.find(b=>b.dataset.axis===lock72).style.getPropertyValue("--ink");
+ dock73.style.setProperty("--glint",ink);
+ dock73.style.setProperty("--stroke",free?"#60799b":ink);
+ D("tag73").textContent=open?"收起":free?"軸向":lock72+" 軸";
+ trigger73.setAttribute("aria-expanded",String(open));
+ trigger73.setAttribute("aria-label",(open?"收起":"選擇")+"旋轉軸，目前"+(free?"自由旋轉":"鎖定 "+lock72+" 軸"));
+ Ce()
+}
+function showDock73(open){
+ dock73.classList.toggle("open",open);dockState73()
+}
+trigger73.onclick=()=>showDock73(!dock73.classList.contains("open"));
+document.addEventListener("pointerdown",e=>{
+ if(dock73.classList.contains("open")&&!dock73.contains(e.target))showDock73(false);
+},true);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&dock73.classList.contains("open")){showDock73(false);trigger73.focus()}
+});
 function mode72(key){
- Re.clearMotion();lock72=key;Re.chamberAxis=axes72[key]||null;
+ Re.clearMotion();lock72=key;dockState73();Re.chamberAxis=axes72[key]||null;
  for(const b of axisBtns72)b.setAttribute("aria-pressed",String(b.dataset.axis===key));
  D("minus72").disabled=D("plus72").disabled=!Re.chamberAxis;
  const h=D("hint");h.textContent=Re.chamberAxis?"繞腔體 "+key+" 軸 · 左拖 −，右拖 ＋":"自由旋轉 · 雙指或滾輪縮放";
@@ -5669,7 +5749,7 @@ function step72(angle){
  Me.up.set(0,1,0).applyQuaternion(Me.quaternion).applyQuaternion(q).normalize();
  Re.update();kn();Ce()
 }
-for(const b of axisBtns72)b.onclick=()=>mode72(b.dataset.axis);
+for(const b of axisBtns72)b.onclick=()=>{mode72(b.dataset.axis);if(b.dataset.axis==="free")showDock73(false)};
 D("minus72").onclick=()=>step72(-15);
 D("plus72").onclick=()=>step72(15);
 D("undo72").onclick=()=>{
@@ -6373,7 +6453,7 @@ D("all62").onclick=()=>{
 };
 document.addEventListener("click",e=>{
  let b=e.target.closest("button");if(!b)return;
- if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#bar72")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
+ if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#bar72")||b.closest("#dock73")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
  }
