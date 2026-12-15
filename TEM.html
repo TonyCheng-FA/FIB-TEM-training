@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V7（示意）</title>
+<title>TEM 原理 3D 教具 V7.1（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -377,6 +377,54 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 }
 @media(max-width:360px){#body #quick4:not([hidden]){display:none}}
 
+/* Compact option groups. Keep adjustment sliders and +/- targets full size. */
+#body :is(.chips,.btns,#complist,#oapchips,#evchips,.modesT7,.switchT7){gap:5px;margin-block:4px;flex-wrap:wrap}
+#body #oapchips{display:flex}
+#body #oapchips:before{align-self:center}
+#body :is(.chips,#complist,.modesT7,.switchT7,#archips) button,
+#body .btns:not(#holder .btns) button,
+#body #s-mode .btns button,#body #evchips button,#body #s-loss #windows6 button,
+#body #holder .keysT7 button,#body #workT7 #holder .keysT7 button,
+#body #holder .btns button,#body #holder #quick4 button{
+ flex:0 0 auto;min-width:0;width:auto;max-width:100%;min-height:29px;line-height:1.25;
+ padding:4px 9px!important;font-size:12.5px;border-radius:7px;touch-action:manipulation
+}
+#body #holder .keysT7{justify-content:flex-start;gap:4px}
+#body #holder .keysT7 button,#body #workT7 #holder .keysT7 button{min-width:36px}
+#body #holder #quick4{flex:0 0 auto}
+#body #archips button{min-width:32px}
+#body #sdchips button{min-width:0}
+#body .tg label{min-height:30px;font-size:12.5px;padding:4px 7px}
+#body .tiltInfo:after{font-size:12px}
+#body #holder .btns{gap:5px}
+#body .sub{margin:7px 0 3px;font-size:13px}
+#body #holder .keysT7{justify-self:start}
+#body #apT7 .modesT7{margin:0}
+#body #apT7 .fieldT7{margin-top:7px}
+#body .shortT71{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0}
+#body .shortT71 .chips{margin:0}
+.shortT71>span{font-size:13px;font-weight:600;color:#bfd0e9;min-width:5em}
+#body #s-diff #tbchips button,#body #tbchips2 button{font-variant-numeric:tabular-nums}
+@media(max-width:960px){
+ #body .topT71{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:3px 0 6px}
+ #body .topT71 :is(#lesson4,.switchT7){margin:0;gap:4px}
+ #body .topT71 .switchT7{padding-left:10px;border-left:1px solid #415677}
+ #body #s-cont:has(#contrastBox[hidden]) .switchT7{display:none}
+ #body .topT71 button,#body #apT7 .modesT7 button{padding:4px 8px!important;font-size:12px;min-height:30px}
+ #body #holder .keysT7 button,#body #workT7 #holder .keysT7 button{padding:3px 6px!important;font-size:12px}
+ #body #holder .btns button,#body #holder #quick4 button,#body #archips button{padding:4px 7px!important;font-size:12px}
+ #body #holder .btns{flex-wrap:wrap}
+ #body #kvchips button{padding:4px 7px!important;font-size:12px}
+ #body #evchips button{font-size:12px;padding:4px 6px!important}
+}
+@media(max-width:370px){
+ #body .topT71{gap:4px}
+ #body .topT71 .switchT7{padding-left:4px}
+ #body .topT71 button,#body #apT7 .modesT7 button{padding:4px 5px!important;font-size:11.5px}
+ #body .shortT71>span{min-width:3em;font-size:12px}
+ #body #kvchips button,#body #archips button{padding:4px 4px!important;min-width:27px}
+ #body #tbchips2 button,#body #s-diff #tbchips button{padding:4px 6px!important;font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -609,7 +657,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -635,7 +683,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.1 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -5443,6 +5491,14 @@ function makeT7(){
  work.innerHTML='<div class="switchT7"><button data-work7="tilt">試片桿</button><button data-work7="ap">移動光圈</button></div><div id="leftT7"></div><div id="apT7"><div class="modesT7"></div><div class="fieldT7"><canvas id="padT7" width="480" height="480" aria-label="物鏡光圈位置，拖曳或使用 X、Y 微調"></canvas><div id="axesT7"></div></div><div id="legendT7">拖曳黃圈移動光圈</div></div>';
  const left=dt('leftT7'),ap=dt('apT7');
  for(const b of work.querySelectorAll('[data-work7]'))b.onclick=()=>selectT7(b.dataset.work7);
+ const top=document.createElement('div');top.className='topT71';dt('lesson4').before(top);
+ top.append(dt('lesson4'),work.querySelector('.switchT7'));
+ for(const [el,name] of [[document.querySelector('#s-diff .zchips'),'Si 晶帶軸'],[dt('kvchips'),'加速電壓']]){
+   const group=document.createElement('div'),title=el.previousElementSibling;
+   group.className='shortT71';group.title=title.textContent;
+   const caption=document.createElement('span');caption.textContent=name;
+   title.replaceWith(group);group.append(caption,el)
+ }
  selectT7('tilt');
  const mark=dt('apExit').parentElement.previousElementSibling;
  while(work.nextElementSibling!==mark)left.append(work.nextElementSibling);
