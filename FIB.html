@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>FIB 雙束 3D 教具 V7.9</title>
+<title>FIB 雙束 3D 教具 V7.9.2</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -114,7 +114,7 @@ button:disabled{opacity:.38}
 }
 
 /* Keep the common camera and sample controls inside the viewport. */
-#quickViews{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 12px));display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;gap:4px}
+#quickViews{isolation:isolate;z-index:5;position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 12px));display:grid;grid-template-columns:1.35fr 1fr 1fr 1.15fr;gap:4px}
 #quickViews button{font-family:inherit;font-size:14px;font-weight:600;white-space:nowrap;min-width:0;min-height:40px;padding:0 3px;background:#16243aef;border:1px solid #405676;border-radius:9px;color:#dce8fa;box-shadow:0 2px 6px #0004;cursor:pointer;touch-action:manipulation}
 #quickViews [data-v=ebeam]{color:#80ccff}
 #quickViews [data-v=ibeam]{color:#ffb576}
@@ -353,7 +353,7 @@ button:disabled{opacity:.38}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.9（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.9.2（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -4976,13 +4976,24 @@ function Js() {
 function Ln() {
   let n = Js(), t = { main: {}, lam: {} };
   for (let i of ["main", "lam"]) for (let [s] of as) t[i][s] = 0;
+  // Adjacent cells in a column can share a box if their vertical spans match.
+  const runs={main:{},lam:{}};
   let e = (i, s, r, a, o) => {
     if(s==="PE"&&g.step===1&&g.dep.i===0&&g.dep.e<1){
       const y=Math.min(r.y1,(g.dep.e-.5)*Z.L);
       if(y<=r.y0)return;
       r={...r,y1:y,yc:(r.y0+y)/2};o=.02
     }
-    let c = Hs[i][s], l = t[i][s]++, h = c.instanceMatrix.array, u = l * 16;
+    const h=Hs[i][s].instanceMatrix.array;
+    const last=runs[i][s];
+    if(last && r.x0===last.x && last.end===r.y0 && last.bottom===a && last.top===o){
+      last.end=r.y1;
+      h[last.u+5]=r.y1-last.start;
+      h[last.u+13]=(r.y1+last.start)/2;
+      return;
+    }
+    const u=16*t[i][s]++;
+    runs[i][s]={x:r.x0,start:r.y0,end:r.y1,bottom:a,top:o,u};
     h[u] = r.x1 - r.x0, h[u + 1] = 0, h[u + 2] = 0, h[u + 3] = 0, h[u + 4] = 0, h[u + 5] = r.y1 - r.y0, h[u + 6] = 0, h[u + 7] = 0, h[u + 8] = 0, h[u + 9] = 0, h[u + 10] = o - a, h[u + 11] = 0, h[u + 12] = r.xc, h[u + 13] = r.yc, h[u + 14] = (a + o) / 2, h[u + 15] = 1;
   };
   for (let i of id.cols) {
@@ -4994,7 +5005,13 @@ function Ln() {
   }
   for (let i of ["main", "lam"]) for (let [s] of as) {
     let r = Hs[i][s];
-    r.count = t[i][s], r.instanceMatrix.needsUpdate = true;
+    r.count = t[i][s];
+    const attr=r.instanceMatrix;
+    if(attr.clearUpdateRanges && attr.addUpdateRange){
+      attr.clearUpdateRanges();
+      if(r.count)attr.addUpdateRange(0,r.count*16);
+    }
+    if(r.count)attr.needsUpdate=true;
   }
   ld(), Tb(), Ce();
 }
@@ -6469,8 +6486,8 @@ function render7(){
  }
  if(k>=0){
   const title=k===4?g.cutMode+"-cut":labels7[k];
-  D("stepnote").textContent="步驟："+title;
-  D("stepdesc").innerHTML=k===4?Jb(4):notes7[k];
+  if(D("stepnote").textContent!=="步驟："+title)D("stepnote").textContent="步驟："+title;
+  const desc=k===4?Jb(4):notes7[k];if(D("stepdesc").innerHTML!==desc)D("stepdesc").innerHTML=desc;
  }
  D("cuthint").hidden=on||k<3;
  for(const id of ["b-play","prog"])D(id).parentElement.hidden=on||k===1||k===2;
@@ -6759,7 +6776,25 @@ D("b-cut").onclick = hl;
 D("b-lift").onclick = () => ul(false);
 D("b-nreset").onclick = ()=>{if(g.step>5)Ae(5,true);mi();Ee()};
 D("b-demo").onclick = () => {El(false);};
-document.querySelectorAll("[data-v]").forEach((n) => n.onclick = () => vi(n.dataset.v));
+document.querySelectorAll("[data-v]").forEach(btn=>{
+ const quick=!!btn.closest("#quickViews");
+ const direct=()=>quick&&(mobile75.matches||g.playing||Ws||g.step===4||!!Bn||!!xe);
+ let pressed=false;
+ if(quick){
+   btn.addEventListener("pointerdown",e=>{
+     pressed=false;
+     if(e.button!==0||!e.isPrimary||!direct())return;
+     pressed=true;
+     vi(btn.dataset.v,true);
+   });
+   btn.addEventListener("pointercancel",()=>{pressed=false});
+ }
+ btn.onclick=e=>{
+   const handled=pressed&&e.detail>0&&g.preset===btn.dataset.v;
+   pressed=false;
+   if(!handled)vi(btn.dataset.v,direct());
+ };
+});
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
   if(n.dataset.t==="post")Pn();if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
 });
@@ -6920,13 +6955,26 @@ xa();
 Nm();
 D("v-az").textContent = g.ndl.az + "°";
 D("v-el").textContent = g.ndl.el + "°";
+const gpu792=zi.getContext();
+let pending792=null,submitted792=0;
 function cg(n) {
-  requestAnimationFrame(cg), Qb(n), Fm();
+  requestAnimationFrame(cg);
+  // Avoid piling up stale frames on slow mobile GPUs. Input remains live.
+  if(pending792){
+    const status=gpu792.clientWaitSync(pending792,0,0);
+    if(status===gpu792.TIMEOUT_EXPIRED && n-submitted792<150)return;
+    gpu792.deleteSync(pending792);pending792=null;
+  }
+  Qb(n);Fm();
   let t = Re.update();
   if(Vu||t){
 
    if(g.post.phase!=="none"||g.ndl.phase==="lifted")hud46();
    Vu=false;compass72();Hm();zi.render(ms,Me);
+   if(mobile75.matches && (Ws||g.playing) && gpu792.fenceSync && !gpu792.isContextLost()){
+     pending792=gpu792.fenceSync(gpu792.SYNC_GPU_COMMANDS_COMPLETE,0);
+     submitted792=n;
+   }
  }
 }
 requestAnimationFrame(cg);
