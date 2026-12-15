@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V7.2（示意）</title>
+<title>TEM 原理 3D 教具 V7.2.1（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -428,17 +428,17 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 
 /* Shared section navigation */
 #panel #tabs{
- background:#10343e;border-block:1px solid #28535e;gap:0;
+ background:#081721;border-block:1px solid #28535e;gap:4px;
  padding:0;margin:0 0 6px;scrollbar-color:#48838a #10343e;
  scroll-padding-inline:8px;overscroll-behavior-x:contain
 }
 #panel #tabs button{
- position:relative;background:transparent;color:#c3dedf;
- border:0;border-radius:0;box-shadow:none;min-height:42px;
+ position:relative;background:#123a44;color:#c3dedf;
+ border:0;border-radius:4px;box-shadow:none;min-height:42px;
  font-weight:500;touch-action:manipulation
 }
 #panel #tabs button.on{
- background:#17515a;color:#f1fffc;font-weight:700;
+ background:#1a5962;color:#f1fffc;font-weight:700;
  box-shadow:inset 0 -3px #57efce
 }
 #panel #tabs button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
@@ -450,6 +450,10 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
  #panel #tabs button span{font-size:.9em;color:#93c4c9}
  #panel #tabs button.on span{color:#88ffde}
 }
+@media(max-width:760px){
+ #panel #tabs{gap:3px;grid-template-columns:.8fr 1.42fr .8fr .8fr 1.37fr .92fr .83fr}
+}
+@media(max-width:350px){#panel #tabs{gap:2px}}
 </style>
 </head>
 <body>
@@ -682,7 +686,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7.2</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.2.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -708,7 +712,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7.2 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.2.1 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
