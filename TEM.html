@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V7.3（示意）</title>
+<title>TEM 原理 3D 教具 V7.3.1（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -476,6 +476,15 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
  #body #leftT7 #scrow:not([style*="none"]){margin:0}
  #body .readmore73>summary{color:#a8ccfa}
 }
+#body #zoom731{margin:0 0 6px}
+#body #zoom731 #vchips{display:flex;gap:4px}
+@media(max-width:430px){
+ #body #zoom731{gap:6px}
+ #body #zoom731 #vchips button{padding:4px 7px!important;font-size:12px;min-height:33px}
+}
+@media(max-width:360px){
+ #body #zoom731 #vchips button{padding-inline:5px!important}
+}
 </style>
 </head>
 <body>
@@ -708,7 +717,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7.3</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.3.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -734,7 +743,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7.3 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.3.1 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -5544,7 +5553,7 @@ function makeT7(){
  for(const b of work.querySelectorAll('[data-work7]'))b.onclick=()=>selectT7(b.dataset.work7);
  const top=document.createElement('div');top.className='topT71';dt('lesson4').before(top);
  top.append(dt('lesson4'),work.querySelector('.switchT7'));
- for(const [el,name] of [[document.querySelector('#s-diff .zchips'),'Si 晶帶軸'],[dt('kvchips'),'加速電壓']]){
+ for(const [el,name] of [[document.querySelector('#s-diff .zchips'),'Si 晶帶軸'],[dt('kvchips'),'加速電壓'],[dt('vchips'),'沿電子束方向放大']]){
    const group=document.createElement('div'),title=el.previousElementSibling;
    group.className='shortT71';group.title=title.textContent;
    const caption=document.createElement('span');caption.textContent=name;
@@ -5679,7 +5688,10 @@ function init73(){
  const cont=dt('contrastBox'),desc=dt('contkind').parentElement;
  const extra=document.createElement('div');extra.className="desc";extra.append(...Array.from(desc.childNodes).slice(3));desc.after(extra);
  add([extra,...Array.from(cont.children).slice(Array.from(cont.children).indexOf(extra)+1)],'影像對比與雙光束原理');
- const zoomLabel=dt('vchips').previousElementSibling,extras=[zoomLabel,dt('vchips'),dt('vchips').nextElementSibling];
+ const zoomRow=dt('vchips').parentElement,extras=[zoomRow.nextElementSibling];
+ zoomRow.id='zoom731';
+ dt('s-diff').prepend(zoomRow);
+ dt('zero5').parentElement.after(dt('kvchips').parentElement);
  const restore=()=>{const active=phoneMedia.matches;
   for(const f of groups)f(active);
   if(active){path.prepend(list);start.before(controls,after);anchor.before(...targets,...extras);}
