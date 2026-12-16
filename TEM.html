@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V7.4（示意）</title>
+<title>TEM 原理 3D 教具 V7.5（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -500,6 +500,29 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
  @container (max-width:80px){#stage #insetbox #insetcap{font-size:10px;padding-right:29px}#stage #insetbig{width:30px}}
 }
 #resize74:focus-visible{outline:2px solid #6de5d2}
+
+#body #holder:not(.fine75) :is(.keysT7,#phoneStep,.railT7 button,.headT7 svg){display:none}
+#body #holder:not(.fine75) .axisT7{
+ display:grid;grid-template-columns:auto minmax(0,1fr) 59px;
+ gap:7px;align-items:center;padding:2px 8px
+}
+#body #holder:not(.fine75) .headT7{display:contents}
+#body #holder:not(.fine75) .headT7 label{grid-column:1;grid-row:1;min-width:90px;gap:5px;font-size:12px;white-space:nowrap}
+#body #holder:not(.fine75) .headT7 strong{width:23px;height:23px;font-size:16px;border-radius:6px}
+#body #holder:not(.fine75) .headT7 .val{grid-column:3;grid-row:1;margin:0;text-align:right;font-size:13px;white-space:nowrap;width:auto}
+#body #holder:not(.fine75) .railT7{grid-column:2;grid-row:1;min-width:0}
+#body #holder:not(.fine75) .railT7 input[type=range]{background-size:100% 3px;margin:0;height:34px}
+#body #holder .btns{flex-wrap:wrap;margin:5px 0}
+#body #holder #fine75[aria-expanded=true]{background:#244b89;border-color:#709ee7;color:white}
+#fine75:after{content:' ▾';color:#99caff}
+#fine75[aria-expanded=true]:after{content:' ▴'}
+@media(max-width:899px),(max-height:540px) and (max-width:1024px){
+ #body #holder:not(.fine75) .axisT7{padding:2px 0}
+ #body #holder:not(.fine75) .headT7 label{min-width:90px}
+}
+@media(max-width:360px){
+ #body #holder:not(.fine75) .headT7 label{font-size:0;gap:0;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -732,7 +755,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7.4</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.5</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -758,7 +781,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7.4 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.5 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點「微調」展開快捷角度及加減鍵，點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -5776,7 +5799,20 @@ function refresh73(){
  if(dt('topic73').textContent!==title)dt('topic73').textContent=title;
  if(dt('value73').textContent!==value)dt('value73').textContent=value
 }
-v4Init();phoneInit();makeT7();init73();tu();yc();Mc();Kh();gr();Sc();dt("mtdesc").innerHTML=Pp.single;$h("path");nu();Np();setTimeout(()=>{dt("hint").style.opacity=0},4e3);window.__tem={ready:!0,state:M,setMode:$h,setTilt:Ec,render:Up,resetView:Tc,doTwoBeam:wp,setAp:vs,apToG:wc,setZone:Lp,setCtype:eu,setEdsView:Ip,setStemDet:Dp,setMtype:Cp,setKV:i=>document.querySelector('#kvchips button[data-k="'+i+'"]').click(),setImgMode:i=>{M.mixTarget=M.mix=i==="diff"?1:0,Ui(),Ce(),_e()},setOap:i=>document.querySelector('#oapchips button[data-o="'+i+'"]').click(),setSad:i=>{dt("sadchk").checked=i,M.sad=i,_c(),Ui(),Ce(),_e()},setWedge:i=>{dt("c-wedge").checked=i,M.wedge=i,Mc(),_r(),Ce(),_e()},showComp:Qh,select:i=>{M.sel=i,gr(),Ce(),_e()},setInsetBig:i=>{M.insetBig=i,_e()},setScan:i=>{M.scan=i,bp(),_e()},info:()=>({spots:Ue.filter(i=>i.allowed&&i.zolz&&i.I>.001).map(i=>({hkl:i.hkl,R:i.R,I:i.I,s:i.s})),colHits:ro,contInfo:{...on,inAp:(on.inAp||[]).map(i=>i.hkl)},edsInfo:uo}),debug:()=>({colSpec:[gs.rotation.x,gs.rotation.y],foil:[_s.rotation.x,_s.rotation.y],mini:[Ii.rotation.x,fr.rotation.y],eds:[vn.rotation.x,vn.rotation.y],visSpots:Ue.filter(i=>i.allowed&&Xn(i.I)>0).length,maxR:Math.max(...Ue.filter(i=>i.allowed&&Xn(i.I)>.05).map(i=>i.R)),latCount:Ln.count,labels:oo.children.length,imgStats:hM(),grainVals:on.grainVals,modeGrainSum:(ai.grains||[]).map(i=>i.sum),stem:{det:M.stemDet,rings:Object.fromEntries(Object.entries(Vn).map(([i,t])=>[i,t.map(e=>[e.geometry.parameters.innerRadius,e.geometry.parameters.outerRadius,Hn(e.geometry.parameters.thetaStart),Hn(e.geometry.parameters.thetaLength)])])),mean:Ai.raw?Array.from(Ai.raw).reduce((i,t)=>i+t,0)/Ai.raw.length/Ai.mx:0,raw:Ai.raw?Array.from(Ai.raw.filter((i,t)=>t%7===0)):[],mx:Ai.mx},stemR:[10,50,200].map(oi),mode3:{mtype:M.mtype,bfp:Ih.map(i=>({g:i.g,p:i.p,kind:i.kind,src:i.src})),hits:ro,rec:Ap,inset:M.mode==="mode"?bM():null,rays:Ri.children.length,discR:up,BFS:us},holderChips:!!document.getElementById("hchips"),perf:{...Oh},miniShown:dt("mini").style.display!=="none"})};})();
+
+function compactTilt75(){
+ const h=dt('holder'),toggle=document.createElement('button');
+ toggle.id='fine75';toggle.type='button';toggle.textContent='微調';
+ toggle.title='顯示或收起快捷角度和步進按鈕';
+ const change=open=>{
+  h.classList.toggle('fine75',open);
+  toggle.setAttribute('aria-expanded',String(open));
+ };
+ toggle.onclick=()=>change(!h.classList.contains('fine75'));
+ dt('phoneStep').before(toggle);change(false);
+ dt('restore4').addEventListener('click',()=>change(false));
+}
+v4Init();phoneInit();makeT7();compactTilt75();init73();tu();yc();Mc();Kh();gr();Sc();dt("mtdesc").innerHTML=Pp.single;$h("path");nu();Np();setTimeout(()=>{dt("hint").style.opacity=0},4e3);window.__tem={ready:!0,state:M,setMode:$h,setTilt:Ec,render:Up,resetView:Tc,doTwoBeam:wp,setAp:vs,apToG:wc,setZone:Lp,setCtype:eu,setEdsView:Ip,setStemDet:Dp,setMtype:Cp,setKV:i=>document.querySelector('#kvchips button[data-k="'+i+'"]').click(),setImgMode:i=>{M.mixTarget=M.mix=i==="diff"?1:0,Ui(),Ce(),_e()},setOap:i=>document.querySelector('#oapchips button[data-o="'+i+'"]').click(),setSad:i=>{dt("sadchk").checked=i,M.sad=i,_c(),Ui(),Ce(),_e()},setWedge:i=>{dt("c-wedge").checked=i,M.wedge=i,Mc(),_r(),Ce(),_e()},showComp:Qh,select:i=>{M.sel=i,gr(),Ce(),_e()},setInsetBig:i=>{M.insetBig=i,_e()},setScan:i=>{M.scan=i,bp(),_e()},info:()=>({spots:Ue.filter(i=>i.allowed&&i.zolz&&i.I>.001).map(i=>({hkl:i.hkl,R:i.R,I:i.I,s:i.s})),colHits:ro,contInfo:{...on,inAp:(on.inAp||[]).map(i=>i.hkl)},edsInfo:uo}),debug:()=>({colSpec:[gs.rotation.x,gs.rotation.y],foil:[_s.rotation.x,_s.rotation.y],mini:[Ii.rotation.x,fr.rotation.y],eds:[vn.rotation.x,vn.rotation.y],visSpots:Ue.filter(i=>i.allowed&&Xn(i.I)>0).length,maxR:Math.max(...Ue.filter(i=>i.allowed&&Xn(i.I)>.05).map(i=>i.R)),latCount:Ln.count,labels:oo.children.length,imgStats:hM(),grainVals:on.grainVals,modeGrainSum:(ai.grains||[]).map(i=>i.sum),stem:{det:M.stemDet,rings:Object.fromEntries(Object.entries(Vn).map(([i,t])=>[i,t.map(e=>[e.geometry.parameters.innerRadius,e.geometry.parameters.outerRadius,Hn(e.geometry.parameters.thetaStart),Hn(e.geometry.parameters.thetaLength)])])),mean:Ai.raw?Array.from(Ai.raw).reduce((i,t)=>i+t,0)/Ai.raw.length/Ai.mx:0,raw:Ai.raw?Array.from(Ai.raw.filter((i,t)=>t%7===0)):[],mx:Ai.mx},stemR:[10,50,200].map(oi),mode3:{mtype:M.mtype,bfp:Ih.map(i=>({g:i.g,p:i.p,kind:i.kind,src:i.src})),hits:ro,rec:Ap,inset:M.mode==="mode"?bM():null,rays:Ri.children.length,discR:up,BFS:us},holderChips:!!document.getElementById("hchips"),perf:{...Oh},miniShown:dt("mini").style.display!=="none"})};})();
 </script>
 </body>
 </html>
