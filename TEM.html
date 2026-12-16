@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>TEM 原理 3D 教具 V8.1（示意）</title>
+<title>TEM 原理 3D 教具 V8.2.1（示意）</title>
 <script defer src="./analytics.js" data-page="tem"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -750,6 +750,23 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
  #app #body :is(.chips,.btns,#complist,.railT7,.keysT7) button{min-height:29px;padding-block:2px!important;line-height:1.2}
  #body :is(.btns,.chips){margin-block:3px;row-gap:4px}
 }
+#s-loss{--el82:#aed2bf}
+#s-loss #elements82{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:5px 0}
+#app #body #s-loss :is(#elements82,#lmode6,#area6,#windows6) button{padding:3px 2px!important;flex:1;white-space:nowrap;font-size:13px}
+#app #body #s-loss #elements82 button.on,#app #body #windows6 #map82.on{background:#b4d2c2;color:#172725;border-color:#d0e3d7;font-weight:650}
+#s-loss #line82{display:flex;align-items:center;gap:7px;font-size:13px;margin:6px 0}
+#line82 select{min-width:0;flex:1;font:inherit;color:#eef2f1;background:#283740;border:1px solid #536768;border-radius:6px;height:30px;padding:0 4px}
+#line82 b{color:var(--el82);white-space:nowrap;font-variant-numeric:tabular-nums}
+#s-loss :is(#lmode6,#windows6,#area6){gap:4px;flex-wrap:nowrap}
+#s-loss #windows6 #map82{flex:1.45!important}
+#s-loss #ldesc6{font-size:13px}
+@media(max-width:800px){
+ #s-loss #elements82{grid-template-columns:repeat(8,1fr)}
+ #app #body #s-loss :is(#lmode6,#area6,#windows6) button{font-size:12px}
+ #s-loss #line82{font-size:12px}
+}
+@media(max-width:370px){#line82 label{display:none}}
+#s-loss #elements82.six82{grid-template-columns:repeat(6,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -926,13 +943,15 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 </div></section>
 
 <section id="s-loss">
-<div class="chips" id="lmode6"><button data-kind="0">EELS 能量損失譜</button><button data-kind="1">GIF 能量過濾器</button><button data-kind="2">EFTEM 能量過濾影像</button></div>
-<div class="btns" id="area6"><button data-area6="0">Si 基板</button><button data-area6="1">SiO₂ 薄膜</button><button data-area6="2">碳保護層</button></div>
-<div class="btns" id="windows6"><button id="full6">全譜</button><button data-band="0">零損失峰</button><button data-band="1">低損失</button><button data-band="2">C–K</button><button data-band="3">O–K</button><button data-band="4">氧元素圖</button></div>
-<div class="row"><label for="en6">能量中心</label><input type="range" id="en6" min="0" max="620" step="1"><span class="val" id="enr6"></span></div>
+<div class="chips" id="lmode6"><button data-kind="0">EELS 能譜</button><button data-kind="1">GIF 選能</button><button data-kind="2">EFTEM 影像</button></div>
+<div id="line82"><label for="stack82">截面</label><select id="stack82" aria-label="試片截面，由上至下"></select><b id="edge82"></b></div>
+<div class="chips" id="elements82" role="group" aria-label="元素游離邊"></div>
+<div class="btns" id="area6"><button data-area6="2"></button><button data-area6="1"></button><button data-area6="0"></button></div>
+<div class="btns" id="windows6"><button id="full6">全譜</button><button data-band="0">零損失</button><button data-band="1">低損失</button><button id="post82">邊後</button><button id="map82">元素圖</button></div>
+<div class="row"><label for="en6">能量中心</label><input type="range" id="en6" min="0" max="1350" step="1"><span class="val" id="enr6"></span></div>
 <div class="row"><label for="slit6">能窗寬度</label><input type="range" id="slit6" min="2" max="50" step="2"><span class="val" id="slr6"></span></div>
 <div class="desc" id="ldesc6"></div>
-<details><summary>從能譜到元素圖</summary>電子能量損失譜（EELS）記錄電子穿過試片後損失多少能量。零損失峰包含未發生可分辨能量損失的電子。低損失區可見電漿子激發，核心損失區可用游離邊辨認元素。<br>GIF 是 Gatan Imaging Filter，裝在鏡柱下方。磁稜鏡依動量分散電子。量能譜時讀取不同能量的強度，能量過濾成像時以狹縫選取能量範圍，再將影像投射到相機。<br>EFTEM 讓整個視野內、落在所選能窗的電子成像。單張邊後影像仍有背景。「氧元素圖」用兩張邊前影像估計冪次背景，再從邊後影像扣除。<br>曲線、能量分散和材料厚度為示意。影像各自調整亮度，不可直接比較絕對強度或定量。<br>延伸閱讀　<a href="https://www.eels.info/Solutions/EFTEM/Mapping-Workflow/Elemental-Map" target="_blank" rel="noopener">EELS.info · 三能窗法</a></details>
+<details><summary>從能譜到元素圖</summary>電子能量損失譜（EELS）記錄電子穿過試片後損失多少能量。零損失峰包含未發生可分辨能量損失的電子。低損失區可見電漿子激發，核心損失區可用游離邊辨認元素。<br>GIF 是 Gatan Imaging Filter，裝在鏡柱下方。磁稜鏡依動量分散電子。量能譜時讀取不同能量的強度，能量過濾成像時以狹縫選取能量範圍，再將影像投射到相機。<br>EFTEM 讓整個視野內、落在所選能窗的電子成像。單張邊後影像仍有背景。「元素圖」用兩張邊前影像估計冪次背景，再從邊後影像扣除。<br>只模擬列出的代表性游離邊。邊起始能量取近似值，化學態可能使位置與譜形改變。曲線、能量分散、背景、組成和材料厚度為示意。影像各自調整亮度，不可直接比較絕對強度或定量。<br>延伸閱讀　<a href="https://www.eels.info/Resources/EELS-Atlas" target="_blank" rel="noopener">EELS Atlas</a> · <a href="https://www.eels.info/Solutions/EFTEM/Mapping-Workflow/Elemental-Map" target="_blank" rel="noopener">EELS.info · 三能窗法</a></details>
 </section>
 <section id="s-eds">
   <div class="chips" id="evchips"><button data-v="eds" class="on">EDS 偵測器幾何</button><button data-v="stem">STEM 偵測器</button><button data-v="nbd">NBD 奈米束繞射</button></div>
@@ -983,9 +1002,9 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V8.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V8.2.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指可縮放、平移或旋轉畫面；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
-  <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
+  <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O，再點選 Si 層比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
   <ul>
     <li>光路圖的元件距離、光線角度、焦距：示意，沒按比例（真實繞射角約 1°）。</li>
@@ -1009,7 +1028,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V8.1 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點「微調」展開快捷角度及加減鍵，點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V8.2.1 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點「微調」展開快捷角度及加減鍵，點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -5743,7 +5762,7 @@ dt('tilt5').onclick=()=>Ec(12,0);
 dt('zero5').onclick=()=>Ec(0,0);
 dt('k5').onchange=()=>_e();
 
-const init6=()=>({full:true,kind:0,area:1,en:550,slit:20,map:false,pos:25,diam:4,ang:1});
+const init6=()=>({el:"O",stack:0,full:true,kind:0,area:1,en:550,slit:20,map:false,pos:25,diam:4,ang:1});
 let u6=init6(),lab6=dt('lab6'),spots6={},cyan6='#62e6db',gold6='#ffbf61',blue6='#80baff';
 const isN6=()=>M.mode==='eds'&&M.edsView==='nbd';
 function syncLab6(){
@@ -5792,31 +5811,60 @@ function nbd6(a,b){
  b.txt(B>.001&&B<.999?'兩組圖樣重疊':B>.5?'晶粒 B  ·  旋轉 25°':'晶粒 A  ·  參考方向',cx,b.h-13,'#cee0ff','center');
  dt('ndesc6').innerHTML='<b>拖曳試片圖上的金色探針，或選擇晶界。</b> '+(B>.001&&B<.999?'探針同時照到兩顆晶粒，圖樣中可見兩組方向。':'探針只照到一顆晶粒。')+'百分比為探針覆蓋面積比例。增大會聚半角，繞射圓盤會變大。';
 }
-const mats6=['Si','SiO₂','C'],bands6=[[0,4],[20,12],[300,20],[550,20],[550,20]];
+// Approximate onsets in eV. Relative strengths and layer compositions are illustrative.
+const edges82={
+ C:['碳',284],N:['氮',402],O:['氧',532],Si:['矽',99,100],Ti:['鈦',454,460],Co:['鈷',778,793],Ge:['鍺',1217,1248],Cu:['銅',933,952],
+ Al:['鋁',73,73],B:['硼',188],Cr:['鉻',574,584],Mn:['錳',639,650],Fe:['鐵',707,720],Ni:['鎳',853,870],Zn:['鋅',1022,1045],Ga:['鎵',1116,1143]
+};
+const stacks82=[
+ ['Si','SiO₂','C'],['Si','Si₃N₄','TiN'],['Si','CoSi₂','Co'],['Si','SiGe','Ge'],['SiO₂','TiN','Cu'],
+ ['Si','Al₂O₃','Al'],['Si','BN','C'],['Si','Cr','Fe'],['Si','Mn','Ni'],['Si','ZnO','Zn'],['Si','GaN','TiN']
+];
+const comp82={'SiO₂':{Si:.6,O:1},'Si₃N₄':{Si:.65,N:1},TiN:{Ti:1,N:.75},"CoSi₂":{Co:.7,Si:.8},SiGe:{Si:.65,Ge:.55},'Al₂O₃':{Al:.75,O:1},BN:{B:1,N:1},ZnO:{Zn:.85,O:1},GaN:{Ga:1,N:1}};
+const mix82=m=>comp82[m]||{[m]:1},has82=(m,k)=>!!mix82(m)[k],edgeName82=k=>k+(edges82[k][2]?'–L₂,₃':'–K');
+const peak82=[17,23,26];
+let mats6=stacks82[0],terms82=[];
+function layers82(){
+ mats6=stacks82[u6.stack];
+ terms82=mats6.map(m=>Object.entries(mix82(m)).flatMap(([k,f])=>{
+  const [,p,q]=edges82[k],v=.13*f*(100/p)**1.55;
+  return q&&q-p>2?[[p,v],[q,.52*v]]:[[p,v]]
+ }))
+}
+layers82();
+function windows82(){
+ const p=edges82[u6.el][1];
+ return p<120?[[p-26,8],[p-12,8],[p+8,8]]:u6.el==='Ti'?[[424,10],[442,10],[467,20]]:[[p-57,20],[p-22,20],[p+18,20]]
+}
 function signal6(i,e){
- let peak=(p,d)=>Math.exp(-.5*((e-p)/d)**2),edge=(p,v)=>e<p?0:v*(p/e)**3*(1+.44*peak(p+7,3));
- return [850,620,710][i]*peak(0,.82)+(e>0?48*peak([17,23,26][i],5)+12*(25/(25+e))**2.45+(i===2?edge(284,.032):edge(99,.14))+(i===1?edge(532,.009):0):0)
+ const peak=(p,d)=>Math.exp(-.5*((e-p)/d)**2);
+ let v=[850,620,710][i]*peak(0,.82);
+ if(e<=0)return v;
+ v+=48*peak(peak82[i],5)+12*(25/(25+e))**2.45;
+ for(const [p,f] of terms82[i])if(e>=p)v+=f*(p/e)**3*(1+.65*peak(p+4,2.3));
+ return v
 }
 function areaInt6(i,e,w){
  let v=0;for(let j=0;j<160;j++)v+=signal6(i,e+w*((j+.5)/160-.5));return v*w/160
 }
 function spec6(a){
  let {c,w,h,txt,line,box,size}=a,{kind,area,en,slit,map}=u6;
- let start=en<70?-8:en<230?55:en<410?225:430,end=en<70?85:en<230?260:en<410?440:650;
- if(u6.full){start=-10;end=650}
- if(map){start=440;end=600}
+ let start=en<45?-8:Math.min(en-26,Math.max(46,en-92)),end=en<45?90:en+95;
+ if(u6.full){start=-10;end=1350}
+ if(map){start=Math.max(40,windows82()[0][0]-22);end=en+52}
  let x=30,y=35,W=w-47,H=h-69,xx=e=>x+W*(e-start)/(end-start);
  let val=e=>Math.log1p(signal6(area,e)*(u6.full?10000:start<0?1:5000)),max=.001;
- for(let i=start;i<=end;i+=.25)max=Math.max(max,val(i));
+ for(let i=start;i<=end;i+=u6.full ? .5 : .25)max=Math.max(max,val(i));
  let yy=e=>y+H*(1-.89*val(e)/max);
  txt(mats6[area]+'   ·   EELS   /   對數顯示',10,15,blue6);
  for(let i=0;i<5;i++)line(x,y+i*H/4,x+W,y+i*H/4,'#23354d');
- for(let [e,d] of map?[[475,20],[510,20],[550,20]]:[[en,slit]]){
+ for(let [e,d] of map?windows82():[[en,slit]]){
   let l=Math.max(x,xx(e-d/2)),r=Math.min(x+W,xx(e+d/2));box(l,y,r-l,H,'#ffbd5730');line(l,y,l,y+H,gold6);line(r,y,r,y+H,gold6)
  }
- for(let [e,t] of [[0,'ZLP'],[ [17,23,26][area],'低損失'],[99,'Si–L'],[284,'C–K'],[532,'O–K']]){
-  if(u6.full&&t==="低損失")continue;
-  if(e<start||e>end||e===99&&area===2||e===284&&area!==2||e===532&&area!==1)continue;
+ let prev=-100;
+ for(let [e,t] of [[0,'ZLP'],[peak82[area],'低損失'],...Object.keys(mix82(mats6[area])).map(k=>[edges82[k][1],edgeName82(k)]).sort((a,b)=>a[0]-b[0])]){
+  if(e<start||e>end||xx(e)-prev<34)continue;
+  prev=xx(e);
   c.setLineDash([3,4]);line(xx(e),y,xx(e),y+H,'#7695bd');c.setLineDash([]);txt(t,xx(e),y-3,cyan6,'center',.8,Math.min(W*.26,90))
  }
  c.beginPath();for(let j=0;j<=W*6;j++){let e=start+(end-start)*j/(6*W);c.lineTo(x+j/6,yy(e))}
@@ -5828,17 +5876,17 @@ function spec6(a){
 function prism6(a){
  let {w,h,c,txt,line,box}=a,{en,slit}=u6;
  txt('GIF   /   磁稜鏡與選能狹縫',10,16,blue6);
- let Y=h*.62,T=h*.255,X=w*.14,D=w*.69,E=v=>X+(660-v)/700*D;
+ let Y=h*.62,T=h*.255,X=w*.14,D=w*.69,E=v=>X+(1380-v)/1410*D;
  box(X-10,T-12,D+20,Y-T+10,'#183152');
  txt('試片出射電子',w*.04,h*.18,'#d1e4ff','left',.83);
- for(let e of [...new Set([0,20,100,284,532,600,en-slit/2,en+slit/2,en])].sort((a,b)=>Math.abs(b-en)-Math.abs(a-en))){
+ for(let e of [...new Set([0,100,284,402,532,778,933,1217,1350,en-slit/2,en+slit/2,en])].sort((a,b)=>Math.abs(b-en)-Math.abs(a-en))){
   let pass=Math.abs(e-en)<=slit/2,col=pass?gold6:'#5d91c8';
   c.beginPath();c.moveTo(w*.025,T);c.bezierCurveTo(E(e),T,E(e),T,E(e),Y);c.strokeStyle=col;c.lineWidth=pass?2.6:1.4;c.stroke();
   if(pass)line(E(e),Y,E(e),h*.89,col,2);
  }
- let mid=E(en),r=Math.max(2,D*slit/1400);
+ let mid=E(en),r=Math.max(2,D*slit/2820);
  box(X-10,Y,mid-r-X+10,6,'#acbdd1');box(mid+r,Y,X+D+10-mid-r,6,'#acbdd1');
- txt('0',X+D,Y-10,'#fff','center',.78);txt('620 eV',X,Y-10,'#fff','center',.78);
+ txt('0',X+D,Y-10,'#fff','center',.78);txt('1350 eV',X,Y-10,'#fff','center',.78);
  txt(en+' ± '+slit/2+' eV',mid>w/2?w*.1:w*.9,h*.775,gold6,mid>w/2?'left':'right',.93,w*.42);
  txt('通過狹縫 → 能量過濾影像',w/2,h-11,cyan6,'center',.86);
 }
@@ -5847,11 +5895,12 @@ function sample6(b){
  let levels=mats6.map((_,i)=>{
   if(!kind)return [.48,.69,.36][i];
   let post=areaInt6(i,en,slit);if(!map)return post;
-  let a=areaInt6(i,475,20),d=areaInt6(i,510,20);return Math.max(0,post-d*(550/510)**(Math.log(d/a)/Math.log(510/475)))
+  const [[p,w1],[q,w2]]=windows82(),a=areaInt6(i,p,w1)/w1,d=areaInt6(i,q,w2)/w2;
+  return Math.max(0,post-slit*d*(en/q)**(Math.log(d/a)/Math.log(q/p)))
  });
  let mx=Math.max(...levels,1e-9);
  let W=Math.min(w-22,(h-54)*1.65),H=h-54,x=(w-W)/2,y=27;
- txt(map?'O  ·  氧元素分布':kind?'EFTEM  ·  '+en+' eV':'試片截面  ·  點選材料',10,14,blue6);
+ txt(map?u6.el+'  ·  '+edges82[u6.el][0]+'元素分布':kind?'EFTEM  ·  '+en+' eV':'試片截面  ·  點選材料',10,14,blue6);
  let data=c.createImageData(Math.max(1,Math.floor(W)),Math.max(1,Math.floor(H)));
  for(let j=0;j<data.height;j++)for(let l=0;l<data.width;l++){
   let v=j/H+.025*Math.sin(l/W*9)+.014*Math.sin(l/W*19),i=v<.26?2:v<.63?1:0;
@@ -5861,7 +5910,7 @@ function sample6(b){
  let off=document.createElement('canvas');off.width=data.width;off.height=data.height;off.getContext('2d').putImageData(data,0,0);c.drawImage(off,x,y,W,H);
  for(let i of [2,1,0]){
   let Y=y+H*[.82,.45,.13][i];box(x+4,Y-9,Math.min(W*.45,61),18,'#091323dc');txt(mats6[i],x+9,Y,'#fff','left',.85,W*.38);
-  if(!kind&&area===i){b.dot(x+W*.58,Y,7,gold6,true);b.dot(x+W*.58,Y,2,gold6)}
+  if(kind!==1&&area===i&&!map){b.dot(x+W*.58,Y,7,gold6,true);b.dot(x+W*.58,Y,2,gold6)}
  }
  txt(map?'兩個邊前窗扣背景':' '+(kind?'各圖亮度獨立縮放':'取樣區域  ·  '+mats6[area]),w/2,h-12,gold6,'center',.87);
 }
@@ -5876,28 +5925,73 @@ function draw6(){
  if(n){nbd6(a,b);return}
  let {kind,area,en,slit,map}=u6;
  v4Select('[data-kind]',e=>+e.dataset.kind===kind);v4Select('[data-area6]',e=>+e.dataset.area6===area);
- v4Select('[data-band]',e=>u6.full?false:map?+e.dataset.band===4:+e.dataset.band!==4&&bands6[e.dataset.band][0]===en&&bands6[e.dataset.band][1]===slit);
+ const [name,p,q]=edges82[u6.el],post=windows82()[2];
+ dt('stack82').value=u6.stack;
+ dt('edge82').textContent=name+' '+edgeName82(u6.el)+' ≈ '+p+' eV';
+ dt('map82').textContent=u6.el+' 元素圖';
+ for(const b of dt('elements82').children){
+   b.classList.toggle('on',b.dataset.el===u6.el);
+   b.setAttribute('aria-pressed',b.dataset.el===u6.el);
+ }
+ for(const b of dt('area6').children)b.textContent=mats6[b.dataset.area6];
+ v4Select('[data-band]',e=>!u6.full&&!map&&(+e.dataset.band===0?en===0&&slit===4:en===20&&slit===12));
+ dt('map82').classList.toggle('on',map);
+ dt('post82').classList.toggle('on',!map&&!u6.full&&en===post[0]&&slit===post[1]);
  dt('full6').classList.toggle('on',u6.full);dt('full6').style.display=kind?'none':'';
  dt('area6').style.display=kind?'none':'flex';dt('en6').disabled=dt('slit6').disabled=map;
  if(kind===1)prism6(a);else spec6(a);sample6(b);
- let hint=map?'三能窗法以 475、510 eV 估算背景，再從 550 eV 的影像扣除。三個能窗各寬 20 eV，亮區代表氧訊號較強。':kind===1?'磁稜鏡將電子依能量分開。改變能窗中心或寬度，觀察金色路徑與過濾影像。圖中僅畫代表性軌跡。':kind===2?'色帶標示選取的能窗。比較 O–K 邊後影像與氧元素圖，注意背景的差別。曲線取自 '+mats6[area]+'。':'切換取樣區域，觀察相同能量範圍內的譜形。色帶標示能窗，曲線會隨能區自動縮放。';
- dt('ldesc6').innerHTML='<b>'+(map?'氧元素圖':(en-slit/2)+' 至 '+(en+slit/2)+' eV')+'</b>　'+hint+(map?'':en>=520?' O–K 邊約在 532 eV。':en>=280&&en<350?' C–K 邊約在 284 eV。':'');
+ const hint=map?'三能窗中心 '+windows82().map(v=>v[0]).join('、')+' eV。用前兩窗估算背景，再從邊後影像扣除。亮區表示較強的估計訊號。':kind===1?'金色軌跡代表通過狹縫的電子。拖曳能量中心或改變能窗寬度，比較右圖的亮度分布。':kind===2?'單張能窗影像包含背景。點「'+u6.el+' 元素圖」比較扣背景後的分布。':'取樣於 '+mats6[area]+'。'+(has82(mats6[area],u6.el)?'點其他層比較相同能區。':'這一層不含 '+u6.el+'，可對照其他層的譜形。');
+ dt('ldesc6').innerHTML='<b>'+(map?name+'元素圖':(en-slit/2)+' 至 '+(en+slit/2)+' eV')+'</b>　'+hint+(q&&q-p>2?' L₃ 約 '+p+'、L₂ 約 '+q+' eV。':'');
 }
+function select82(k,map=false,stack=null){
+ if(stack===null)stack=mats6.some(m=>has82(m,k))?u6.stack:stacks82.findIndex(ms=>validStack82(ms)&&ms.some(m=>has82(m,k)));
+ u6.stack=stack;layers82();
+ u6.el=k;u6.map=map;u6.full=false;
+ if(map)u6.kind=2;
+ [u6.en,u6.slit]=windows82()[2];
+ if(!has82(mats6[u6.area],k))u6.area=[1,2,0].find(i=>has82(mats6[i],k));
+ draw6()
+}
+const mobileElements82=new Set(['C','N','O','Si','Ti','Ge']);
+function validStack82(ms){return !phoneMedia.matches||ms.every(m=>Object.keys(mix82(m)).every(k=>mobileElements82.has(k)))}
+dt('stack82').onchange=e=>{
+ const i=+e.target.value,ms=stacks82[i];
+ select82(ms.some(m=>has82(m,u6.el))?u6.el:Object.keys(mix82(ms[1]))[0],u6.map,i)
+};
+for(const [k,[name,p]] of Object.entries(edges82)){
+ const b=document.createElement('button');b.dataset.el=k;b.textContent=k;
+ b.title=name+' '+edgeName82(k)+' ≈ '+p+' eV';b.setAttribute('aria-label',b.title);
+ b.onclick=()=>select82(k,u6.map);dt('elements82').append(b)
+}
+const buttons82=Array.from(dt('elements82').children);
+function fitElements82(){
+ const phone=phoneMedia.matches,group=dt('elements82'),menu=dt('stack82');
+ group.classList.toggle('six82',phone);
+ group.replaceChildren(...buttons82.filter(b=>!phone||mobileElements82.has(b.dataset.el)));
+ menu.replaceChildren();
+ stacks82.forEach((ms,i)=>{if(validStack82(ms))menu.add(new Option([...ms].reverse().join(' / '),i))});
+ if(!validStack82(mats6)){
+  const el=mobileElements82.has(u6.el)?u6.el:'O';
+  select82(el,u6.map,stacks82.findIndex(ms=>validStack82(ms)&&ms.some(m=>has82(m,el))))
+ }else{menu.value=u6.stack;if(M.mode==='loss')draw6()}
+}
+phoneMedia.addEventListener('change',fitElements82);fitElements82();
+dt('map82').onclick=()=>select82(u6.el,true);
+dt('post82').onclick=()=>select82(u6.el);
 for(let key of ['en','slit','pos','diam','ang'])dt(key+'6').oninput=e=>{u6[key]=+e.target.value;draw6()};
 for(let [sel,key] of [['kind','kind'],['area6','area'],['site','pos'],['band','band']])for(let el of document.querySelectorAll('[data-'+sel+']'))el.onclick=()=>{
- let v=+el.dataset[sel];if(key==='band'){
-  u6.full=false;[u6.en,u6.slit]=bands6[v];u6.map=v===4;
-  if(u6.map){u6.kind=2;u6.area=1}else if(u6.kind&&v>=2)u6.area=v===2?2:1
- }else{u6[key]=v;if(key==='kind'){u6.map=false;if(v)u6.full=false}}
+ const v=+el.dataset[sel];
+ if(key==='band'){u6.full=false;u6.map=false;[u6.en,u6.slit]=v?[20,12]:[0,4]}
+ else{u6[key]=v;if(key==='kind'){u6.map=false;if(v)u6.full=false}}
  draw6()
 };
 dt('full6').onclick=()=>{u6.full=true;draw6()};
-dt('reset6').onclick=()=>{let d=init6();for(let k of isN6()?['pos','diam','ang']:['kind','area','en','slit','map','full'])u6[k]=d[k];draw6();dt('body').scrollTop=0};
+dt('reset6').onclick=()=>{let d=init6();for(let k of isN6()?['pos','diam','ang']:['kind','area','en','slit','map','full','el','stack'])u6[k]=d[k];layers82();draw6();dt('body').scrollTop=0};
 let left6=dt('left6');
 function pointer6(e){
  let p=left6.getBoundingClientRect(),s=spots6,q=Math.min(1,Math.max(0,(e.clientX-p.left-s.x)/s.W));
  if(isN6())u6.pos=Math.min(95,Math.max(5,Math.round(q*100)));
- else if(!u6.map&&u6.kind!==1)u6.en=Math.min(620,Math.max(0,Math.round(s.start+q*(s.end-s.start))));
+ else if(!u6.map&&u6.kind!==1)u6.en=Math.min(1350,Math.max(0,Math.round(s.start+q*(s.end-s.start))));
  draw6()
 }
 left6.onpointerdown=e=>{left6.setPointerCapture(e.pointerId);pointer6(e)};
