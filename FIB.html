@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>FIB 雙束 3D 教具 V7.9.8</title>
+<title>FIB 雙束 3D 教具 V7.9.9</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -516,6 +516,13 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app #panel #tabs button.on{font-weight:650}
 #app #panel #tabs button span{font-weight:400}
 @media(max-width:430px){#app #panel #tabs button,#app #body #chips button{letter-spacing:0}}
+/* mobile tabs */
+@media (max-width:760px), (max-height:540px) and (max-width:1024px) and (pointer:coarse){
+#app #panel #tabs{margin-bottom:3px}
+#app #panel #tabs button{min-height:30px;padding-block:1px;line-height:1.15}
+#app #panel #tabs button.on{box-shadow:inset 0 -2px var(--mark)}
+}
+@media(max-width:760px) and (min-height:501px){#app #panel #tabs button{min-height:32px}}
 </style>
 </head>
 <body>
@@ -523,7 +530,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.9.8（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.9.9（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
