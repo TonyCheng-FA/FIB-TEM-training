@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>FIB 雙束 3D 教具 V8.0</title>
+<title>FIB 雙束 3D 教具 V8.0.1</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -557,7 +557,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V8.0（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V8.0.1（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -683,7 +683,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 <div><div class="chips78"><button data-key78="W">溝寬</button><button data-key78="L">溝長</button><button data-key78="D">溝深</button><button data-key78="P">保護層</button><button data-key78="T">試片</button></div><div class="row78" data-row78="W"><button data-key78="W">單側溝寬</button><output for="p-W" id="v-W"></output><button data-nudge="p-W" data-dir="-1" aria-label="單側溝寬 變窄">−</button><input aria-label="單側溝寬" id="p-W" type="range" step="0.05"><button data-nudge="p-W" data-dir="1" aria-label="單側溝寬 加寬">+</button></div><div class="row78" data-row78="L"><button data-key78="L">溝槽長度</button><output for="p-L" id="v-L"></output><button data-nudge="p-L" data-dir="-1" aria-label="溝槽長度 縮短">−</button><input aria-label="溝槽長度" id="p-L" type="range" step="0.05"><button data-nudge="p-L" data-dir="1" aria-label="溝槽長度 加長">+</button></div><div class="row78" data-row78="D"><button data-key78="D">溝槽深度</button><output for="p-D" id="v-D"></output><button data-nudge="p-D" data-dir="-1" aria-label="溝槽深度 變淺">−</button><input aria-label="溝槽深度" id="p-D" type="range" step="0.05"><button data-nudge="p-D" data-dir="1" aria-label="溝槽深度 加深">+</button></div><div class="row78" data-row78="P"><button data-key78="P">保護層寬</button><output for="p-P" id="v-P"></output><button data-nudge="p-P" data-dir="-1" aria-label="保護層寬 變窄">−</button><input aria-label="保護層寬" id="p-P" type="range" step="0.05"><button data-nudge="p-P" data-dir="1" aria-label="保護層寬 加寬">+</button></div><div class="row78" data-row78="T"><button data-key78="T">試片厚度</button><output for="p-T" id="v-T"></output><button data-nudge="p-T" data-dir="-1" aria-label="試片厚度 變薄">−</button><input aria-label="試片厚度" id="p-T" type="range" step="0.01"><button data-nudge="p-T" data-dir="1" aria-label="試片厚度 加厚">+</button></div></div></div>
 <div id="tip78"></div></div>
 <details class="fold77"><summary>目標點位置與深度</summary><div class="depth77"><div class="heading77"><label for="t-z">目標點深度</label><b id="v-tz"></b><small>示意單位</small><strong id="v-tlayer"></strong></div>
-<div class="layers77" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>基板</span><i></i></div><div class="rail77"><button data-nudge="t-z" data-dir="-1" aria-label="目標點深度減少 0.01">−</button><input id="t-z" type="range" step="0.01" style="direction:rtl"><button data-nudge="t-z" data-dir="1" aria-label="目標點深度增加 0.01">+</button></div><div class="ends77"><span>淺　0.06</span><button id="resetDepth77">預設 0.47</button><span>1.70　深</span></div></div>        <div class="row"><label for="t-x">X 位置</label><input id="t-x" type="range" step="0.05"><span class="val" id="v-tx"></span></div>
+<div class="layers77" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>基板</span><i></i></div><div class="rail77"><button data-nudge="t-z" data-dir="-1" aria-label="目標點深度減少 0.01">−</button><input id="t-z" type="range" step="0.01" style="direction:rtl"><button data-nudge="t-z" data-dir="1" aria-label="目標點深度增加 0.01">+</button></div><div class="ends77"><span>淺　0.06</span><button id="resetDepth77">預設 0.06</button><span>1.70　深</span></div></div>        <div class="row"><label for="t-x">X 位置</label><input id="t-x" type="range" step="0.05"><span class="val" id="v-tx"></span></div>
         <div class="row"><label for="t-y">Y 位置</label><input id="t-y" type="range" step="0.05"><span class="val" id="v-ty"></span></div>        <div class="btns"><button id="b-tdef">目標點恢復預設</button></div></details><div class="desc" id="t-warn"></div>        <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div><div class="desc" id="t-fate"></div>
         <div class="sub">切向（薄片 vs 金屬線）</div>
         <div class="desc" id="t-cutdir"></div>
@@ -4667,7 +4667,7 @@ function Cu(n, t, e = [0, 0], i = 0) {
 var Up = (n, t) => {
   let e = ko[n].toLocal(t);
   return qp(e[0], e[1], e[2], ko[n].N);
-}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 0.4], P: [0.1, 1.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16, P: 0.9 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: -0.47 });
+}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 0.4], P: [0.1, 1.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16, P: 0.9 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: Jc[1] });
 function Kc(n, t = Vo, e = null, i = 0) {
   let s = {};
   for (let q in Go) s[q] = Be(Number.isFinite(+n[q]) ? +n[q] : Zc[q], ...Go[q]);
