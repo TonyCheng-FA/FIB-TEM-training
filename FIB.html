@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>FIB 雙束 3D 教具 V7.9.9</title>
+<title>FIB 雙束 3D 教具 V8.0</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -523,6 +523,33 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app #panel #tabs button.on{box-shadow:inset 0 -2px var(--mark)}
 }
 @media(max-width:760px) and (min-height:501px){#app #panel #tabs button{min-height:32px}}
+@media(max-width:760px),(max-height:540px) and (max-width:1024px) and (pointer:coarse){
+ #stage #quickViews{bottom:4px}
+ #stage #quickViews button{min-height:31px;border-radius:7px}
+ #stage #dock73{bottom:41px}
+ #stage #trigger73{height:36px;width:38px;gap:0}
+ #stage #hint{bottom:40px}
+ #panel #panelTools{padding-block:2px}
+ #panel #panelTools #handle{height:28px}
+ #panelTools :is(#view62,#all62){min-height:28px;padding-block:2px}
+ #body :is(.btns,.chips,.row,.aux77){margin-block:3px;row-gap:4px}
+ #body :is(.btns,.chips,.keys77,.rail77,.aux77) button,#body #s-step #chips button{min-height:30px;padding-block:2px;border-radius:7px;line-height:1.2}
+ #body .rail77 button{height:28px;min-height:28px;padding:0;font-size:18px}
+ #body input[type=range]{height:28px;margin-block:0}
+ #body .rail77 input{background-size:100% 3px}
+ #body .fold77 summary{min-height:31px;padding-block:2px}
+ #body .depth77{padding-block:6px}
+ #body .layers77{margin-top:6px;line-height:21px}
+ #body .layers77 i{height:17px}
+ #body .unit77{row-gap:2px;padding-block:4px}
+ #body .unit77 .keys77 button{min-height:27px;padding-block:0}
+ #body .unit77 strong{width:21px;height:21px}
+ #body .unit77 b{font-size:16px}
+ #body #work78 button{min-height:28px}
+ #body .row78{padding-block:2px}
+ #body .jog button{min-height:33px;padding-block:3px}
+ #body .row{min-height:30px}
+}
 </style>
 </head>
 <body>
@@ -530,7 +557,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.9.9（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V8.0（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
