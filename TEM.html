@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>TEM 原理 3D 教具 V7.9.1（示意）</title>
+<title>TEM 原理 3D 教具 V7.9.2（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -725,6 +725,13 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #film79 output{font-variant-numeric:tabular-nums;font-weight:600;color:#bde1d1;text-align:right;min-width:4.4em}
 #film79 span{color:#acbfb9;font-size:11px}
 @media(max-width:760px),(max-height:540px) and (max-width:1024px){#body #film79{font-size:12px;gap:5px;margin:4px 0;padding:0 7px}}
+/* mobile tabs */
+@media (max-width:760px), (max-height:540px) and (max-width:1024px) and (pointer:coarse){
+#app #panel #tabs{margin-bottom:3px}
+#app #panel #tabs button{min-height:30px;padding-block:1px;line-height:1.15}
+#app #panel #tabs button.on{box-shadow:inset 0 -2px var(--mark)}
+}
+@media(max-width:760px) and (min-height:501px){#app #panel #tabs button{min-height:32px}}
 </style>
 </head>
 <body>
@@ -958,7 +965,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7.9.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.9.2</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -984,7 +991,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7.9.1 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點「微調」展開快捷角度及加減鍵，點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.9.2 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點「微調」展開快捷角度及加減鍵，點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
