@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>FIB 雙束 3D 教具 V7.9.7</title>
+<title>FIB 雙束 3D 教具 V7.9.8</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -523,7 +523,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V7.9.7（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V7.9.8（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -782,7 +782,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
         <li>退出 Pt GIS，傾到 52°，換 C／W GIS。用 I-beam 沉積完整保護層。</li>
         <li>維持 52°，粗挖兩側溝槽。</li><li>回到 0°，用 I-beam 切底部與側邊，保留連接。</li>
         <li>在原位用 54° 與 50° 依序清修兩面，R 不變。粗拋後保留上寬下窄的倒梯形截面。</li>
-        <li>選定細拋傾角，先拋一面，再把載台相對加工方向轉 180°，以同一傾角拋另一面。需要取出時，再到「探針」分頁。</li></ol>
+        <li>選定細拋傾角，先拋一面，再把載台相對加工方向轉 180°，以同一傾角拋另一面，完成後自動轉回原方向。需要取出時，再到「探針」分頁。</li></ol>
         <p><b>粗挖與細拋的角度</b></p>
         <ol>
           <li>離子束只沿自己的方向打掉材料。<b>粗挖在 52°</b>：I-beam 垂直樣品面，溝壁是直的、深度最好控制。傾角或 R 不對時，溝會沿光束方向斜過去：一側壁變斜、薄片一邊被削薄，偏太多還會挖不到目標（本教具即時算出壁角與偏移）。</li>
@@ -791,7 +791,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
         <p><b>為什麼先 54°／50°，再 53.5°／R180°／53.5°？</b></p>
         <ul>
           <li>粗拋時，先以 54° 清修一面，再以 50° 清修另一面，全程保持 R 不變。模型在上端保留較多材料，粗拋後截面呈上寬下窄的倒梯形。</li>
-          <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面。每次比較都從同一個粗拋截面開始。</li>
+          <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面，最後再轉 180° 回到加工方向。每次比較都從同一個粗拋截面開始。</li>
           <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
         </ul>
         <p><b>grid post</b></p>
@@ -6564,7 +6564,7 @@ var ig = () => !travel51 && !Bn && !Jn && !xe && !Fn && !We && !Xe && !Rn && !$s
  {name:"粗挖 · 52°",done:()=> (g.step>2||g.step===2&&g.prog>=1)&&aE(),hint:()=>"保持 52°，挖出兩側階梯溝槽。"},
  {name:"U-cut／J-cut · 0°",done:()=> (g.step>4||g.step===4&&g.prog>=1)&&zb(),hint:()=>"傾回 0°，用 I-beam 切開底部及側邊。可直接點 U-cut 或 J-cut。"},
  {name:"原位粗拋 · 54° → 50°",done:()=>g.phase7>=5,hint:()=>"分別清修兩側，載台 R 不轉動。"},
- {name:"原位細拋 · R +180°",done:()=>g.phase7===6,hint:()=>"以選定的同一傾角先後細拋兩面，中間旋轉 180°。"}
+ {name:"原位細拋 · 翻面並轉回",done:()=>g.phase7===6,hint:()=>"以選定的同一傾角先後細拋兩面，中間旋轉 180°，完成後再轉 180° 回到加工方向。"}
 ];
 function Rl() {
   let n = ps.findIndex((t) => !t.done());
@@ -6667,7 +6667,7 @@ const notes7=[
  "<b>保護層 · 52°</b>　退出 Pt GIS，插入 C／W GIS，用 I-beam 沉積保護層。材料可在「GIS／沉積」選 C 或 W。",
  Zb[2],"",
  "<b>原位粗拋</b>　以 54° 清修第一面，再以 50° 清修另一面。R 不轉動，保留兩端支撐，截面呈上寬下窄的倒梯形。",
- "<b>原位細拋</b>　以選定傾角拋第一面，載台 R 旋轉 180° 並重新對準，以同一傾角修另一面。"
+ "<b>原位細拋</b>　以選定傾角拋第一面，載台 R 旋轉 180° 並重新對準，以同一傾角修另一面，完成後自動轉回原方向。"
 ];
 function active7(){
  return g.step===0?0:g.step===1?(g.dep.i>0||g.mark7===2?2:1):g.step===2?3:g.step===4?(g.phase7||4):-1
@@ -6715,7 +6715,7 @@ function model7(fine,angle,pass=2,f=1){
   return (fine?[half,end]:coarse).map((v,j)=>pre[j]+(v-pre[j])*ratio)
  };
  const first=zs(1,2,0)===54?1:-1;
- return {coarse:!fine,pos:side(first===1?1:2),neg:side(first===1?2:1),text:(fine?"細拋 "+angle+"° · R +180°":"粗拋 54° → 50° · R 不變")+(f<1?(pass===1?"　清修一面":"　清修另一面"):"　截面")};
+ return {coarse:!fine,pos:side(first===1?1:2),neg:side(first===1?2:1),text:(fine?"細拋 "+angle+"° · 雙面":"粗拋 54° → 50° · R 不變")+(f<1?(pass===1?"　清修一面":"　清修另一面"):"　截面")};
 }
 function apply7(m){
  g.finish7=m;Ln();xa();render7();kn();Ce()
@@ -6748,6 +6748,15 @@ async function polish7(fine,fast){
     await wait46()
    }
  }
+ if(fine){
+   if(!fast){
+     g.finish7.text="細拋 "+angle+"° · 載台轉回中";
+     render7();
+     ys(start);
+     await wait46();
+   }
+   xs(start);ud(true);
+ }
  g.phase7=fine?6:5;
  apply7(model7(fine,angle));Cl();
  if(D("s-step").classList.contains("on")){
@@ -6772,7 +6781,7 @@ function angle7change(){
  if(Ws||g.step!==4||!g.finish7)return;
  const a=+D("angle7").value;
  D("val7").textContent=a+"°";g.phase7=6;
- xs(Gi()+180);Qn(a);ud(true);apply7(model7(true,a));Cl()
+ xs(Gi());Qn(a);ud(true);apply7(model7(true,a));Cl()
 }
 D("angle7").oninput=angle7change;
 for(const a of [51,52,53,53.5,54,55]){
@@ -6796,7 +6805,7 @@ D("wdc2").textContent = Xs.toFixed(1);
 D("warnc").textContent = me.WARN_CLEARANCE_MM.toFixed(1);
 D("tilt").addEventListener("input", n=>{
  const a=+n.target.value;
- if(g.phase7===6&&g.step===4&&a>=50&&a<=56&&Math.abs(ei(g.rot))>179.99){
+ if(g.phase7===6&&g.step===4&&a>=50&&a<=56&&Math.abs(ei(g.rot))<0.01){
   D("angle7").value=a;angle7change()
  }else Qn(a)
 });
