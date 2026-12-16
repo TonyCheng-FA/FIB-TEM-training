@@ -6,6 +6,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
 <title>FIB 雙束 3D 教具 V8.0.1</title>
+<script defer src="./analytics.js" data-page="fib"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -6630,8 +6631,9 @@ function Cl(){
 var Xr = async (n, t) => {
   Math.abs(g.tilt - n) < 0.01 || (t ? Qn(n) : (ti(n), await wait46()));
 };
-async function gd(n, t) {
+async function gd(n, t, demo = false) {
   if(cancel46||n>=ps.length)return;
+  if(!demo && !t) document.dispatchEvent(new CustomEvent("training-step", {detail:n===3 && g.cutMode==="J"?6:n}));
 
   if(n<4){g.phase7=0;g.finish7=null;g.mark7=n+1;}
   if(g.gis.k>.001){en(false,t);if(!t)await wait46()}
@@ -6673,7 +6675,7 @@ var sg = (n = false) => Pl(async () => {
   }
   for(let t=0;t<ps.length&&!cancel46;t++){
     let step=Rl();if(step>=ps.length)break;
-    await gd(step,n);
+    await gd(step,n,true);
     if(Rl()<=step){
       note46(g.post.prof && Gr(g.post.prof).bad ? "已停止示範。"+Gr(g.post.prof).msg : "本步未完成，請檢查姿態、目標、溝槽與 GIS。");
       break;
