@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>TEM 原理 3D 教具 V7.3.1（示意）</title>
+<title>TEM 原理 3D 教具 V7.4（示意）</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0e1522;color:#e8edf5;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -485,6 +485,21 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 @media(max-width:360px){
  #body #zoom731 #vchips button{padding-inline:5px!important}
 }
+
+#resize74{position:absolute;right:calc(100% + 3px);bottom:0;width:34px;height:34px;border-radius:9px;padding:0;background:#15263cef;border:1px solid #486180;color:#aaddff;font:20px/1 sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:ew-resize}
+#resize74:active,#resize74:hover{border-color:#6de5d2;color:#6de5d2}
+#insetbox.large74 #resize74{display:none}
+#stage.pair #resize74{left:2px;right:auto}
+#stage.pair #insetcap{padding-left:37px;min-height:32px}
+#insetbox:not(.large74) #insetcap{max-height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#stage.pair #peerTitle{max-height:34px;overflow:auto;touch-action:pan-y}
+#stage.pair #insetcap{overflow:auto;display:block}
+@media(max-width:760px){
+
+ #stage:not(.pair,.big) #insetbox{container-type:inline-size}
+ @container (max-width:80px){#stage #insetbox #insetcap{font-size:10px;padding-right:29px}#stage #insetbig{width:30px}}
+}
+#resize74:focus-visible{outline:2px solid #6de5d2}
 </style>
 </head>
 <body>
@@ -492,7 +507,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
   <div id="stage">
     <div id="lab6"><canvas id="left6"></canvas><canvas id="right6"></canvas><button id="reset6">重設本頁</button></div><canvas id="cv"></canvas>
     <button id="read73" aria-controls="hud" aria-expanded="false"><span><b id="topic73"></b><small id="value73"></small></span></button><div id="hud"></div>
-    <div id="insetbox"><canvas id="inset" width="138" height="138"></canvas><div id="insetcap"></div><button id="insetbig">⤢</button></div>
+    <div id="insetbox"><canvas id="inset" width="138" height="138"></canvas><div id="insetcap"></div><button id="resize74" title="點按切換尺寸，向右拖縮小、向左拖放大" aria-label="調整小圖尺寸"></button><button id="insetbig">⤢</button></div>
     <div id="mini"><span>試片示意（跟著傾轉）</span></div><div id="pop"></div><div id="flash"></div>
     <button id="b-reset">重設視角</button>
     <div id="hint">拖曳旋轉・滾輪或雙指縮放</div>
@@ -717,7 +732,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 </section>
 
 <section id="s-help" class="help">
-  <p><b>TEM 原理 3D 教具 V7.3.1</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
+  <p><b>TEM 原理 3D 教具 V7.4</b>：給會 FIB／SEM、或已經會操作 TEM 但想弄懂原理的同事。以公開原理和示意試片設計，<b>沒有任何公司機台、參數或產品資料</b>。</p>
   <p><b>怎麼用</b>：上方 3D 單指旋轉、雙指縮放平移；「重設視角」回到預設。右上角小視窗按 ⤢ 放大。每一頁下面有「操作對應原理」和可以點開的公式。</p>
   <p><b>第 4 至 6 頁的示範順序</b><br>在離焦與像散中，先升高載台，再用 Focus 對焦，最後回到共心高度。比較傾轉時的預估位移。<br>在 STEM／EDS 頁選 NBD，將探針移過晶界。增大探針可擴大同時照到兩顆晶粒的位置範圍。<br>在 EELS 頁選 SiO₂，從全譜切到 O–K，再換成 Si 比較。用 GIF 觀察狹縫，最後切到 EFTEM，對照 O–K 邊後影像和氧元素圖。NBD 與能量分析採二維互動示意，延伸閱讀連結需網路。</p>
   <p><b>哪些是示意</b></p>
@@ -743,7 +758,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
     <li>J. I. Goldstein et al., <i>Scanning Electron Microscopy and X-Ray Microanalysis</i>, 4th ed., Springer, 2018.（EDS 偵測器、取出角與吸收）</li>
   <li>JEOL, TEM Glossary，Fresnel fringes、selected-area diffraction、dynamical diffraction。</li>
 <li>Yu, Muller &amp; Silcox, Effects of specimen tilt in ADF-STEM imaging of a-Si/c-Si interfaces. Ultramicroscopy 108 (2008), 494–501. DOI 10.1016/j.ultramic.2007.08.007.</li></ol></div>
-  <p class="note">V7.3.1 · 點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
+  <p class="note">V7.4 · 右上小圖旁的 ↔ 可點按切換小、中、原尺寸，也可往右拖縮小、往左拖放大。⤢ 可暫時放大檢視。點步進切換 0.1°／1°，再按 α、β 旁的加減鍵。上下拖曳分頁上方的橫條調整模型大小，輕點收合或展開。檔案離線可用，不連網。新增同步對照、保留影像、離焦與像散、半導體截面及幾何可見比例。<br>v3 新增：成像／繞射頁可選非晶／單晶／多晶（漫射環、點陣、同心環）、後焦面改成二維繞射圖、只保留雙傾、對比頁加非晶。v2 新增：更多高階繞射點、晶粒影像、試片跟著傾轉、試片示意小圖、三種試片樣態、STEM 偵測器。</p>
 </section>
 
     </div></div>
@@ -4897,6 +4912,49 @@ function v4Exit(next){
  if(next==='help')dt('panel').classList.remove('closed');
  if(next!=='cont'){V4.focus=false;an.visible=true;v4Optics.visible=false}
 }
+const grip74=dt('resize74'),key74='tem.inset.scale.1';
+let scale74=0,base74=1,drag74=null,frame74=0;
+try{const saved=Number(localStorage.getItem(key74));if(saved>=.55&&saved<=1.25)scale74=saved}catch{}
+function ratio74(){return scale74||(phoneMedia.matches?.8:1)}
+function sized74(base,limit){
+ base74=base;
+ dt('insetbox').classList.toggle('large74',!!M.insetBig);
+ if(M.insetBig)return base;
+ const low=Math.min(base,Math.max(phoneMedia.matches?56:94,base*.55));
+ const factor=Math.min(1,(base-low)/(.45*base));
+ const ratio=ratio74();
+ return Math.round(Math.min(limit,base*(1+(ratio-1)*(ratio<1?factor:1))))
+}
+function change74(value){
+ scale74=Math.max(.55,Math.min(1.25,value));
+ if(!frame74)frame74=requestAnimationFrame(()=>{frame74=0;_e()})
+}
+function save74(){try{localStorage.setItem(key74,String(scale74))}catch{}}
+function cycle74(){let r=ratio74();change74(r<.72?.8:r<.95?1:.6);save74()}
+grip74.textContent='↔';
+grip74.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ drag74={id:e.pointerId,x:e.clientX,w:cn.clientWidth,base:base74,moved:false};
+ grip74.setPointerCapture(e.pointerId)
+};
+grip74.onpointermove=e=>{
+ let d=drag74;if(!d||d.id!==e.pointerId)return;
+ let dx=d.x-e.clientX;if(!d.moved&&Math.abs(dx)<4)return;
+ d.moved=true;
+ const min=Math.max(phoneMedia.matches?56:94,d.base*.55);
+ const scale=Math.max(1,Math.min(d.base,(d.base-min)/.45));
+ const delta=d.w+dx-d.base;
+ change74(1+delta/(delta<0?scale:d.base))
+};
+grip74.onpointerup=e=>{
+ if(!drag74||drag74.id!==e.pointerId)return;
+ if(!drag74.moved)cycle74();else save74();drag74=null
+};
+grip74.onlostpointercapture=grip74.onpointercancel=()=>{drag74=null};
+grip74.onclick=e=>{if(e.detail===0)cycle74()};
+grip74.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();change74(e.key==='Home'?1:ratio74()+(e.key==='ArrowRight'?-.05:.05));save74()}
+};
 function v4Width(){
  let paired=!!V4.pin||V4.dual,h=ci.clientHeight,w=ci.clientWidth,ar=gM();
  if(phoneMedia.matches)return phoneSize(w,h,ar,paired);let edge=paired?Math.floor(w*.5)-19:w-24;
@@ -4906,7 +4964,7 @@ function v4Width(){
  let tall=paired&&w>880?Math.min(125,dt('hud').offsetHeight+8):0;
  if(paired&&M.insetBig)tall=0;
  let ceiling=(h-(paired&&w>880?90+tall:80))/ar;
- return Math.max(64,Math.floor(Math.min(want,edge,Math.max(76,ceiling))))
+ return sized74(Math.max(64,Math.floor(Math.min(want,edge,Math.max(76,ceiling)))),Math.floor(Math.min(edge,Math.max(76,ceiling))))
 }
 function v4Stamp(){
  let t='α '+M.alpha.toFixed(2)+'° · β '+M.beta.toFixed(2)+'°';
@@ -5175,7 +5233,9 @@ function phoneSize(w,h,ar,pair){
  let wanted=large?w-26:wide?w*.24:w*(pair?.448:.365);
  let maxH=large||wide?h-101:(h-50)*.48-40;
  if(!wide&&!large&&pair)maxH+=5;
- return Math.floor(Math.max(60,Math.min(wanted,(maxH)/ar,pair?w/2-17:w-24)))
+ const base=Math.floor(Math.max(60,Math.min(wanted,maxH/ar,pair?w/2-17:w-24)));
+ const limit=Math.max(base,Math.floor(Math.min(pair?w/2-17:w-170,(wide?h-101:(h-50)*.56-40)/ar)));
+ return sized74(base,limit)
 }
 function phoneFit(){
  let active=phoneMedia.matches,wide=phoneWide(),pair=!!V4.pin||V4.dual;
