@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
-<title>FIB 雙束 3D 教具 V8.0.1</title>
+<title>FIB 雙束 3D 教具 V8.1</title>
 <script defer src="./analytics.js" data-page="fib"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -558,7 +558,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t">FIB 雙束 3D 教具 V8.0.1（示意）</div>
+      <div class="t">FIB 雙束 3D 教具 V8.1（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span><span class="rot75">｜R <b id="r-rot">0</b>°</span></div>
       <div>I-beam WD <b id="r-wdi">10.00</b> mm</div>
@@ -612,7 +612,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
       <button data-axis="free" aria-pressed="true">自由</button>
     </div>
     </div>
-    <div id="hint">點左側「軸向」可鎖定旋轉方向</div>
+    <div id="hint">雙指轉動畫面 · 左側可鎖軸</div>
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
   </div>
   <div id="panel">
@@ -6025,7 +6025,41 @@ function Ae(n, t, e) {
   let i = g.step, s = g.cutMode;
   e && (g.cutMode = e), g.step = n, n === 0 && (g.dep = { e: 0, i: 0, first: null, damage: false, auto: false, gasE: "Pt", gasI: "W" }, We = null, $s.length = 0), n >= 2 && Hr(g.dep) < 1e-6 && (g.dep = { e: 1, i: 1, first: "E", damage: false, auto: true, gasE: "Pt", gasI: g.gis.gas.CW }), n === 0 && g.mill ? (g.mill = null, xi()) : n >= 1 && !g.mill && (g.mill = sd(), xi()), n <= 2 ? (g.cutTilt = null, g.cutRot = null) : n >= 5 && g.cutTilt == null && (g.cutTilt = g.tilt, g.cutRot = g.rot), n === 4 && (i !== 4 || s !== g.cutMode) && (g.cutTilt = null, g.cutRot = null), n <= 2 && (g.roughPose = null), (n < 3 || n===4) && (g.thinPose = null, g.preThin = false), n === 3 && (g.thinPose = null, g.preThin = true), n <= 5 && i >= 6 && tg(), n < 5 && (Rm(), le("b-liftfail", false)), D("stepnote").textContent = (n>4?"延伸：":"步驟：") + Kb(n), document.querySelectorAll("#chips button").forEach((r) => r.classList.toggle("on", +r.dataset.s === n && (+r.dataset.s != 4 || r.dataset.m === g.cutMode))), D("stepdesc").innerHTML = n>4 ? "切片階段已結束。重新選擇切片步驟會重設後續操作。" : Jb(n), De = null, n === 5 && (i !== 5 || s !== g.cutMode) && mi(), n >= 2 && n <= 4 && !t ? yi(0, true) : yi(1, false), Ln(), be(), Jm(), $r(), pi(), kn(), Pn(), Vb(), Ce();
 }
+
+function bindTwist81(canvas,control,roll){
+ let last=null,acc=0,active=false;
+ const reset=()=>{last=null;acc=0;active=false};
+ function track(event){
+   const pts=event.targetTouches;
+   if(pts.length!==2 || !control.enabled || !control.enableRotate){reset();return}
+   const [a,b]=pts[0].identifier<pts[1].identifier?[pts[0],pts[1]]:[pts[1],pts[0]];
+   const x=b.clientX-a.clientX,y=b.clientY-a.clientY;
+   if(Math.hypot(x,y)<26){reset();return}
+   const angle=Math.atan2(y,x),prev=last;
+   last=angle;
+   if(prev===null){control.clearMotion();return}
+   let delta=Math.atan2(Math.sin(angle-prev),Math.cos(angle-prev));
+   if(!active){
+     acc+=delta;
+     const threshold=Math.PI/45;
+     if(Math.abs(acc)<threshold)return;
+     active=true;
+     delta=acc;
+   }
+   if(delta)roll(delta);
+ }
+ for(const name of ['touchstart','touchmove','touchend'])canvas.addEventListener(name,track,{passive:true});
+ canvas.addEventListener('touchcancel',reset,{passive:true});
+ window.addEventListener('blur',reset);
+ return reset
+}
 var Re = new Wc(Me, ds);
+const resetTwist81=bindTwist81(ds,Re,delta=>{
+ An=null;
+ Me.rotateZ(delta);
+ Me.up.set(0,1,0).applyQuaternion(Me.quaternion).normalize();
+ Me.updateMatrixWorld();Re.update();Ce()
+});
 Re.enableDamping = true;
 Re.dampingFactor = 0.12;
 Re.minDistance = 1.5;
@@ -6181,7 +6215,7 @@ document.addEventListener("keydown",e=>{
 function mode72(key){
  Re.clearMotion();lock72=key;Re.chamberAxis=axes72[key]||null;dockState73();
  for(const b of axisBtns72)b.setAttribute("aria-pressed",String(b.dataset.axis===key));
- const h=D("hint");h.textContent=Re.chamberAxis?"繞 "+key+" 軸 · "+direction74().label:"自由旋轉 · 雙指或滾輪縮放";
+ const h=D("hint");h.textContent=Re.chamberAxis?"繞 "+key+" 軸 · "+direction74().label:"雙指旋轉、平移、縮放";
  clearTimeout(timer72);h.classList.add("axisHint");timer72=setTimeout(()=>h.classList.remove("axisHint"),2800);
  compass72();Ce()
 }
@@ -6211,6 +6245,7 @@ function Zu() {
   });
 }
 function vi(n, t) {
+  resetTwist81();
   n === "under" ? (g.vis.section = true, g.vis.cutmark = true, g.autoSection = true, ca(), Zu()) : g.autoSection && (g.vis.section = false, g.autoSection = false, ca(), Zu()), g.preset = n, kn();
   const e=$b(n),up=jb(n);
   Re.clearMotion();
@@ -6699,7 +6734,7 @@ var sg = (n = false) => Pl(async () => {
 const labels7=["原樣","Mark","保護層","粗挖","底切","粗拋","細拋"];
 const notes7=[
  "預設從 E-beam 看。切換或拖曳視角後，全程沿用該視角。按「切片引導」可依序示範。",
- "<b>Mark · 0°</b>　用 E-beam 在加工位置鍍一條 Pt 細線。可用雙指或滑鼠滾輪放大。",
+ "<b>Mark · 0°</b>　用 E-beam 在加工位置鍍一條 Pt 細線。雙指可平移、縮放或旋轉畫面，不改變載台角度。",
  "<b>保護層 · 52°</b>　退出 Pt GIS，插入 C／W GIS，用 I-beam 沉積保護層。材料可在「GIS／沉積」選 C 或 W。",
  Zb[2],"",
  "<b>原位粗拋</b>　以 54° 清修第一面，再以 50° 清修另一面。R 不轉動，保留兩端支撐，截面呈上寬下窄的倒梯形。",
