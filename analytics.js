@@ -45,7 +45,7 @@
                    : ['path','mode','diff','cont','eds','loss','help'];
   const buttons = fib ? {
     'b-flowdemo':'demo_start', 'stop46':'demo_stop', 'b-guided':'guided', 'b-free':'free',
-    'chip70':'sample_reset', 'b-play':'play', 'b-pause':'pause', 'b-replay':'replay',
+    'all62':'sample_reset', 'b-play':'play', 'b-pause':'pause', 'b-replay':'replay',
     'b-gisin':'gis_insert', 'b-gisin2':'gis_insert_pt', 'b-gisout':'gis_retract',
     'b-ebid':'deposit_pt', 'b-ibid':'deposit_cw', 'b-depdemo':'demo_deposition',
     'nd-in':'probe_extend', 'nd-out':'probe_retract', 'b-contact':'probe_contact',

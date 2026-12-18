@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#19212b">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="./favicon.ico" type="image/x-icon">
 <title>FIB 雙束 3D 教具 V8.1</title>
 <script defer src="./analytics.js" data-page="fib"></script>
 <style>
@@ -52,7 +54,7 @@ html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;
 #panel{flex:0 0 auto;background:#202a33;border-top:1px solid #445159;padding-bottom:env(safe-area-inset-bottom);max-height:50vh;max-height:50dvh;display:flex;flex-direction:column}
 #handle{all:unset;display:flex;align-items:center;justify-content:center;gap:8px;height:30px;cursor:pointer;color:#b9c4c4;font-size:12.5px;flex:0 0 auto;width:100%}
 #handle::before{content:"";width:36px;height:4px;border-radius:2px;background:#54636b;display:block}
-#panel.closed #tabs,#panel.closed #body{display:none}
+#panel.closed #tabscroll,#panel.closed #body{display:none}
 #tabs{display:flex;gap:4px;padding:0 6px 6px;overflow-x:auto;flex:0 0 auto;scrollbar-width:none}
 #tabs button{flex:1 0 auto;background:#363c42;color:#b9c4c4;border:1px solid #445159;border-radius:8px;padding:6px 9px;font-size:13.5px;font-family:inherit;min-height:34px}
 #tabs button.on{background:#77533f;color:#fff;border-color:#d4a987}
@@ -524,6 +526,11 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app #panel #tabs button.on{box-shadow:inset 0 -2px var(--mark)}
 }
 @media(max-width:760px) and (min-height:501px){#app #panel #tabs button{min-height:32px}}
+#tabscroll{position:relative;flex:0 0 auto;min-width:0;width:100%}
+#tabcue{display:none;position:absolute;top:0;right:0;bottom:6px;width:52px;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(25,34,42,0) 0%,rgba(25,34,42,.42) 34%,#19222a 76%)}
+#tabscroll.more #tabcue{display:block}
+#tabcue::before{content:"";position:absolute;right:5px;top:50%;width:18px;height:18px;transform:translateY(-50%);border-radius:50%;background:rgba(25,33,43,.72);box-shadow:0 0 0 1px rgba(237,195,160,.42)}
+#tabcue::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-4px;border-top:1.7px solid #edc3a0;border-right:1.7px solid #edc3a0;transform:rotate(45deg)}
 @media(max-width:760px),(max-height:540px) and (max-width:1024px) and (pointer:coarse){
  #stage #quickViews{bottom:4px}
  #stage #quickViews button{min-height:31px;border-radius:7px}
@@ -623,6 +630,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
       <button id="all62" title="清除所有模擬進度，回到初始畫面">全部重設</button>
     </div>
     </div>
+    <div id="tabscroll">
     <div id="tabs">
       <button data-t="angle" class="on">載台 XYZTR</button>
       <button data-t="trench">切片大小</button>
@@ -633,6 +641,8 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
       <button data-t="view">視角</button>
       <button data-t="show">顯示</button>
       <button data-t="help">說明</button>
+    </div>
+    <div id="tabcue" aria-hidden="true"></div>
     </div>
     <div id="body"><div class="inner">
       <section id="s-angle" class="on">
@@ -6729,7 +6739,7 @@ var sg = (n = false) => Pl(async () => {
   }
   Ae(8, true);
   let e = [1, -1].find((i) => zs(-i, pn.FINE, t()) === 53.5) ?? 1;
-  await Xr(53.5, n), Hi(e, n), n || await wait46(), n ? xs(g.rot + 180) : (ys(g.rot + 180), await wait46()), Zr(n), n || await wait46(), Hi(-e, n), n || await wait46(), nn("錯誤示範：每次都拋到「不該用這個角度」的那一面，兩面的壁都往外斜 → 楔形（上薄下厚）。對照「完整流程」的角度。", "bad");
+  await Xr(53.5, n), Hi(e, n), n || await wait46(), n ? xs(g.rot + 180) : (ys(g.rot + 180), await wait46()), Zr(n), n || await wait46(), Hi(-e, n), n || await wait46(), nn("錯誤示範：每次都拋到「不該用這個角度」的那一面，兩面的壁都往外斜 → 楔形（上薄下厚）。對照「切片引導」的角度。", "bad");
 });
 const labels7=["原樣","Mark","保護層","粗挖","底切","粗拋","細拋"];
 const notes7=[
@@ -7281,6 +7291,23 @@ requestAnimationFrame(cg);
 }
 detail75(false);window.__fib.ready = true;
 
+})();
+</script>
+<script>
+(() => {
+  const tabs = document.getElementById("tabs");
+  const wrap = document.getElementById("tabscroll");
+  if (!tabs || !wrap) return;
+  const cue = () => {
+    const slack = tabs.scrollWidth - tabs.clientWidth;
+    const atEnd = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 3;
+    wrap.classList.toggle("more", slack > 3 && !atEnd);
+  };
+  tabs.addEventListener("scroll", cue, { passive: true });
+  window.addEventListener("resize", cue);
+  if (window.ResizeObserver) new ResizeObserver(cue).observe(tabs);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(cue);
+  cue();
 })();
 </script>
 </body>
