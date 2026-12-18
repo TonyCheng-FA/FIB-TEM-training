@@ -582,9 +582,12 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app #gm-mode button,#app #gm-kind button{display:flex;align-items:center;justify-content:center;gap:6px}
 #app #gm-mode button:last-child{border-style:dashed;color:#efce9f}
 #app #gm-mode button:last-child[aria-pressed=true]{border-style:solid;background:#664e3d}
-#app #gm-reveal{position:absolute;right:8px;top:7px;min-height:30px;padding:3px 10px;font-size:12px;background:#1f3039e6;border:1px solid #64847e;border-radius:15px;color:#b7e7d8;touch-action:manipulation}
+#app #gm-reveal,#app #gm-back{position:absolute;top:7px;min-height:30px;padding:3px 10px;font-size:12px;background:#1f3039e6;border-radius:15px;touch-action:manipulation}
+#app #gm-reveal{right:8px;border:1px solid #64847e;color:#b7e7d8}
+#app #gm-back{right:92px;border:1px solid #edc3a0;color:#edc3a0}
 #app #gm-reveal[aria-pressed=true]{background:#9dcabb;color:#162520}
-#gm-reveal[hidden],#gm-range[hidden]{display:none!important}
+#gm-cv.gm-pull{cursor:grabbing}
+#gm-reveal[hidden],#gm-back[hidden],#gm-range[hidden]{display:none!important}
 #app #gm-slot button{font-weight:600}
 #app #gm-kind button[aria-pressed=true]{border-color:#dbbc9a;background:#544b42}
 #app #gm-camera button{font-size:13px}
@@ -596,7 +599,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="stage">
     <div id="gm-board" hidden>
  <canvas id="gm-cv" aria-label="可旋轉的 Grid 與試片模型"></canvas>
- <div id="gm-key"></div><button id="gm-reveal" hidden>隱藏試片</button>
+ <div id="gm-key"></div><button id="gm-back" hidden>貼回</button><button id="gm-reveal" hidden>隱藏試片</button>
  <div class="gm-row" id="gm-camera"><button>整體</button><button>四柱</button><button>近看</button><button>正面</button><button>側面</button><button>剖面</button></div>
 </div>
 <canvas id="cv"></canvas>
@@ -763,7 +766,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
  <div class="gm-row" id="gm-place" hidden><span>落點</span><button>峰頂</button><button>凹槽</button><button>兩者</button></div>
  <div id="gm-copy" aria-live="polite"></div>
  <div class="gm-row" id="gm-range"><span>縮放</span><input aria-label="載網縮放" type="range" min="45" max="260" value="100" id="gm-scale"><button id="gm-weld">標示焊點</button></div>
- <div class="note">拖曳旋轉 · 雙指縮放與旋轉 · 尺寸為示意</div>
+ <div class="note">按住試片沿貼附方向拖開 · 空白處旋轉 · 雙指縮放與旋轉 · 尺寸為示意</div>
 </section>
 <section id="s-view">
         <div class="btns">
@@ -869,7 +872,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
           <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面，最後再轉 180° 回到加工方向。每次比較都從同一個粗拋截面開始。</li>
           <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
         </ul>
-        <p><b>Grid 貼附</b></p><p>選擇載網與柱位，切換空載、一般直立或 PV 平放。一般與 PV 試片都用左右兩個焊點固定。在整體或四柱視角點柱子即可放大。可暫時隱藏試片，看接合處下方的輪廓。空載時剖面穿過柱心，貼附時穿過焊點。此頁獨立示範，不會改動切片進度。</p><p><b>plan-view 和 cross-section</b></p>
+        <p><b>Grid 貼附</b></p><p>選擇載網與柱位，切換空載、一般直立或 PV 平放。一般與 PV 試片都用左右兩個焊點固定。按住試片可沿貼附方向拖開，虛線對回焊點；在空白或柱身上拖曳仍旋轉視角，雙指仍可縮放與旋轉。在整體或四柱視角點柱子即可放大。可暫時隱藏試片，看接合處下方的輪廓。空載時剖面穿過柱心，貼附時穿過焊點。此頁獨立示範，不會改動切片進度。</p><p><b>plan-view 和 cross-section</b></p>
         <ol>
           <li><b>剖面（cross-section）</b>：薄片垂直樣品面切下，TEM 看到的是「一層層的堆疊」：金屬線被切成一個個小方塊，看得到各層厚度與介面。</li>
           <li><b>平面（plan-view）</b>：取一塊後轉 90°（焊到 post 時改變方向，或用探針旋轉），從原本的底部往上薄化，只留下目標那一層。TEM 從正上方看，看到的是「線路的排列」：金屬線一條條平行、線寬與間距。</li>
@@ -7128,7 +7131,7 @@ window.__fib = { state: g, SC: me, stageZero: jm, v33: { flowAuto: (n, t = true)
   return { pose: n, a: Zo(Z, n.tilt, ei(n.rot), "rough"), banners: [...document.querySelectorAll(".banner.on")].map((t) => t.id), hint: D("cuthint").textContent, fate: Vr && Vr.code };
 }, post: { info: () => {
   let n = g.post, t = n.prof ? Gr(n.prof) : null;
-  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
+  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg")?D("p-msg").textContent:"", banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
 }, mode: (n) => (g.post.phase === "none" && (g.post.mode = n), Pn(), g.post.mode), go: (n = true) => Tl(n), weld: (n = true) => wl(n), free: (n = true) => Al(n), align: (n = true) => Zr(n), polish: (n, t = true) => Hi(n, t), reset: md, wrong: (n = true) => og(n), tiltFor: (n, t) => zs(n, t ? pn.FINE : pn.COARSE, ei(g.rot)), click: (n) => D(n).click() } }, gis: { set: (n, t = true, e) => en(n, t, e), setGas: dd, info: () => ({ k: g.gis.k, id: g.gis.id, gas: { ...g.gis.gas }, ...gs, plume: di.visible, plumeColor: sl.color.getHex(), needle: { ...qr }, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), tips: { CW: Vi.CW.g.position.toArray(), PT: Vi.PT.g.position.toArray() } }), click: (n) => D(n).click() }, dep: { start: (n, t = true) => tr(n, t), reset: Sl, demo: fd, info: () => ({ ...g.dep, top: Hr(g.dep), running: !!We, queue: $s.length, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), dmg: hs.visible }) }, weldInfo: () => ({ color: mn.material.color.getHex(), layers: { PE: Ys.PE.color.getHex(), P: Ys.P.color.getHex() }, blob: mn.visible, scale: mn.scale.x, pos: mn.position.toArray(), running: !!Xe, phase: g.ndl.phase, msg: g.ndl.msg }), setTilt: (n) => Qn(n), setWD: ua, setRot: (n) => xs(n), setStageXY: pd, animRot: (n) => ys(n), cutDir: () => Uu(Z), relRot: () => Zs(), millRot: () => Gi(), psi: () => Z.psi, setStep: (n, t = true, e) => Ae(n, t, e), setView: (n) => vi(n, true), setProg: (n) => yi(n, false), setCutMode: (n) => {
   Ae(g.step, true, n);
 }, vis: (n, t) => {
@@ -7352,6 +7355,7 @@ function shape(){
 
 const width=1,thick=.20,tall=.74,span=.64,drop=.30;
 function plain(x,base){
+ if(mode!==3)base+=sep;
  const mid=0,w=width,h=tall-.052;
  const put=(l,r,y,Y,z,Z,m)=>block(x+mid+l,x+mid+r,base+y,base+Y,z,Z,m);
  put(-w/2,w/2,0,h,-thick,-.008,6);
@@ -7364,6 +7368,7 @@ function plain(x,base){
 
 }
 function wedge(x,top){
+ if(mode!==3)top+=sep;
  const left=top-.05,right=left+span;
  let poly=[[left,.05],[right,.05],[(right+left)/2,.05-drop]];
  function point(side,i){return [view===5&&side<0&&plane>x-width/2&&plane<x+width/2?plane:x+side*width/2,...poly[i]]}
@@ -7373,8 +7378,10 @@ function wedge(x,top){
 }
 function mount(){
  const x=pos[slot],{height}=shape();
- function weld(u,y,z,rx,ry,rz){
+ guides=[];
+ function weld(u,y,z,rx,ry,rz,foot){
  anchors.push([x+u,y,z]);
+ if(foot)guides.push({seat:[x+u,y,z],foot});
  for(let j=0;j<10;j++)for(let k=0;k<16;k++){
  function at(j,k){let t=pi*j/10,p=pi*k/8;return [x+u+rx*Math.sin(t)*Math.cos(p),y+ry*Math.cos(t),z+rz*Math.sin(t)*Math.sin(p)]}
  quad(at(j,k),at(j+1,k),at(j+1,k+1),at(j,k+1),9)
@@ -7384,7 +7391,7 @@ function mount(){
  const w=width,gap=mid< -2?.205:grooved()?.445:w*.395,base=grooved()&&mid===0?height(w/2)+.008:Math.max(height(mid-gap),height(mid+gap),height(mid));
  plain(x+mid,base);
  for(const u of [mid-gap,mid+gap]){
- let Y=height(u);weld(u,(base+Y)/2,-.042,.105,.105+(base-Y)/2,.144)
+ let Y=height(u);weld(u,(base+Y)/2,-.042,.105,.105+(base-Y)/2,.144,[x+u,base,-.04])
  }
  }
  if(mode===1){
@@ -7398,7 +7405,7 @@ function mount(){
  const gap=valley?.445:grooved()?.215:width*.395;
  for(const u of [mid-gap,mid+gap]){
    const edge=height(u);
-   weld(u,(edge+y)/2,.012,.085,.088+Math.abs(edge-y)/2,.083);
+   weld(u,(edge+y)/2,.012,.085,.088+Math.abs(edge-y)/2,.083,[x+u,y-.05,.05]);
  } 
  }
  if(!grooved())pv(0);
@@ -7455,13 +7462,15 @@ function triangle(A,B,C,m){
  let nx=(v*q-w*n)/scale,ny=(w*l-u*q)/scale,nz=det/scale**2;
  let light=(-.44*nx-.68*ny+.61*nz)*Math.sign(det)/Math.hypot(nx,ny,nz);
  let bright=m>=4&&m<6?1:m>=6?.83+.28*light:.69+.50*light,shine=m>=4?0:56*Math.max(0,light)**10;
- let [R,G,Bb]=(m>=6?metal[m-6]:(silver?steel:colors)[m===4?0:m===5?3:m]).map(t=>t*bright+shine);
+ let lift=pull&&m>=6&&m!==9?16:0;
+ let [R,G,Bb]=(m>=6?metal[m-6]:(silver?steel:colors)[m===4?0:m===5?3:m]).map(t=>t*bright+shine+lift);
  let start=Math.max(0,Math.ceil(Math.min(y,y+v,y+n))),end=Math.min(H-1,Math.floor(Math.max(y,y+v,y+n))),left=Math.max(0,Math.ceil(Math.min(x,x+u,x+l))),right=Math.min(W-1,Math.floor(Math.max(x,x+u,x+l)));
  let data=img.data;
  for(let j=start;j<=end;j++)for(let i=left;i<=right;i++){
  let s=((i-x)*n-(j-y)*l)/det,t=((j-y)*u-(i-x)*v)/det;
  if(s<-.00001||t<-.00001||s+t>1.00001)continue;
  let Z=z+s*w+t*q,id=j*W+i;if(Z<=depth[id])continue;depth[id]=Z;
+ if(hit&&m>=6&&m!==9)hit[id]=1;
  let off=id*4;data[off]=R;data[off+1]=G;data[off+2]=Bb;data[off+3]=255
  }
 }
@@ -7486,6 +7495,8 @@ function compare(ratio){
  ctx.restore()
 }
 let active=false,raf=0,hiddenSample=false,custom=false,previous=null,tap=null,targets=[];
+const sepMax=1.7,sepSnap=.16;
+let sep=0,guides=[],pull=null,hit,lastLamTap=0;
 function reveal(){
  $('reveal').hidden=mode===0||mode===3;
  $('reveal').setAttribute('aria-pressed',hiddenSample);
@@ -7499,7 +7510,7 @@ function draw(){
  if(!active||!cv.clientWidth||!cv.clientHeight)return;
  let ratio=Math.min(1.65,devicePixelRatio,Math.sqrt(1550000/(cv.clientWidth*cv.clientHeight)));
  let w=Math.round(cv.clientWidth*ratio),h=Math.round(cv.clientHeight*ratio);
- if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;img=ctx.createImageData(W,H);depth=new Float32Array(W*H)}else img.data.fill(0);
+ if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;img=ctx.createImageData(W,H);depth=new Float32Array(W*H);hit=new Uint8Array(W*H)}else{img.data.fill(0);hit.fill(0)}
  targets=[];depth.fill(-Infinity);if(mode===3)return compare(ratio);
  ca=Math.cos(a);sa=Math.sin(a);cb=Math.cos(b);sb=Math.sin(b);
  ox=view<2?0:pos[slot];oy=view===0?-16:mode?(view===2?(mode===2?9.75:9.05):5.75):5;oz=silver?-1.32:-.77;
@@ -7517,6 +7528,13 @@ function draw(){
  triangle(project(A),project(B),project(C),m)
  }
  ctx.putImageData(img,0,0);
+ if(sep>0.03&&!hiddenSample&&guides.length){
+  ctx.save();ctx.lineWidth=Math.max(1.25,ratio*1.35);ctx.lineCap='round';ctx.setLineDash([5*ratio,4*ratio]);ctx.strokeStyle='rgba(237,195,160,.92)';
+  for(const g of guides){const A=project(g.seat),B=project([g.foot[0],g.foot[1]+sep,g.foot[2]]);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+  ctx.setLineDash([]);ctx.fillStyle='#b1d5c1';
+  for(const g of guides){const B=project([g.foot[0],g.foot[1]+sep,g.foot[2]]);ctx.beginPath();ctx.arc(B[0],B[1],Math.max(2.2,2.4*ratio),0,pi*2);ctx.fill()}
+  ctx.restore()
+ }
  if(view===1&&Math.abs(a)<.6&&Math.abs(roll)<.3){
  ctx.save();ctx.scale(ratio,ratio);ctx.textAlign='center';ctx.font='bold 13px sans-serif';
  pos.forEach((x,i)=>{let [u,v]=project([x,-1.8,0]);ctx.fillStyle=i===slot?'#ffce91':'#f0f5f5';ctx.fillText(silver?'◇▶◀○'[i]:'ABCD'[i],u/ratio,v/ratio+4)});ctx.restore()
@@ -7554,7 +7572,7 @@ function update(reset=true){
  $('place').hidden=true;mark('mode',3);mark('camera',custom?-1:view);
  $('key').textContent='試片比較　·　同倍率示意';
  $('copy').textContent='上排是一般試片，下排是 PV。選斜視、俯視或側視，可同步旋轉兩片。';
- build();schedule();return
+ build();seatBtn();schedule();return
  }
  if(reset){
  a=[.22,.26,.63,0,pi/2,pi/2][view];b=[.16,.19,.29,0,0,0][view];
@@ -7571,9 +7589,10 @@ function update(reset=true){
  if(view<2)$('copy').textContent='點畫面上的柱子或下方柱位，直接放大看接合位置。';
  if(view===5&&mode)$('copy').textContent+=grooved()&&placement===2?' 剖面穿過凹槽右焊點。':' 剖面穿過右焊點。';
  buttons('camera')[3].textContent=mode===2?'俯視':'正面';
- build();schedule()
+ build();seatBtn();schedule()
 }
-function focusSlot(i){slot=i;view=2;hiddenSample=false;update()}
+function seatBtn(){$('back').hidden=!(sep>.001&&mode&&mode!==3)}
+function focusSlot(i){sep=0;slot=i;view=2;hiddenSample=false;update()}
 function pick(e){
  let box=cv.getBoundingClientRect(),best=Infinity,hit=-1;
  for(let t of targets){let d=Math.hypot(e.clientX-box.left-t.x,e.clientY-box.top-t.y);if(d<best){hit=t.i;best=d}}
@@ -7582,7 +7601,7 @@ function pick(e){
 for(const id of ['kind','mode','slot','camera','place'])buttons(id).forEach((el,i)=>el.onclick=()=>{
  if(id==='mode'){
  if(i===mode)return;
- hiddenSample=false;
+ sep=0;hiddenSample=false;
  if(i===3){previous={mode,view,a,b,roll,z:zoom.value,custom};mode=3;view=0;update();return}
  if(mode===3&&previous){
   view=previous.view;
@@ -7591,25 +7610,81 @@ for(const id of ['kind','mode','slot','camera','place'])buttons(id).forEach((el,
  mode=i;update();return
  }
  if(id==='slot'&&view<=1)return focusSlot(i);
- if(id==='slot')slot=i;
- if(id==='place')placement=i;
- if(id==='kind')silver=!!i;
+ if(id==='slot'){sep=0;slot=i}
+ if(id==='place'){sep=0;placement=i}
+ if(id==='kind'){sep=0;silver=!!i}
  if(id==='camera')view=i;
  update(id==='camera')
 });
 $('weld').onclick=()=>{highlight=!highlight;update(false)};
+$('back').onclick=()=>{sep=0;applySep()};
 zoom.oninput=schedule;
 let pts=new Map();
 function pair(){let [u,v]=pts.values();return [Math.hypot(v.x-u.x,v.y-u.y),Math.atan2(v.y-u.y,v.x-u.x)]}
-cv.onpointerdown=e=>{tap=pts.size?null:e;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
-cv.onlostpointercapture=cv.onpointercancel=e=>{pts.delete(e.pointerId);tap=null};
-cv.onpointerup=e=>{
+function axisBits(){const p=project([0,0,0]),q=project([0,1,0]),ax=q[0]-p[0],ay=q[1]-p[1];return [ax,ay,Math.hypot(ax,ay)]}
+function hitLamella(e){
+ if(!hit||hiddenSample||!mode||mode===3||!cv.width)return false;
+ const r=cv.getBoundingClientRect();if(!r.width||!r.height)return false;
+ const sx=cv.width/r.width,sy=cv.height/r.height,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sy;
+ const pad=(e.pointerType==='touch'?26:12)*sx;
+ const x0=Math.max(0,x-pad|0),x1=Math.min(cv.width-1,(x+pad)|0),y0=Math.max(0,y-pad|0),y1=Math.min(cv.height-1,(y+pad)|0);
+ for(let j=y0;j<=y1;j++){const row=j*cv.width;for(let i=x0;i<=x1;i++)if(hit[row+i])return true}
+ return false
+}
+function applySep(){build();seatBtn();schedule()}
+function stopPull(){pull=null;cv.classList.remove('gm-pull')}
+function finishPull(snap){
+ if(!pull)return;
+ stopPull();
+ if(snap&&sep>0&&sep<sepSnap){sep=0;applySep()}
+}
+cv.onpointerdown=e=>{
+ if(pull&&e.pointerId!==pull.id){stopPull();tap=null}
+ const first=!pts.size;
+ tap=first?e:null;
+ try{cv.setPointerCapture(e.pointerId)}catch(err){}
+ pts.set(e.pointerId,e);
+ if(first&&hitLamella(e)){
+  const [ax,ay,len]=axisBits();
+  pull={id:e.pointerId,x:e.clientX,y:e.clientY,sep,ax,ay,len};
+  cv.classList.add('gm-pull');
+  tap=null
+ }
+};
+cv.onlostpointercapture=cv.onpointercancel=e=>{
+ const was=pull&&pull.id===e.pointerId;
  pts.delete(e.pointerId);
- if(tap&&mode!==3&&view<=1&&Math.hypot(e.x-tap.x,e.y-tap.y)<7)pick(e);
- tap=null
+ if(was)finishPull(pts.size===0);
+ if(!pts.size)tap=null
+};
+cv.onpointerup=e=>{
+ const was=pull&&pull.id===e.pointerId,start=pull,moved=start?Math.hypot(e.clientX-start.x,e.clientY-start.y):99;
+ pts.delete(e.pointerId);
+ if(was)finishPull(pts.size===0);
+ if(was&&moved<10){
+  const now=performance.now();
+  if(now-lastLamTap<420){sep=0;applySep();lastLamTap=0}
+  else lastLamTap=now
+ }
+ if(tap&&!was&&mode!==3&&view<=1&&Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<7)pick(e);
+ if(!pts.size)tap=null
 };
 cv.onpointermove=e=>{
- if(mode===3&&view===0)return;let p=pts.get(e.pointerId);if(!p)return;
+ if(!pts.size){cv.classList.toggle('gm-hot',hitLamella(e));return}
+ if(mode===3&&view===0)return;
+ if(pull&&pts.size>1)stopPull();
+ const p=pts.get(e.pointerId);if(!p)return;
+ if(pull&&e.pointerId===pull.id&&pts.size===1){
+  pts.set(e.pointerId,e);
+  const moved=Math.hypot(e.clientX-pull.x,e.clientY-pull.y);
+  if(moved<(e.pointerType==='touch'?7:3))return;
+  const sx=W/cv.clientWidth,sy=H/cv.clientHeight,dx=(e.clientX-pull.x)*sx,dy=(e.clientY-pull.y)*sy;
+  let next=pull.sep;
+  if(pull.len>1){const ux=pull.ax/pull.len,uy=pull.ay/pull.len;next=pull.sep+(dx*ux+dy*uy)/Math.max(pull.len,36)}
+  next=Math.min(sepMax,Math.max(0,next));
+  if(Math.abs(next-sep)>.0008){sep=next;applySep()}
+  return
+ }
  if(tap&&Math.hypot(e.x-tap.x,e.y-tap.y)<6)return;
  tap=null;custom=true;let old=pts.size===2?pair():null;pts.set(e.pointerId,e);
  if(old){let [d,t]=pair();if(old[0]>3&&d>3){zoom.value*=d/old[0];roll-=t-old[1]}}
@@ -7618,10 +7693,11 @@ cv.onpointermove=e=>{
 };
 cv.onwheel=e=>{e.preventDefault();if(zoom.disabled)return;zoom.value*=Math.exp(-e.deltaY*.001);schedule()};
 new ResizeObserver(schedule).observe(cv);
-window.gridPage={active:()=>active,reset(){view=mode===3?0:2;update()},toggle(on){
+window.gridPage={active:()=>active,sep:()=>sep,reset(){view=mode===3?0:2;update()},toggle(on){
  active=on;$('board').hidden=!on;document.getElementById('stage').classList.toggle('gm-active',on);
  document.getElementById('view62').title=on?'回到 Grid 近看視角':'回到 E-beam 視角，保留加工進度';
- if(on&&!faces.length&&!samples.length)update();else if(on)schedule();else pts.clear()
+ if(!on){pts.clear();stopPull()}
+ if(on&&!faces.length&&!samples.length)update();else if(on)schedule()
 }};
 })();
 
