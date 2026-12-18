@@ -559,11 +559,58 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
  #body .row{min-height:30px}
 }
 </style>
+<style>
+#app .gm-row [hidden],#gm-slot[hidden],#gm-kind[hidden]{display:none!important}
+#gm-camera[hidden],#gm-place[hidden]{display:none!important}
+#stage.gm-active > :not(#gm-board){visibility:hidden!important;pointer-events:none!important}
+#gm-board{position:absolute;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 40%,#33434a,#18222b 75%);isolation:isolate}
+#gm-board[hidden]{display:none!important}
+#gm-cv,#gm-gpu{display:block;left:0;top:0;position:absolute;width:100%;height:calc(100% - 43px);touch-action:none;cursor:grab}
+#gm-key{position:absolute;left:10px;top:8px;pointer-events:none;color:#d9e3e1;font-size:12px;background:#172228cc;padding:4px 9px;border-radius:7px}
+#gm-key b{color:#9ae0cf}#gm-key strong{color:#ffbe64}
+.gm-row{display:flex;gap:5px;align-items:center}
+#s-post .gm-row{margin:6px 0}
+#app .gm-row button{flex:1;min-width:0;padding:5px 2px;border:1px solid #52646a;border-radius:8px;background:#2c3b44;color:#e6ebe6;font-size:14px;line-height:1.25;min-height:34px;white-space:nowrap}
+#app .gm-row button[aria-pressed=true]{background:#455e5b;color:#e2f6eb;border-color:#9ebead}
+#app #gm-tools button{font-size:13px}#gm-tools[hidden]{display:none!important}
+
+#gm-camera{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(96%,520px)}
+#gm-copy,#gm-help{text-wrap:pretty}
+#gm-hint .touch{display:none}
+@media(pointer:coarse),(hover:none){#gm-hint .touch{display:inline}#gm-hint .mouse{display:none}}
+#gm-copy{border-left:3px solid #d8b58d;padding:6px 10px;background:#22313a;font-size:14px;line-height:1.55;border-radius:3px 8px 8px 3px}
+#s-post span{font-size:13px;width:36px;color:#b2c7c4}
+@media(max-width:760px),(max-height:540px){#app .gm-row button{min-height:30px;font-size:13px;padding:3px 1px}#gm-copy{font-size:13px}#s-post .gm-row{margin:4px 0}#gm-key{font-size:11px}}
+
+#app #gm-mode button,#app #gm-kind button{display:flex;align-items:center;justify-content:center;gap:6px}
+#app #gm-mode button:last-child{border-style:dashed;color:#efce9f}
+#app #gm-mode button:last-child[aria-pressed=true]{border-style:solid;background:#664e3d}
+#app #gm-reveal,#app #gm-back{position:absolute;top:7px;min-height:30px;padding:3px 10px;font-size:12px;background:#1f3039e6;border-radius:15px;touch-action:manipulation}
+#app #gm-reveal{right:8px;border:1px solid #64847e;color:#b7e7d8}
+#app #gm-back{right:92px;border:1px solid #edc3a0;color:#edc3a0}
+#app #gm-reveal[aria-pressed=true]{background:#9dcabb;color:#162520}
+#gm-cv.gm-hot{cursor:move}
+#app #gm-back{right:88px;min-width:60px}
+#app #gm-back[data-open="yes"]{background:#efc39a;color:#25333a}
+#gm-key{max-width:calc(100% - 168px);line-height:1.45}
+@container(max-width:400px){#gm-key{font-size:11px;padding:4px 5px;left:6px}#app #gm-back{right:82px;min-width:52px}#app #gm-back,#app #gm-reveal{padding-inline:8px}}
+#gm-cv.gm-pull{cursor:grabbing}
+#gm-reveal[hidden],#gm-back[hidden]{display:none!important}
+#app #gm-slot button{font-weight:600}
+#app #gm-kind button[aria-pressed=true]{border-color:#dbbc9a;background:#544b42}
+#app #gm-camera button{font-size:13px}
+@media(max-width:345px){#app #gm-mode button{gap:2px;font-size:12px}#gm-mode svg{width:14px}}
+</style>
 </head>
 <body>
 <div id="app">
   <div id="stage">
-    <canvas id="cv"></canvas>
+    <div id="gm-board" hidden>
+ <canvas id="gm-gpu" aria-hidden="true"></canvas><canvas id="gm-cv" aria-label="可旋轉的 Grid 與試片模型"></canvas>
+ <div id="gm-key"></div><button id="gm-back" hidden>貼回</button><button id="gm-reveal" hidden>隱藏試片</button>
+ <div class="gm-row" id="gm-camera"><button>整體</button><button>四柱</button><button>近看</button><button>正面</button><button>側面</button></div>
+</div>
+<canvas id="cv"></canvas>
     <div id="hud">
       <div class="t">FIB 雙束 3D 教具 V8.1（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
@@ -637,7 +684,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
       <button data-t="step">切片步驟</button>
       <button data-t="gis">GIS／沉積</button>
       <button data-t="needle">探針</button>
-      <button data-t="post">Grid／細拋</button>
+      <button data-t="post">Grid</button>
       <button data-t="view">視角</button>
       <button data-t="show">顯示</button>
       <button data-t="help">說明</button>
@@ -721,24 +768,18 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
         <div class="note">「自動示範取片」會跳到取片階段並重設探針。探針裝在<b>腔體</b>上（Omniprobe／EasyLift 這類微操作器），X/Y/Z 是<b>腔體座標</b>（示意單位），不隨載台傾斜或移動；插入後再傾斜或移動載台，探針與樣品的相對位置會改變，太近會警告。長按可連續移動。距離小於 0.12 才能「接觸」。焊接示意為小焊點，顏色隨 GIS 的氣體（預設 C／W GIS，氣體 W）；需先插入 GIS。</div>
       </section>
       <section id="s-post">
-        <div class="desc" id="p-status"></div>
-        <div class="sub">薄片放法（移到 post 之前選）</div>
-        <div class="btns"><button id="b-pxs" class="pri">剖面（cross-section）</button><button id="b-ppv">平面（plan-view，轉 90°）</button></div>
-        <div class="sub">延伸：移到 grid post → 焊上（預設 C／W GIS）→ 切離探針</div>
-        <div class="btns"><button id="b-pgo" class="pri">移到 grid post</button><button id="b-pweld" class="pri">焊到 post</button><button id="b-pfree" class="pri">切離探針</button></div>
-        <div class="sub">手動拋光</div>
-        <div class="btns"><button id="coarse51">粗拋</button><button id="fine51">細拋</button></div>
-        <div class="note">選擇加工方式後，手動設定傾角與 R，再選 A 面或 B 面。切換方式不會自動加工。</div>
-        <div class="btns"><button id="b-p54">傾到 54°</button><button id="b-p50">傾到 50°</button><button id="b-p53">傾到 53.5°</button><button id="b-p52">傾到 52°</button><button id="b-pr180">R 轉 180°</button><button id="b-palign">對準薄片</button></div>
-        <div class="btns"><button id="b-pa" class="pri">拋 A 面（+X）</button><button id="b-pb" class="pri">拋 B 面（−X）</button><button id="b-preset">重設細拋</button><button id="b-pwrong">示範：角度弄反</button></div>
-        <div class="desc" id="p-info"></div>
-        <div class="desc" id="p-msg"></div>
-        <div class="note">grid post 是示意的單根銅柱；厚度、taper（粗 2°、細 1.5°）都是示意值，不是機台參數。拋光一律依「目前傾角、R 下 I-beam 和薄片面的夾角」計算。plan-view 想看到金屬線排列，要先把目標點放在金屬線層（L1，例如 z = −0.08，在「切片大小」頁）。</div>
-      </section>
-      <section id="s-view">
+ <div class="gm-row" id="gm-kind"><button><svg width="36" height="19" viewBox="0 0 36 20" aria-hidden="true"><path fill="#e2a785" d="M1 9H3V2L6 4L9 2V9H13V2H16V9H20V2H23V9H27V2L30 4L33 2V9H35Q32 19 18 19T1 9"/></svg>混合柱</button><button><svg width="36" height="19" viewBox="0 0 36 20" aria-hidden="true"><path fill="#c7d4d9" d="M1 9H4V4a2 2 0 0 1 4 0V9H12V4a2 2 0 0 1 4 0V9H20V4a2 2 0 0 1 4 0V9H28V4a2 2 0 0 1 4 0V9H35Q32 19 18 19T1 9"/></svg>圓頂柱</button></div>
+ <div class="gm-row" id="gm-mode"><button>空載</button><button><svg width="20" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="#93d5c4" d="M2 4H18V16H2Z"/></svg>直立</button><button><svg width="20" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="#93d5c4" d="M1 6H19L10 15Z"/></svg>PV</button><button>比較試片</button></div>
+ <div class="gm-row" id="gm-slot"><span>柱位</span><button>A</button><button>B</button><button>C</button><button>D</button></div>
+ <div class="gm-row" id="gm-place" hidden><span>落點</span><button>峰頂</button><button>凹槽</button><button>兩者</button></div>
+ <div id="gm-copy" aria-live="polite"></div>
+ <div class="gm-row" id="gm-tools"><button id="gm-weld">標示焊點</button><button id="gm-home">視角歸位</button></div>
+ <div class="note" id="gm-hint"><span class="touch">單指旋轉 · 雙指平移、縮放、旋轉</span><span class="mouse">左鍵旋轉 · 右鍵平移 · 滾輪縮放</span></div>
+</section>
+<section id="s-view">
         <div class="btns">
           <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
-          <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
+          <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="under">看切口剖面（底切）</button>
         </div>
         <div class="note"><b>旋轉視角</b>　點左側「軸向」選 X、Y 或 Z。選定後選單會自動收起，已選的軸仍會保持鎖定。看左側的箭頭拖曳。軸線直立時左右拖，橫放時上下拖，斜放時可斜拖。若正對軸心，沿畫面中心繞圈轉動，也可從中心左右拖。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
@@ -839,13 +880,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
           <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面，最後再轉 180° 回到加工方向。每次比較都從同一個粗拋截面開始。</li>
           <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
         </ul>
-        <p><b>grid post</b></p>
-        <ol>
-          <li>取出後，探針帶著薄片移到 TEM 半圓銅網上的柱子（post）旁邊，貼上後用 GIS 沉積焊住（本教具預設 C／W GIS，一次只能伸一根），再用 I-beam 把探針切開。</li>
-          <li>焊上之後、切離探針之前，載台不能動（任何一軸都會拉斷焊點）。延伸練習也可在 post 上拋光，薄片頂端朝上，跟在樣品上一樣可以傾角拋光。</li>
-          <li>本教具的 post 是通用示意形狀，位置、大小都不是任何實際產品。</li>
-        </ol>
-        <p><b>plan-view 和 cross-section</b></p>
+        <p><b>Grid 貼附</b></p><p id="gm-help">在「整體」或「四柱」點選柱子，放大查看焊點。點「拉開」或直接拖曳試片，再點「貼回」復位。比較時可分別拖動兩片，拖曳空白處同步旋轉。尺寸僅供示意。</p><p><b>plan-view 和 cross-section</b></p>
         <ol>
           <li><b>剖面（cross-section）</b>：薄片垂直樣品面切下，TEM 看到的是「一層層的堆疊」：金屬線被切成一個個小方塊，看得到各層厚度與介面。</li>
           <li><b>平面（plan-view）</b>：取一塊後轉 90°（焊到 post 時改變方向，或用探針旋轉），從原本的底部往上薄化，只留下目標那一層。TEM 從正上方看，看到的是「線路的排列」：金屬線一條條平行、線寬與間距。</li>
@@ -5574,7 +5609,7 @@ function kn() {
   ne.lam.s.visible = ne.lam.s.visible && g.step >= 2, ne.smp.s.visible = o && n.sample && !c, ne.ndl.s.visible = o && jn.visible, ne.gis.s.visible = o && !r && !c, ne.gis2.s.visible = o && !r && !c, ne.gas.set(Ks() + " 前驅氣體（示意）"), ne.gas.s.visible = o && di.visible && !r;
   for (let l in hi) hi[l].s.visible = o && n.cutmark && e && g.step >= 3 && Bm[l];
   for (let l of [ne.nrm, ne.axis, ne.th]) l.s.visible = o && n.guides && !e;
-  if (fs.post.s.visible = o && n.stage && !r, fs.a.s.visible = fs.b.s.visible = o && ki.visible && !r, ne.sep.s.visible = o && us.visible && !c, oa.visible = !!zn && Math.abs(zn.h) > 0.05, ne.aoi.s.visible = o && zn && Math.abs(zn.h) > 0.05, r) {
+  if (fs.a.s.visible = fs.b.s.visible = o && ki.visible && !r, ne.sep.s.visible = o && us.visible && !c, oa.visible = !!zn && Math.abs(zn.h) > 0.05, ne.aoi.s.visible = o && zn && Math.abs(zn.h) > 0.05, r) {
     us.visible = false, oa.visible = false, ol.visible = false, Kr.visible = false, js.visible = false;
     for (let l of ["e", "i", "coin", "en", "in", "stg", "smp", "film", "sub", "nrm", "axis", "th", "sep", "aoi"]) ne[l].s.visible = false;
   }
@@ -6373,10 +6408,6 @@ function pl(n) {
 }
 var Cn = new se();
 nr.add(Cn);
-var Qm = new Je({ color: 13208139, metalness: 0.55, roughness: 0.4 });
-Cn.add(new Ft(new un(os.th, os.w, os.top + 1.5).translate(0, -os.w / 2, (os.top - 1.5) / 2), Qm));
-Cn.add(new Ft(new Ze(0.55, 0.55, 0.03, 32, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, -0.55, -1.5), Qm));
-Cn.add(new Ft(new un(0.5, 1.2, 0.7).translate(0, -0.6, -1.85), new Je({ color: 9147813, metalness: 0.5, roughness: 0.5 })));
 var ki = new Ft(new pe(), new Io({ vertexColors: true, side: gn }));
 ki.visible = false;
 Cn.add(ki);
@@ -6387,8 +6418,8 @@ var er = new Ft(new Ni(me.TARGET_R * 1.2, 16, 12), new Ye({ color: 16726843, dep
 er.renderOrder = 6;
 er.visible = false;
 Cn.add(er);
-var fs = { post: oe("grid post（示意）", { color: "#f3c99a", border: "#c98a4b", parent: Cn, pos: [0, -0.3, -0.9], center: [1, 0.5] }), a: oe("A 面", { color: "#ffffff", border: "#60a5fa", parent: Cn, pos: [0.3, 1, -0.2], center: [0, 0.5] }), b: oe("B 面", { color: "#ffffff", border: "#f472b6", parent: Cn, pos: [-0.3, 1, -0.2], center: [1, 0.5] }) };
-fs.post.prio = 2;
+var fs = { a: oe("A 面", { color: "#ffffff", border: "#60a5fa", parent: Cn, pos: [0.3, 1, -0.2], center: [0, 0.5] }), b: oe("B 面", { color: "#ffffff", border: "#f472b6", parent: Cn, pos: [-0.3, 1, -0.2], center: [1, 0.5] }) };
+
 fs.a.prio = 6;
 fs.b.prio = 6;
 function tE() {
@@ -6583,42 +6614,7 @@ function oE(n) {
   let r = g.post.prof, a = r.ds[Math.min(r.ds.length - 1, Math.round(n / 180 % 1 * r.ds.length * 0.7))], o = r.ds.indexOf(a), c = (t.face > 0 ? r.fp[o] : r.fm[o]) - r.ut, l = Qr() ? 0.08 - a : -a, h = jr([c, Z.L * (0.2 + 0.6 * (n / 400 % 1)), l]);
   g.vis.ibeam && (aa.visible = true, nl(aa, fa(h), td), Vs.visible = false), e >= 1 && (g.post.prof = t.to, _i = null, to(), Pn(), bl(), kn()), Ce();
 }
-function Pn() {
-  let n = g.post, t = D("p-status");
-  if (!t) return;
-  let e = g.ndl, i = { none: e.phase === "lifted" ? "薄片在探針上（已提起）" : "尚未取出", atpost: "已貼到 post", welded: "已焊到 post（探針還連著）", free: "在 grid post 上（探針已切離）" };
-  t.innerHTML = "<div>模式：<b>" + (Qr() ? "平面 plan-view" : "剖面 cross-section") + "</b>｜狀態：<b>" + i[n.phase] + "</b></div>";
-  for (let [l, h] of [["b-pxs", "xs"], ["b-ppv", "pv"]]) {
-    let u = D(l);
-    u.classList.toggle("pri", n.mode === h), u.disabled = n.phase !== "none";
-  }
-  D("b-pgo").disabled = n.phase !== "none" || e.phase !== "lifted" || !!xe?.done46 || !!gi.length, D("b-pweld").disabled = n.phase !== "atpost" || !!Rn, D("b-pfree").disabled = n.phase !== "welded" || !!Um?.strain;
-  let s = n.phase === "free"&&!gi.length;
-  for(const [id,step] of [["coarse51",7],["fine51",8]]){
-   D(id).disabled=!s||!!_i||!!Ws;D(id).classList.toggle("pri",s&&(g.step===8?8:7)===step)
-  }
-  for (let l of ["b-pa", "b-pb", "b-preset", "b-palign", "b-p54", "b-p50", "b-p53", "b-p52", "b-pr180", "b-pwrong"]) D(l).disabled = !s || !!_i || Ws;
-  let r = ng(), a = ei(g.rot), o = (l, h) => {
-    let u = zs(l, h, a);
-    return u == null ? "（目前 R 下沒有）" : St(u, 1) + "°";
-  }, c = "";
-  if (s || n.phase !== "none") {
-    let l = g.step === 8, h = l ? pn.FINE : pn.COARSE;
-    c += "<div>目前傾角 <b>" + St(g.tilt, 1) + "°</b>、R（相對加工時）<b>" + St(a, 0) + "°</b>：I-beam 和薄片面夾 <b>" + St(r.alpha, 1) + "°</b>（截面上斜 " + St(r.gx, 1) + "°）</div>", c += '<div class="note">' + (l ? "手動細拋（taper 約 1.5°，示意）" : "手動粗拋（taper 約 2°，示意）") + "：要讓壁垂直，A 面需 " + o(1, h) + "、B 面需 " + o(-1, h) + "（照目前 R）。</div>";
-  }
-  if (n.prof) {
-    let l = Gr(n.prof);
-    if (c += '<div class="' + (l.code === "ok" ? "okc" : l.bad ? "bad" : "warnc") + '">' + l.msg + "</div>", c += "<div>厚度（示意）：上 <b>" + St(l.thTop, 3) + "</b>｜目標處 <b>" + St(l.thTgt, 3) + "</b>｜下 <b>" + St(l.thBot, 3) + "</b>｜目標厚 " + St(Z.T, 3) + "</div>", Qr()) {
-      let h = Bu(n.prof);
-      c += '<div class="note">目標處薄塊含：' + h.layers.map((u) => ym[u]).join("、") + "（原深度 " + St(-h.z1, 2) + "–" + St(-h.z0, 2) + "）" + (h.layers.length === 1 ? "：只看到一層，正對 TEM。" : "：會混到不同層。") + "</div>";
-    }
-    n.prof.passes.length && (c += '<div class="note">紀錄：' + n.prof.passes.map((h) => (h.auto?"預設":"")+(h.step === 8 ? "細" : "粗") + (h.face > 0 ? "A" : "B") + "@" + St(h.tilt, 1) + "°/R" + St(h.rot, 0)).join("，") + "</div>"), le("b-polish", l.bad && g.step >= 7 && !(Ws && ["onesided","wedge","uneven"].includes(l.code))), D("b-polish").textContent = { broken: "細拋結果：打穿", outside:"目標在薄化窗外", uneven:"目標偏心或厚度異常", lost: "薄片未保留目標", part: "目標只保留一部分", wedge: "細拋結果：楔形薄片", onesided: "細拋結果：只薄了一側" }[l.code] || "", le("b-polishok", l.code === "ok" && g.step===8 && !_i && ml(8).size===2);
-    le("b-target",false);
-    if (g.step>=7) le("b-fate",false);
-    if(l.code==="lost" || l.code==="outside") c+='<div class="warnc">厚度只代表薄片模型，不能視為目標的實際厚度。</div>';
-  } else le("b-polish", false), le("b-polishok", false);
-  D("p-info").innerHTML = c, D("p-msg").innerHTML = Ju, Zm(), Cl();
-}
+function Pn(){Zm();Cl()}
 var cancel46=false;
 function note46(t){let a=D("msg46");a.textContent=t;a.hidden=!t;}
 function stop46(){
@@ -6905,29 +6901,6 @@ D("b-g0").onclick = () => ti(0);
 D("b-dep0").onclick = Sl;
 D("b-depdemo").onclick = fd;
 D("b-weld").onclick = () => la(false);
-D("b-pxs").onclick = () => {
-  g.post.phase === "none" && (g.post.mode = "xs", Pn());
-};
-D("b-ppv").onclick = () => {
-  g.post.phase === "none" && (g.post.mode = "pv", Pn());
-};
-D("b-pgo").onclick = () => {
-  Tl(false);
-};
-D("b-pweld").onclick = () => wl(false);
-D("b-pfree").onclick = () => {Al(false);be();kn()};
-D("coarse51").onclick=()=>Ae(7,true);
-D("fine51").onclick=()=>Ae(8,true);
-D("b-pa").onclick = () => Hi(1, false);
-D("b-pb").onclick = () => Hi(-1, false);
-D("b-preset").onclick = md;
-D("b-palign").onclick = () => Zr(false);
-D("b-p54").onclick = () => ti(54);
-D("b-p50").onclick = () => ti(50);
-D("b-p53").onclick = () => ti(53.5);
-D("b-p52").onclick = () => ti(_e);
-D("b-pr180").onclick = () => ys(g.rot + 180);
-D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
 const xray793=D("quickXray"),check793=document.querySelector('#toggles input[data-k="xray"]');
 function setXray793(on){
@@ -6945,13 +6918,13 @@ xray793.onclick=e=>{
  touched793=false;
  if(!handled)setXray793(!g.vis.xray);
 };
-D("view62").onclick=()=>{vi("ebeam");mode72("free")};
+D("view62").onclick=()=>{if(window.gridPage?.active())return window.gridPage.reset();vi("ebeam");mode72("free")};
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
   location.reload();
 };
 document.addEventListener("click",e=>{
- let b=e.target.closest("button");if(!b)return;
+ let b=e.target.closest("button");if(!b||b.closest("#s-post,#gm-board"))return;
  if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#bar72")||b.closest("#dock73")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
@@ -7098,7 +7071,7 @@ document.querySelectorAll("[data-v]").forEach(btn=>{
  };
 });
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
-  if(n.dataset.t==="post")Pn();if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
+  window.gridPage?.toggle(n.dataset.t==="post");if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
 });
 {
  const panel=D("panel"),bar=D("handle"),wide=matchMedia("(min-width:900px)");
@@ -7166,7 +7139,7 @@ window.__fib = { state: g, SC: me, stageZero: jm, v33: { flowAuto: (n, t = true)
   return { pose: n, a: Zo(Z, n.tilt, ei(n.rot), "rough"), banners: [...document.querySelectorAll(".banner.on")].map((t) => t.id), hint: D("cuthint").textContent, fate: Vr && Vr.code };
 }, post: { info: () => {
   let n = g.post, t = n.prof ? Gr(n.prof) : null;
-  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
+  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg")?D("p-msg").textContent:"", banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
 }, mode: (n) => (g.post.phase === "none" && (g.post.mode = n), Pn(), g.post.mode), go: (n = true) => Tl(n), weld: (n = true) => wl(n), free: (n = true) => Al(n), align: (n = true) => Zr(n), polish: (n, t = true) => Hi(n, t), reset: md, wrong: (n = true) => og(n), tiltFor: (n, t) => zs(n, t ? pn.FINE : pn.COARSE, ei(g.rot)), click: (n) => D(n).click() } }, gis: { set: (n, t = true, e) => en(n, t, e), setGas: dd, info: () => ({ k: g.gis.k, id: g.gis.id, gas: { ...g.gis.gas }, ...gs, plume: di.visible, plumeColor: sl.color.getHex(), needle: { ...qr }, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), tips: { CW: Vi.CW.g.position.toArray(), PT: Vi.PT.g.position.toArray() } }), click: (n) => D(n).click() }, dep: { start: (n, t = true) => tr(n, t), reset: Sl, demo: fd, info: () => ({ ...g.dep, top: Hr(g.dep), running: !!We, queue: $s.length, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), dmg: hs.visible }) }, weldInfo: () => ({ color: mn.material.color.getHex(), layers: { PE: Ys.PE.color.getHex(), P: Ys.P.color.getHex() }, blob: mn.visible, scale: mn.scale.x, pos: mn.position.toArray(), running: !!Xe, phase: g.ndl.phase, msg: g.ndl.msg }), setTilt: (n) => Qn(n), setWD: ua, setRot: (n) => xs(n), setStageXY: pd, animRot: (n) => ys(n), cutDir: () => Uu(Z), relRot: () => Zs(), millRot: () => Gi(), psi: () => Z.psi, setStep: (n, t = true, e) => Ae(n, t, e), setView: (n) => vi(n, true), setProg: (n) => yi(n, false), setCutMode: (n) => {
   Ae(g.step, true, n);
 }, vis: (n, t) => {
@@ -7310,5 +7283,608 @@ detail75(false);window.__fib.ready = true;
   cue();
 })();
 </script>
-</body>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById('gm-'+id),cv=$('cv'),ctx=cv.getContext('2d'),surface=$('gpu'),pi=Math.PI;
+let mode=1,silver=false,slot=0,view=2,faces=[],pieces=[],guides=[],scene=[],hidden=false,highlight=true,active=false,raf=0;
+let W=0,H=0,ratio=1,scale=1,center=[0,0,0],zoom=1,pan=[0,0],R,custom=false,selected=-1,oldState=null;
+const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(a,k)=>a.map(v=>v*k);
+const transpose=M=>M.map((_,i)=>M.map(v=>v[i])),mat=(A,B)=>{const T=transpose(B);return A.map(r=>T.map(c=>dot(r,c)))};
+function rot(a,b,t=0){
+ let c=Math.cos(a),s=Math.sin(a),d=Math.cos(b),e=Math.sin(b),u=Math.cos(t),v=Math.sin(t);
+ return mat([[u,-v,0],[v,u,0],[0,0,1]],[[c,0,s],[e*s,d,-e*c],[-d*s,e,d*c]])
+}
+const pos=[-18,-6,6,18],metal=[[89,180,164],[162,227,207],[60,120,131],[255,176,66],[241,218,160],[82,111,131]];
+function quad(A,B,C,D,m=0){faces.push([A,B,C,m],[A,C,D,m])}
+function post(x,w,M){
+ let r=w/2,d=silver?3.3:2.1,h=10,f=silver?.56:.54,k=(silver?.31:.16)*w,arc=silver?3.8:4.05;
+ function top(t){if(silver)return h-3.9*(1-Math.sqrt(Math.max(0,1-t*t)));return h-(M?1.8*Math.pow(Math.cos(t*pi/2),2):0)-.45*(1-M*.65)*Math.pow(t,12)}
+ function row(t){
+ let X=x+t*r,Y=top(t),X2=x+t*(r-k),Y2=silver?5.65-2.35*(1-Math.sqrt(Math.max(0,1-t*t))):Y-1.48;
+ let back=[[X,0,-d],[X,Y-arc,-d]];
+ for(let i=1;i<=20;i++){let u=i*pi/40;back.push([X,Y-arc+arc*Math.sin(u),-d*((silver?.76:1)*Math.cos(u)+(silver?.24:0))])}
+ if(silver)back.push([X,Y,0]);return {back,outer:[X,Y,0],inner:[X2,Y2,0],lip:[X2,Y2,f],foot:[X2,0,f],root:[X2,0,0],base:[X,0,0]}
+ }
+ let prev;
+ for(let i=-20;i<=20;i++){
+ let o=row(i/20),{back,outer,inner,lip,foot,root,base}=o;
+ if(prev){
+ for(let j=1;j<back.length;j++)quad(prev.back[j-1],back[j-1],back[j],prev.back[j],1);
+ quad(prev.outer,outer,inner,prev.inner);quad(prev.inner,inner,lip,prev.lip,2);
+ quad(prev.lip,lip,foot,prev.foot,3);
+ quad(prev.back[0],back[0],base,prev.base,1);quad(prev.root,root,foot,prev.foot,1)
+ }
+ if(i===-20||i===20){
+ 
+ for(let j=1;j<back.length;j++)faces.push([base,back[j-1],back[j],1]);
+ quad(base,outer,inner,root);
+ quad(root,inner,lip,foot,2)
+ }
+ prev=o
+ }
+}
+function body(){
+ function wall(x,y,u,v){quad([x,y,0],[u,v,0],[u,v,silver?-3.3:-2.1],[x,y,silver?-3.3:-2.1],1)}
+ function slab(l,r,L,R,y,Y){
+ for(let z of [0,silver?-3.3:-2.1])quad([l,y,z],[r,y,z],[R,Y,z],[L,Y,z]);
+ wall(l,y,L,Y);wall(r,y,R,Y)
+ }
+ let edge=y=>Math.sqrt(72**2-(y-6)**2),hole=y=>Math.sqrt(Math.max(0,13**2-(y+26)**2));
+ const letters=[];
+ if(!silver){
+ // Stencil outlines, through both faces. Horizontal edges need their own walls.
+ const contours=[
+ [[-3,0],[-.9,8],[.9,8],[3,0],[.9,0],[0,3.5],[-.9,0]],
+ [[-3,0],[-3,8],[.6,8],[2,7.5],[2.75,6.5],[2.75,5.5],[1.4,4.25],[2.9,3],[3,1.75],[2.35,.75],[.9,0]],
+ [[3,6],[1.5,4.75],[.8,5.75],[-.4,5.75],[-1.15,5],[-1.4,4],[-1.15,3],[-.4,2.25],[.8,2.25],[1.5,3.25],[3,2],[2,.75],[.65,0],[-.9,0],[-2.35,1],[-3.25,2.5],[-3.45,4],[-3.25,5.5],[-2.35,7],[-.9,8],[.7,8],[2,7.25]],
+ [[-3,0],[-3,8],[.25,8],[1.75,7.5],[2.8,6.25],[3.3,4.75],[3.3,3.25],[2.8,1.75],[1.75,.5],[.25,0]]
+ ];
+ contours.forEach((poly,i)=>letters.push(poly.map(([a,b],j)=>{
+ const [c,d]=poly[(j+1)%poly.length],edge=[a+pos[i],b-10,c+pos[i],d-10];if(b===d)wall(...edge);return edge
+ })))
+ }
+ for(let i=0;i<208;i++){let y=-i/4,Y=y-.25,l=edge(y),L=edge(Y);
+ if(!silver&&y<=-2&&Y>=-10){
+ const mid=(y+Y)/2;
+ function ranges(v){return letters.map(edges=>{
+ let q=[];for(let [x1,y1,x2,y2] of edges)if((mid<y1)!==(mid<y2))q.push(x1+(x2-x1)*(v-y1)/(y2-y1));
+ return q.sort((a,b)=>a-b)
+ }).flat()}
+ const f=ranges(y),t=ranges(Y);let p=-l,q=-L;
+ for(let j=0;j<f.length;j+=2){slab(p,f[j],q,t[j],y,Y);p=f[j+1];q=t[j+1]}
+ slab(p,l,q,L,y,Y)
+ }else if(silver){
+ function intervals(v){
+ let t=Math.abs(v+7)/2.5,g=2.35*(1-t),r=Math.sqrt(Math.max(0,1-t*t))*2.2;
+ if(y<=-4.5&&Y>=-9.5)return [[-18-g,-18+g],[-8,-8+4*(1-t)],[8-4*(1-t),8],[18-r,18+r]];
+ if(y<=-16&&Y>=-36){
+ let l=-33+(v+16)*.72;
+ if(y>-27)return [[l-1.6,l+.6],[-31,-28.5]];
+ if(y>-30)return [[-43,-25]];
+ return [[-31,-28.5]]
+ }
+ return []
+ }
+ let Ls=intervals(y),Rs=intervals(Y),p=-l,q=-L;
+ for(let j=0;j<Ls.length;j++){slab(p,Ls[j][0],q,Rs[j][0],y,Y);p=Ls[j][1];q=Rs[j][1]}
+ slab(p,l,q,L,y,Y);
+ }else if(y<=-13&&Y>=-39){slab(-l,-32-hole(y),-L,-32-hole(Y),y,Y);slab(-32+hole(y),l,-32+hole(Y),L,y,Y)}
+ else slab(-l,l,-L,L,y,Y)}
+ wall(-edge(-52),-52,edge(-52),-52);wall(-47,0,47,0);
+ for(let s of [-1,1]){slab(s*47,s*edge(0),s*47,s*70,0,15);slab(s*47,s*70,s*70,s*70,15,20);wall(s*47,15,s*70,20)}
+}
+function block(x0,x1,y0,y1,z0,z1,m){
+ if(x0>=x1)return;
+ let p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+ for(let [i,j,k,l] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]])quad(p[i],p[j],p[k],p[l],m)
+}
+let placement=0,anchors=[];
+const grooved=()=>!silver&&(slot===0||slot===3);
+function shape(){
+ let r=silver?2.55:grooved()?2.75:1.45;
+ function height(u){
+ let v=Math.min(1,Math.abs(u/r)),i=Math.min(19,Math.floor(v*20));
+ const y=t=>silver?10-3.9*(1-Math.sqrt(Math.max(0,1-t*t))):10-(grooved()?1.8*Math.cos(t*pi/2)**2:0)-.45*(grooved()?.35:1)*t**12;
+ return y(i/20)+(v*20-i)*(y((i+1)/20)-y(i/20))
+ }
+ return {r,height}
+}
+
+const width=1,thick=.20,tall=.74,span=.64,drop=.30;
+function plain(x,base){
+
+ const mid=0,w=width,h=tall-.052;
+ const put=(l,r,y,Y,z,Z,m)=>block(x+mid+l,x+mid+r,base+y,base+Y,z,Z,m);
+ put(-w/2,w/2,0,h,-thick,-.008,6);
+ put(-w/2,w/2,h,h+.052,-thick,0,11);
+ for(let i=0;i<2;i++){
+ let y=h*(.37+i*.31);
+ put(-w/2,w/2,y,y+.04,-.008,0,7);
+ for(let j=-1;j<=1;j++)put(w*(j*.305-.081),w*(j*.305+.081),y+.04,y+.14,0,.008,8)
+ }
+
+}
+function wedge(x,top){
+
+ const left=top-.05,right=left+span;
+ let poly=[[left,.05],[right,.05],[(right+left)/2,.05-drop]];
+ function point(side,i){return [x+side*width/2,...poly[i]]}
+ for(let side of [-1,1])faces.push([point(side,0),point(side,1),point(side,2),6]);
+ for(let i=0;i<3;i++){let j=(i+1)%3;quad(point(-1,i),point(1,i),point(1,j),point(-1,j),i===0?7:6)}
+ for(let i=-1;i<=1;i++)block(x+i*.28-.055,x+i*.28+.055,left+.04,right-.04,.05,.055,8)
+}
+function mount(){
+ const x=pos[slot],{height}=shape();
+ guides=[];
+ function weld(u,y,z,rx,ry,rz,foot){
+ anchors.push([x+u,y,z]);
+ if(foot)guides.push({seat:[x+u,y,z],foot,id:pieces.length-1});
+ for(let j=0;j<10;j++)for(let k=0;k<16;k++){
+ function at(j,k){let t=pi*j/10,p=pi*k/8;return [x+u+rx*Math.sin(t)*Math.cos(p),y+ry*Math.cos(t),z+rz*Math.sin(t)*Math.sin(p)]}
+ quad(at(j,k),at(j+1,k),at(j+1,k+1),at(j,k+1),9)
+ }
+ }
+ function upright(mid){
+ beginPiece(mid);
+ const w=width,gap=mid< -2?.205:grooved()?.445:w*.395,base=grooved()&&mid===0?height(w/2)+.008:Math.max(height(mid-gap),height(mid+gap),height(mid));
+ plain(x+mid,base);endPiece();
+ for(const u of [mid-gap,mid+gap]){
+ let Y=height(u);weld(u,(base+Y)/2,-.042,.105,.105+(base-Y)/2,.144,[x+u,base,-.04])
+ }
+ }
+ if(mode===1){
+ if(!grooved())upright(silver?0:-.34);
+ else{if(placement!==1)upright(-2.45);if(placement!==0)upright(0)}
+ }else{
+ function pv(mid){
+ beginPiece(mid);
+ const valley=grooved()&&mid===0;
+ const y=valley?height(width/2)+.008:height(mid);
+ wedge(x+mid,y);endPiece();
+ const gap=valley?.445:grooved()?.215:width*.395;
+ for(const u of [mid-gap,mid+gap]){
+   const edge=height(u);
+   weld(u,(edge+y)/2,.012,.085,.088+Math.abs(edge-y)/2,.083,[x+u,y-.05,.05]);
+ } 
+ }
+ if(!grooved())pv(0);
+ else{if(placement!==1)pv(-2.45);if(placement!==0)pv(0)}
+ }
+}
+const copper=[[191,128,92],[160,95,65],[220,152,104],[230,168,120]],steel=[[169,179,183],[143,157,165],[214,221,221],[217,227,226]];
+const vertex=`
+attribute vec3 p,n,c;
+uniform vec3 X,Y,Z,O;
+uniform vec4 rect;
+varying vec3 col;
+void main(){
+ vec3 q=p-O;
+ gl_Position=vec4(rect.xy+rect.zw*vec2(dot(X,q),dot(Y,q)),-dot(Z,q)*0.003,1.);
+ vec3 N=vec3(dot(X,n),dot(Y,n),dot(Z,n));
+ if(N.z<0.)N=-N;
+ float k=dot(N,vec3(-.42,.63,.65));
+ col=c*(.70+.49*k)+vec3(.18*pow(max(k,0.),15.));
+}`;
+const fragment=`precision mediump float; varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}`;
+let gl=null,program,U={},version=0;
+function initGL(){
+ try{
+ const g=surface.getContext('webgl',{alpha:true,antialias:true,depth:true,stencil:false,preserveDrawingBuffer:false});
+ if(!g)return;
+ const p=g.createProgram();
+ for(const [type,source] of [[g.VERTEX_SHADER,vertex],[g.FRAGMENT_SHADER,fragment]]){
+ let shader=g.createShader(type);g.shaderSource(shader,source);g.compileShader(shader);
+ if(!g.getShaderParameter(shader,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(shader));
+ g.attachShader(p,shader);g.deleteShader(shader)
+ }
+ g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p));
+ g.useProgram(p);
+ for(let key of ['X','Y','Z','O','rect'])U[key]=g.getUniformLocation(p,key);
+ for(let key of ['p','n','c']){U[key]=g.getAttribLocation(p,key);g.enableVertexAttribArray(U[key])}
+ g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);g.clearColor(0,0,0,0);
+ gl=g;program=p;version++;surface.style.visibility='visible';
+ }catch(err){gl=null;surface.style.visibility='hidden';console.warn(err)}
+}
+surface.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;surface.style.visibility='hidden';schedule()})
+surface.addEventListener('webglcontextrestored',()=>{initGL();schedule()})
+let tried=false;
+function mesh(list,piece=-1){
+ const arr=new Float32Array(list.length*27);let k=0;
+ for(const [a,b,c,m] of list){
+ let u=sub(b,a),v=sub(c,a),N=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],d=Math.hypot(...N);
+ if(d<1e-10)continue;
+ let color=m>=6?metal[m-6]:(silver?steel:copper)[m];
+ for(const pt of [a,b,c]){
+ for(let j=0;j<3;j++)arr[k++]=pt[j];
+ for(let j=0;j<3;j++)arr[k++]=N[j]/d;
+ for(let j=0;j<3;j++)arr[k++]=color[j]/255
+ }
+ }
+ return {data:arr.subarray(0,k),piece,version:-1}
+}
+function release(m){if(gl&&m.version===version)gl.deleteBuffer(m.buf)}
+const cache=new Map();
+function cached(id,fn){
+ const key=+silver+':'+id;
+ if(!cache.has(key)){faces=[];fn();cache.set(key,mesh(faces))}
+ return cache.get(key)
+}
+let start=0;
+function beginPiece(mid){start=faces.length;pieces.push({delta:[0,0,0],mid})}
+function endPiece(){let i=pieces.length-1;pieces[i].mesh=mesh(faces.splice(start),i)}
+function build(){stopMotion();
+ for(const m of scene)if(m.dynamic)release(m);
+ scene=[];pieces=[];faces=[];guides=[];anchors=[];selected=-1;
+ if(mode===3){
+ beginPiece(0);plain(0,-tall/2);endPiece();
+ beginPiece(0);wedge(0,.05-span/2);
+ for(let f of faces)for(let j=0;j<3;j++){let [x,y,z]=f[j];f[j]=[x,z+.10,-y]}
+ endPiece();
+ }else{
+ if(view<=1)scene.push(cached('body',body));
+ pos.forEach((x,i)=>{if(view>=2&&i!==slot)return;
+ const M=!silver&&(i===0||i===3);
+ scene.push(cached(i,()=>post(x,silver?5.1:M?5.5:2.9,+M)))});
+ faces=[];if(mode)mount();
+ if(faces.length)scene.push({...mesh(faces),dynamic:true})
+ }
+ for(const p of pieces){p.mesh.dynamic=true;scene.push(p.mesh)}
+ faces=[]
+}
+function moved(i){return Math.hypot(...pieces[i].delta)>1e-5}
+function transform(i){
+ let o=center,r=R,t=pan;
+ if(i>=0){
+ const p=pieces[i];
+ if(mode===3){
+ const side=i?1:-1,wide=W>H*1.18;
+ t=[pan[0]+side*(wide?.72:0)*scale,pan[1]+side*(wide?0:.61)*scale];
+ o=i?[0,0,0]:[0,0,-.10];
+ }
+ o=sub(o,p.delta)
+ }
+ return {o,r,t}
+}
+function project(v,T=transform(-1)){
+ let q=sub(v,T.o);return [W/2+T.t[0]+scale*dot(R[0],q),H/2+T.t[1]-scale*dot(R[1],q),dot(R[2],q)]
+}
+function drawGPU(m,T){
+ let g=gl;
+ if(m.version!==version){m.buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,m.buf);g.bufferData(g.ARRAY_BUFFER,m.data,g.STATIC_DRAW);m.version=version}
+ else g.bindBuffer(g.ARRAY_BUFFER,m.buf);
+ g.vertexAttribPointer(U.p,3,g.FLOAT,false,36,0);g.vertexAttribPointer(U.n,3,g.FLOAT,false,36,12);g.vertexAttribPointer(U.c,3,g.FLOAT,false,36,24);
+ g.uniform3fv(U.O,T.o);g.uniform4f(U.rect,2*T.t[0]/W,-2*T.t[1]/H,2*scale/W,2*scale/H);
+ g.drawArrays(g.TRIANGLES,0,m.data.length/9)
+}
+let img,depth,pix;
+function raster(m,T){
+ const d=m.data,X=R[0],Y=R[1],Z=R[2],O=T.o,cx=W*.5+T.t[0],cy=H*.5+T.t[1],q=new Float64Array(9);
+ for(let k=0;k<d.length;k+=27){
+ for(let j=0;j<9;j+=3){
+ const l=k+j*3,x=d[l]-O[0],y=d[l+1]-O[1],z=d[l+2]-O[2];
+ q[j]=cx+scale*(X[0]*x+X[1]*y+X[2]*z);q[j+1]=cy-scale*(Y[0]*x+Y[1]*y+Y[2]*z);q[j+2]=Z[0]*x+Z[1]*y+Z[2]*z
+ }
+ let x=q[0],y=q[1],z=q[2],u=q[3]-x,v=q[4]-y,w=q[5]-z,l=q[6]-x,n=q[7]-y,h=q[8]-z,det=u*n-v*l;
+ if(Math.abs(det)<1e-5)continue;
+ let j0=Math.max(0,Math.ceil(Math.min(y,q[4],q[7]))),j1=Math.min(H-1,Math.floor(Math.max(y,q[4],q[7]))),
+ i0=Math.max(0,Math.ceil(Math.min(x,q[3],q[6]))),i1=Math.min(W-1,Math.floor(Math.max(x,q[3],q[6])));
+ if(j1<j0||i1<i0)continue;
+ let light=(-.42*dotAt(X,d,k+3)+.63*dotAt(Y,d,k+3)+.65*dotAt(Z,d,k+3))*(det<0?1:-1);
+ let a=255*(.70+.49*light),b=46*Math.pow(Math.max(light,0),15);
+ const color=0xff000000|(Math.min(255,d[k+6]*a+b)|0)|(Math.min(255,d[k+7]*a+b)<<8)|(Math.min(255,d[k+8]*a+b)<<16);
+ let dx=(w*n-h*v)/det,dy=(u*h-l*w)/det;
+ for(let j=j0;j<=j1;j++){
+ let lo=Infinity,hi=-Infinity;
+ for(let e=0;e<=6;e+=3){
+ const f=e===6?0:e+3,ya=q[e+1],yb=q[f+1];
+ if(ya===yb||j<Math.min(ya,yb)||j>Math.max(ya,yb))continue;
+ let t=q[e]+(j-ya)*(q[f]-q[e])/(yb-ya);
+ if(t<lo)lo=t;if(t>hi)hi=t
+ }
+ const left=Math.max(i0,Math.ceil(lo-1e-6)),right=Math.min(i1,Math.floor(hi+1e-6));
+ let D=z+dx*(left-x)+dy*(j-y),idx=j*W+left;
+ for(let i=left;i<=right;i++,idx++,D+=dx)if(D>=depth[idx]){depth[idx]=D;pix[idx]=color}
+ }
+ }
+}
+function dotAt(x,d,k){return x[0]*d[k]+x[1]*d[k+1]+x[2]*d[k+2]}
+let hits=[],targets=[],busy=false,timer=0;
+function sampleTarget(i){
+ const T=transform(i),d=pieces[i].mesh.data;
+ let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+ for(let k=0;k<d.length;k+=9){
+ let x=d[k]-T.o[0],y=d[k+1]-T.o[1],z=d[k+2]-T.o[2];
+ const u=W/2+T.t[0]+scale*(R[0][0]*x+R[0][1]*y+R[0][2]*z),v=H/2+T.t[1]-scale*(R[1][0]*x+R[1][1]*y+R[1][2]*z);
+ l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)
+ }
+ hits.push({l,r,t,b,i})
+}
+function size(){
+ let w=cv.clientWidth,h=cv.clientHeight;
+ if(!w||!h)return false;
+ const oldRatio=ratio;
+ ratio=Math.min(devicePixelRatio||1,gl?2:busy?.84:1.55,Math.sqrt((gl?2400000:busy?290000:1050000)/(w*h)));
+ const oldW=W,oldH=H;W=Math.max(1,Math.round(w*ratio));H=Math.max(1,Math.round(h*ratio));
+ if(oldW&&oldH&&(oldW!==W||oldH!==H))for(let p of pts.values()){p[0]*=W/oldW;p[1]*=H/oldH}
+ if(cv.width!==W||cv.height!==H){cv.width=surface.width=W;cv.height=surface.height=H}
+ if(oldW&&oldH&&oldRatio!==ratio&&Math.abs(oldW/oldRatio-w)<2&&Math.abs(oldH/oldRatio-h)<2)move=[move[0]*oldW*ratio/(oldRatio*W),move[1]*oldH*ratio/(oldRatio*H)];
+ pan=[move[0]*W,move[1]*H];
+ const M=grooved(),wide=W>H*1.18;
+ center=mode===3?[0,0,0]:view===0?[0,-16,-1]:view===1?[0,1,-1]:[pos[slot],5.5,silver?-1.25:-.8];
+ let w0=[162,49,8,9,7][view],h0=[102,26,7,14,14][view];
+ if(mode===3){w0=wide?2.98:1.75;h0=wide?1.72:2.65}
+ else if(view===2){
+ center=[pos[slot],M?8.6:9.42,-.4];
+ w0=M?6.85:silver?6.3:4.55;h0=M?5.1:4.1;
+ if(mode===2){center[1]=M?9.12:9.85;center[2]=-.45;h0=M?5.4:4}
+ }else if(mode===2&&view>2){w0=14;h0=13}
+ scale=Math.min(w/w0,Math.max(1,h-Math.min(h*.22,36))/h0)*zoom*ratio;
+ return true
+}
+function draw(){
+ raf=0;if(!active)return;
+ if(!tried){tried=true;initGL()}
+ if(!size())return;
+ if(spinX||spinY||slideX||slideY){
+  advance();pan=[move[0]*W,move[1]*H];
+  if(spinX||spinY||slideX||slideY)schedule(true)
+ }
+ hits=[];targets=[];
+ if(gl){
+ gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3fv(U.X,R[0]);gl.uniform3fv(U.Y,R[1]);gl.uniform3fv(U.Z,R[2]);
+ ctx.clearRect(0,0,W,H)
+ }else{
+ if(!img||img.width!==W||img.height!==H){img=ctx.createImageData(W,H);pix=new Uint32Array(img.data.buffer);depth=new Float32Array(W*H)}
+ pix.fill(0);depth.fill(-Infinity)
+ }
+ function paint(m){
+ const i=m.piece;if(hidden&&mode!==3&&(i>=0||m.dynamic))return;
+ if(i>=0){
+ sampleTarget(i);
+ if(moved(i)||mode===3){if(gl)gl.clear(gl.DEPTH_BUFFER_BIT);else depth.fill(-Infinity)}
+ }
+ const T=transform(i);if(gl)drawGPU(m,T);else raster(m,T)
+ }
+ for(let m of scene)if(selected<0||m.piece!==selected)paint(m);
+ if(selected>=0&&pieces[selected])paint(pieces[selected].mesh);
+ if(!gl)ctx.putImageData(img,0,0);
+ ctx.save();ctx.scale(ratio,ratio);
+ if(mode===3){
+ ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d9ece5';
+ for(let h of hits)ctx.fillText(h.i?'PV':'一般',(h.l+h.r)/2/ratio,h.b/ratio+17)
+ }else{
+ if(view<2)pos.forEach((x,i)=>{for(let y=-1;y<=11;y++)targets.push([...project([x,y,0]),i])});
+ if(!hidden&&mode){
+ let seen=[];
+ for(const g of guides){
+ const [x,y]=project(g.seat).map(v=>v/ratio);
+ if(moved(g.id)){
+ const [u,v]=project(g.foot,transform(g.id)).map(v=>v/ratio);
+ ctx.strokeStyle='#ffd093';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([])
+ }
+ if(highlight&&!seen.some(p=>Math.hypot(p[0]-x,p[1]-y)<11)){
+ ctx.beginPath();ctx.arc(x,y,view<2?5:7,0,2*pi);ctx.strokeStyle='#1e242b99';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#ffcd83';ctx.lineWidth=1.4;ctx.stroke();seen.push([x,y])
+ }
+ }
+ }
+ }
+ ctx.restore()
+}
+function schedule(moving=false){
+ if(moving&&!gl){busy=true;clearTimeout(timer);timer=setTimeout(()=>{busy=false;schedule()},125)}
+ if(!raf&&active)raf=requestAnimationFrame(draw)
+}
+let move=[0,0];
+function buttons(id){return Array.from($(id).querySelectorAll('button'))}
+function mark(id,n){buttons(id).forEach((el,i)=>el.setAttribute('aria-pressed',i===n))}
+function home(){stopMotion();
+ let pv=mode===2;
+ let a=[.15,.08,.45,0,pi/2][view],b=[.13,.12,.27,0,0][view];
+ if(pv){b=[.95,1.18,.91,pi/2,0][view];if(view===2)a=.36}
+ R=mode===3?rot(.53,.33):mat(rot(a,b),rot(0,pv?-pi/2:0));
+ custom=false;move=[0,0];zoom=1;
+}
+function positionUI(){
+ const detached=pieces.some((_,i)=>moved(i)),cmp=mode===3;
+ $('back').hidden=!mode||hidden||cmp;
+ $('back').textContent=detached?'貼回':'拉開';
+ $('back').setAttribute('data-open',detached?'yes':'no');
+ $('back').setAttribute('aria-label',detached?'貼回原位':'拉開試片');
+ $('reveal').hidden=cmp||!mode;$('reveal').textContent=hidden?'顯示試片':'隱藏試片';$('reveal').setAttribute('aria-pressed',hidden);
+ $('weld').hidden=cmp||!mode;$('weld').disabled=hidden;
+ $('weld').setAttribute('aria-pressed',highlight&&!hidden);
+ $('home').textContent=cmp?'重設位置與角度':'視角歸位';
+ $('key').textContent=cmp?'一般 ／ PV　同倍率':(silver?'◇▶◀○':'ABCD')[slot]+' 柱 · '+(!mode?'空載':hidden?'已隱藏':detached?'自由移動':mode===1?'直立':'PV');
+ $('copy').textContent=cmp?'拖動試片調整位置，拖曳空白處同步旋轉。':view<2?'點選柱子放大，或用雙指移動、縮放整座載網。':!mode?'拖曳旋轉載網，切換柱位查看不同柱頭。':detached?'虛線指向原焊點。點「貼回」復位。':grooved()?'M 字柱可選峰頂或凹槽。':'點「拉開」查看接合位置。'
+}
+function ui(){
+ const cmp=mode===3;
+ for(const id of ['kind','slot','camera'])$(id).hidden=cmp;
+ $('place').hidden=cmp||!grooved()||!mode;
+ buttons('slot').forEach((el,i)=>{el.textContent=(silver?'◇▶◀○':'ABCD')[i];el.setAttribute('aria-label',silver?'圓頂柱 '+(i+1):el.textContent+' '+(i===0||i===3?'M 字柱':'平頂柱'))});
+ buttons('camera')[3].textContent=mode===2?'俯視':'正面';
+ mark('kind',+silver);mark('mode',mode);mark('slot',slot);mark('place',placement);mark('camera',custom?-1:view);
+ positionUI()
+}
+function refresh(reset=true,retain=false){
+ const offsets=retain?pieces.map(p=>p.delta):[];
+ if(reset)home();build();
+ pieces.forEach((p,i)=>{if(offsets[i])p.delta=offsets[i]});
+ ui();schedule()
+}
+function focus(i){slot=i;view=2;hidden=false;refresh()}
+for(const id of ['kind','mode','slot','camera','place'])buttons(id).forEach((el,i)=>el.onclick=()=>{
+ if(id==='mode'){
+ if(mode===i)return;
+ if(i===3)oldState={mode,view,R,move,zoom,custom,hidden,offsets:pieces.map(p=>p.delta)};
+ else if(mode===3&&oldState?.mode===i){
+ ({mode,view,R,move,zoom,custom,hidden}=oldState);build();pieces.forEach((p,k)=>p.delta=oldState.offsets[k]);ui();schedule();return
+ }
+ if(mode===3)view=oldState.view;
+ mode=i;hidden=false;refresh();return
+ }
+ if(id==='slot')return focus(i);
+ if(id==='kind'){silver=!!i;hidden=false;refresh();return}
+ if(id==='camera'){view=i;refresh(true,true);return}
+ placement=i;hidden=false;refresh(false)
+});
+$('reveal').onclick=()=>{stopMotion();hidden=!hidden;positionUI();schedule()};
+$('weld').onclick=()=>{highlight=!highlight;positionUI();schedule()};
+$('back').onclick=()=>{stopMotion();
+ const free=pieces.some((_,i)=>moved(i));
+ if(!free&&view<2){view=2;refresh()}
+ for(let p of pieces)p.delta=free?[0,0,0]:[0,mode===2?.79:1.04,0];
+ positionUI();schedule()
+};
+function resetView(){
+ home();if(mode===3)pieces.forEach(p=>p.delta=[0,0,0]);ui();schedule()
+}
+$('home').onclick=resetView;
+const pts=new Map();
+let drag=null;
+function local(e){const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*W/b.width,(e.clientY-b.top)*H/b.height]}
+function detect([x,y],pad){
+ if(hidden||mode!==3&&view<2)return -1;
+ let best=Infinity,res=-1;
+ for(const h of hits){
+ let dx=Math.max(0,h.l-x,x-h.r),dy=Math.max(0,h.t-y,y-h.b),d=Math.hypot(dx,dy);
+ if(d<=pad*ratio&&d<=best){res=h.i;best=d}
+ }
+ return res
+}
+// Model-space offset of the point under the viewport centre.
+function orbitOrigin(){
+ const xy=sub(mul(R[1],move[1]*H/scale),mul(R[0],move[0]*W/scale));
+ let depthAtCenter=0,nearest=Infinity;
+ if(!hidden&&mode!==3)for(const [i,obj] of pieces.entries()){
+  const foot=guides.find(g=>g.id===i)?.foot;
+  if(!foot)continue;
+  const mid=[pos[slot]+obj.mid,foot[1]+(mode===1?tall/2:span/2),-.1];
+  const d=sub(add(mid,obj.delta),center),v=sub(d,xy);
+  const distance=Math.hypot(dot(R[0],v),dot(R[1],v));
+  if(distance<nearest&&(distance<.68||distance*scale<Math.min(W,H)*(view>=2?.55:.14))){
+   nearest=distance;depthAtCenter=dot(R[2],d)
+  }
+ }
+ return add(xy,mul(R[2],depthAtCenter))
+}
+// The chamber uses one turn per viewport height and 12% damping per update.
+const damping=.12;
+let spinX=0,spinY=0,pivot=null,slideX=0,slideY=0,twist=0,rolling=false;
+function stopMotion(){
+ spinX=spinY=slideX=slideY=twist=0;rolling=false;pivot=null
+}
+function orbit(dx,dy){
+ if(!pivot)pivot=orbitOrigin();
+ spinX+=dx*cv.clientWidth/W*2*pi/cv.clientHeight;
+ spinY+=dy*2*pi/H;
+ advance()
+}
+function advance(){
+ if(slideX||slideY){
+  const f=Math.hypot(slideX,slideY)<.15?1:damping;
+  move[0]+=slideX*f/cv.clientWidth;move[1]+=slideY*f/cv.clientHeight;
+  slideX*=1-f;slideY*=1-f
+ }
+ if(!pivot)return;
+ const a=spinX,b=spinY,len=Math.hypot(a,b);
+ if(!len)return;
+ const f=len<.00012?1:damping,theta=len*f;
+ spinX*=1-f;spinY*=1-f;
+ const x=b/len,y=a/len,c=Math.cos(theta),s=Math.sin(theta),k=1-c;
+ const next=mat([[c+x*x*k,x*y*k,y*s],[x*y*k,c+y*y*k,-x*s],[-y*s,x*s,c]],R);
+ if(mode===3){
+  const keep=mat(transpose(next),R);
+  for(const p of pieces)p.delta=keep.map(row=>dot(row,p.delta))
+ }else{
+  move=[-scale*dot(next[0],pivot)/W,scale*dot(next[1],pivot)/H]
+ }
+ R=next
+}
+function manipulate(p,q,f,t){
+ const nz=Math.min(60,Math.max(.18,zoom*f));f=nz/zoom;zoom=nz;
+ const x=p[0]-W*(.5+move[0]),y=p[1]-H*(.5+move[1]),c=Math.cos(t),s=Math.sin(t);
+ move=[(q[0]-W/2-f*(c*x-s*y))/W,(q[1]-H/2-f*(s*x+c*y))/H];
+ if(t)R=mat(rot(0,0,-t),R)
+}
+function twoFinger(x,y,u,v,d,l,angle){
+ let t=0;
+ if(Math.min(d,l)<26*ratio){twist=0;rolling=false}
+ else{
+  const dt=Math.atan2(Math.sin(angle),Math.cos(angle));
+  if(rolling)t=dt;
+  else if(Math.abs(twist+=dt)>=pi/45){rolling=true;t=twist}
+ }
+ const z=zoom;
+ manipulate([x,y],[x,y],l>3&&d>3?l/d:1,t);
+ const c=Math.cos(t)*zoom/z,s=Math.sin(t)*zoom/z;
+ const dx=slideX*c-slideY*s,dy=slideX*s+slideY*c;
+ slideX=dx+(u-x)*cv.clientWidth/W;slideY=dy+(v-y)*cv.clientHeight/H;
+ advance()
+}
+function mid(){let [x,y]=pts.values();return [(x[0]+y[0])/2,(x[1]+y[1])/2,Math.hypot(x[0]-y[0],x[1]-y[1]),Math.atan2(x[1]-y[1],x[0]-y[0])]}
+function changed(){if(!custom){custom=true;mark('camera',-1)}schedule(true)}
+cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerdown=e=>{
+ if(!W||pts.size>=2)return;stopMotion();
+ const p=local(e);cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,p);
+ if(pts.size===2){drag=null;cv.classList.remove('gm-pull');return}
+ const shift=e.button===2||e.button===1||e.shiftKey;
+ const i=shift?-1:detect(p,e.pointerType==='touch'?10:4);
+ drag={start:p,i,shift,started:false};
+ if(i>=0){selected=i;cv.classList.add('gm-pull');schedule()}
+};
+cv.onpointermove=e=>{
+ if(!W)return;
+ const q=local(e),p=pts.get(e.pointerId);
+ if(!p){if(!pts.size)cv.classList.toggle('gm-hot',detect(q,4)>=0);return}
+ if(pts.size===2){
+ const [x,y,d,t]=mid();pts.set(e.pointerId,q);const [u,v,l,h]=mid();
+ twoFinger(x,y,u,v,d,l,h-t);changed();return
+ }
+ if(!drag)return;
+ const dx=q[0]-p[0],dy=q[1]-p[1];
+ if(!drag.started&&Math.hypot(dx,dy)<ratio*(e.pointerType==='touch'?4:2))return;
+ drag.started=true;pts.set(e.pointerId,q);
+ if(drag.shift){slideX+=dx*cv.clientWidth/W;slideY+=dy*cv.clientHeight/H;advance();changed()}
+ else if(drag.i>=0){
+ const obj=pieces[drag.i];
+ obj.delta=add(obj.delta,sub(mul(R[0],dx/scale),mul(R[1],dy/scale)));
+ if(!drag.shown){positionUI();drag.shown=true}schedule(true)
+ }else{orbit(dx,dy);changed()}
+};
+function end(e){
+ if(!pts.has(e.pointerId))return;
+ if(e.type==='pointerup'&&drag&&!drag.started&&!drag.shift&&view<2&&mode!==3){
+ const p=local(e);let closest=22*ratio,index=-1;
+ for(const [x,y,i] of targets){let d=Math.hypot(p[0]-x,p[1]-y);if(d<closest){index=i;closest=d}}
+ if(index>=0)focus(index)
+ }
+ if(e.type!=='pointerup')stopMotion();pts.delete(e.pointerId);drag=null;cv.classList.remove('gm-pull');positionUI();schedule()
+}
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=end;
+cv.onwheel=e=>{stopMotion();e.preventDefault();if(!W)return;let p=local(e);manipulate(p,p,Math.exp(-Math.max(-400,Math.min(400,e.deltaY*(e.deltaMode?18:1)))*.0017),0);changed()};
+new ResizeObserver(()=>schedule()).observe(cv);
+window.gridPage={active:()=>active,reset:resetView,toggle(on){
+ active=on;$('board').hidden=!on;document.getElementById('stage').classList.toggle('gm-active',on);
+ document.getElementById('view62').title=on?'重設 Grid 視角':'回到 E-beam 視角，保留加工進度';
+ if(!on){pts.clear();stopMotion();drag=null;return}
+ if(!scene.length)refresh();else schedule()
+}};
+})();
+</script><script>
+(()=>{
+ const tab=document.querySelector('#tabs [data-t=post]');
+ if(!window.__fib?.ready){
+   document.querySelectorAll('#tabs button:not([data-t=post]),#handle,#tabcue').forEach(el=>el.style.display='none');
+   document.querySelectorAll('#body section').forEach(el=>el.classList.toggle('on',el.id==='s-post'));
+   document.getElementById('view62').onclick=()=>gridPage.reset();
+   document.getElementById('all62').onclick=()=>location.reload();
+   tab.textContent='Grid · 獨立模式（機台場景未啟用）';tab.classList.add('on');gridPage.toggle(true);
+ }else if(location.hash==="#grid"){
+   tab.click();tab.scrollIntoView({block:'nearest',inline:'center'});
+ }
+})();
+</script></body>
 </html>
