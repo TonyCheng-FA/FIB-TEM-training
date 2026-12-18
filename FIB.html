@@ -601,9 +601,85 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app #gm-camera button{font-size:13px}
 @media(max-width:345px){#app #gm-mode button{gap:2px;font-size:12px}#gm-mode svg{width:14px}}
 </style>
-</head>
+<style>#dockHead,#dockGrip,#dockOpen{display:none}
+#app.desk84 #dockHead{display:flex;align-items:center;gap:6px;background:#1b242a;padding:8px 12px;flex:none;border-bottom:1px solid #3d4c51}
+#dockHead strong{font-size:13px;letter-spacing:.06em;color:#d6e0dd;margin-right:auto}
+#dockHead strong b{font-size:14px;color:#afcdbf;letter-spacing:.09em;margin-right:9px}
+#app #dockHead button,#app #dockOpen{display:flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 9px;color:#cbd6d4;background:#2b363c;font-size:12px;border:1px solid #47565c;border-radius:7px;cursor:pointer}
+#dockHead button:before{content:"";width:13px;height:10px;border:1px solid currentColor;border-radius:2px;box-sizing:border-box}
+#dockHead #dockRight:before{border-right-width:4px}
+#dockHead #dockDown:before{border-bottom-width:4px}
+#app #dockHead button[aria-pressed=true]{color:#e2f2e9;background:#405c52;border-color:#88ab9c}
+#app #dockHead button:hover,#app #dockOpen:hover{background:#435455;color:white}
+#app #dockHead #dockClose:before{display:none}
+#app #dockHead #dockClose{margin-left:3px}
+#app #dockOpen{display:none}
+#app.side84{flex-direction:row;position:relative}
+#app.side84 #stage{flex:1 1 0;min-width:0;height:100%}
+#app.side84 #panel{position:relative;flex:0 0 var(--sideW);width:var(--sideW);max-height:100%!important;height:100%!important;min-width:0;min-height:0;border:0;border-left:1px solid #536263;overflow:visible;z-index:15}
+#app.side84 #handle,#app.side84 #tabcue,#app:not(.side84) #dockClose{display:none!important}
+#app.side84 #dockGrip{display:grid;place-items:center;position:absolute;inset:0 auto 0 -6px;width:11px;touch-action:none;cursor:ew-resize;z-index:5}
+#dockGrip:before{content:"";background:#748981;width:4px;height:50px;border-radius:5px}
+#dockGrip:hover:before,#dockGrip:focus-visible:before,#dockGrip:active:before{background:#c1e5d4;height:76px}
+#app.side84.fold84 #panel{display:none}
+#app.side84.fold84 #dockOpen{display:flex;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:50;height:auto;writing-mode:vertical-rl;letter-spacing:.2em;padding:14px 7px;border-radius:10px 0 0 10px}
+#app.side84 #panel #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 12px;margin:0 0 6px;overflow:visible;flex:none;border-top:none}
+#app.side84 #panel #tabs button{min-width:0;font-size:13px;min-height:33px;padding:3px 2px;border-radius:6px;white-space:nowrap}
+#app.side84 #panel #body{min-width:0;min-height:0;flex:1 1 0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:5px 13px 22px}
+#app.side84 #body .inner{width:100%;min-width:0}
+#app.side84 #body input[type=range]{min-width:0}
+#app.side84 #body .btns,#app.side84 #body .chips{flex-wrap:wrap}
+#app.side84 #body .note{font-size:12.5px}
+#app.side84 #body .row{min-width:0}
+#app.side84 #body .row select{min-width:0;max-width:62%}
+#app.side84 #body .desc{line-height:1.65}
+#app.side84 #body .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app.side84 #body .sub{margin-top:10px}
+#app.side84 #panelTools{display:flex;justify-content:space-between;padding:6px 12px}
+#app.side84 #panelTools button{flex:1;font-size:12px;min-height:27px}
+#app.side84 #s-step #chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#app.side84 #s-step #chips button{font-size:13px;min-height:32px}
+#app.side84 .aux77 .keys77{width:auto}
+#app.side84 .layout78{grid-template-columns:1fr}
+#app.side84 .pics78 svg{height:145px}
+#app.side84 .row78{grid-template-columns:73px 40px 33px minmax(0,1fr) 33px;gap:4px}
+#app.side84 .row78 input{min-width:0}
+#app.side84 #stage.helpmode+#panel{width:100%;flex:1 1 auto;border:0}
+#app.side84 #stage.helpmode+#panel :is(#dockGrip,#dockClose){display:none}
+#app.side84 #stage.helpmode+#panel #tabs{width:100%;max-width:960px;align-self:center;grid-template-columns:repeat(7,1fr)}
+#app.side84 #stage:not(.helpmode)+#panel #tabs.tem84{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.side84 #stage:not(.helpmode)+#panel #tabs.tem84 [data-t=loss]{grid-column:span 2}
+#app.side84 #body .deckT7,#app.side84 #body #workT7{grid-template-columns:minmax(0,1fr);gap:6px}
+#app.side84 #body #workT7{display:grid}
+#app.side84 #body #workT7 #apT7,#app.side84 #body #workT7 #leftT7{display:block}
+#app.side84 #body .switchT7{display:none}
+#app.side84 #body #apT7 .modesT7{flex-wrap:wrap;justify-content:flex-start}
+#app.side84 #body #apT7 .modesT7 button{min-width:60px}
+#app.side84 #body #s-loss #elements82{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#app.side84 #s-loss #line82{font-size:12px}
+#app.side84 #body #s-loss #windows6{flex-wrap:nowrap}
+#app.side84 #body #s-loss #windows6 button{font-size:12px;min-width:0}
+#app.side84 #body #sample78 #scrow{border:0;padding:0}
+#app.side84 #body #sample78{gap:6px}
+#app.side84 #holder.fine75 .axisT7{display:flex;flex-wrap:wrap}
+#app.side84 #holder.fine75 .railT7{width:100%}
+#app.side84 #holder.fine75 .keysT7{margin-left:auto}
+#app.side84 #stage.labActive.stack84 #lab6:not(.even){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.18fr) minmax(0,1fr);gap:10px}
+#app.side84 #stage.labActive.stack84 #right6{width:100%}
+
+#app.side84 .grid77{grid-template-columns:1fr;gap:0;background:#303338;border:1px solid #445159;border-radius:12px;padding:0 10px}
+#app.side84 .unit77{grid-template-columns:auto 1fr auto;gap:3px 6px;border:0;border-radius:0;border-bottom:1px solid #445159;padding:6px 0;background:none}
+#app.side84 .unit77:last-child{border:0}
+#app.side84 .unit77 b{font-size:17px;text-align:left}
+#app.side84 .unit77 label{font-size:13px;gap:5px}
+#app.side84 .unit77 strong{height:23px;width:23px;font-size:14px}
+#app.side84 .unit77 .keys77{grid-row:1;grid-column:3;gap:4px}
+#app.side84 .unit77 .keys77 button{padding:0 8px;min-height:31px;min-width:40px}
+#app.side84 .depth77{padding:9px}
+#app.side84 .heading77{gap:6px}
+</style></head>
 <body>
-<div id="app">
+<div id="app"><button id="dockOpen" aria-label="展開控制面板">‹ 控制面板</button>
   <div id="stage">
     <div id="gm-board" hidden>
  <canvas id="gm-gpu" aria-hidden="true"></canvas><canvas id="gm-cv" aria-label="可旋轉的 Grid 與試片模型"></canvas>
@@ -670,6 +746,8 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
   </div>
   <div id="panel">
+ <div id="dockHead"><strong><b>FIB</b>控制面板</strong><button id="dockRight">右側</button><button id="dockDown">下方</button><button id="dockClose" aria-label="收合控制面板">收合 ›</button></div>
+ <div id="dockGrip" role="separator" aria-label="調整面板寬度" title="左右拖曳調整寬度，按兩下復原" tabindex="0" aria-orientation="vertical"></div>
     <div id="bar72">
     <div id="panelTools">
       <button id="view62" title="回到 E-beam 視角，保留加工進度">重設視角</button>
@@ -7885,6 +7963,39 @@ window.gridPage={active:()=>active,reset:resetView,toggle(on){
  }else if(location.hash==="#grid"){
    tab.click();tab.scrollIntoView({block:'nearest',inline:'center'});
  }
+})();
+</script><script>(()=>{
+ const $=k=>document.getElementById(k),app=$('app'),panel=$('panel'),stage=$('stage'),grip=$('dockGrip');
+ const media=matchMedia('(min-width:1000px) and (min-height:560px) and (orientation:landscape)');
+ let right=true,width=0,drag=null,fold=false;
+ function setWidth(v){
+  const max=Math.min(600,Math.floor(app.clientWidth*.42)),min=380;
+  const w=Math.min(max,Math.max(min,Math.round(v)));
+  app.style.setProperty('--sideW',w+'px');
+  for(const [name,value] of Object.entries({min,max,now:w}))grip.setAttribute('aria-value'+name,value)
+ }
+ function layout(){
+  const desk=media.matches,side=desk&&right;
+  app.classList.toggle('desk84',desk);app.classList.toggle('side84',side);
+  fold=false;app.classList.remove('fold84');
+  if(side)panel.classList.remove('closed');
+  $('dockRight').setAttribute('aria-pressed',right);$('dockDown').setAttribute('aria-pressed',!right);
+  setWidth(width||Math.min(484,app.clientWidth*.31))
+ }
+ $('dockRight').onclick=()=>{right=true;layout()};
+ $('dockDown').onclick=()=>{right=false;panel.classList.remove('closed');layout()};
+ $('dockClose').onclick=()=>{fold=true;app.classList.add('fold84');$('dockOpen').focus()};
+ $('dockOpen').onclick=()=>{layout();$('dockClose').focus()};
+ grip.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={x:e.clientX,w:panel.offsetWidth,id:e.pointerId};grip.setPointerCapture(e.pointerId);e.preventDefault()};
+ grip.onpointermove=e=>{if(drag?.id!==e.pointerId)return;setWidth(drag.w+drag.x-e.clientX);width=+grip.getAttribute('aria-valuenow')};
+ grip.onlostpointercapture=grip.onpointerup=grip.onpointercancel=()=>drag=null;
+ grip.ondblclick=()=>{width=0;layout()};
+ grip.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home'].includes(e.key))return;e.preventDefault();width=e.key==='Home'?0:panel.offsetWidth+(e.key==='ArrowLeft'?20:-20);layout();if(width)width=+grip.getAttribute('aria-valuenow')};
+ const fit=()=>stage.classList.toggle("stack84",stage.clientWidth<stage.clientHeight*1.58);
+ new ResizeObserver(fit).observe(stage);fit();
+ media.addEventListener('change',layout);
+ window.addEventListener('resize',()=>setWidth(width||Math.min(484,app.clientWidth*.31)));
+ layout()
 })();
 </script></body>
 </html>
