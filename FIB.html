@@ -8,7 +8,7 @@
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./favicon.ico" type="image/x-icon">
 <title>FIB 雙束 3D 教具 V8.1</title>
-<script defer src="./analytics.js" data-page="fib"></script>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#19212b;color:#edece4;overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
@@ -559,11 +559,47 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
  #body .row{min-height:30px}
 }
 </style>
+<style>
+#app .gm-row [hidden],#gm-slot[hidden],#gm-kind[hidden]{display:none!important}
+#gm-place[hidden]{display:none!important}
+#stage.gm-active > :not(#gm-board){visibility:hidden!important;pointer-events:none!important}
+#gm-board{position:absolute;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 40%,#33434a,#18222b 75%);isolation:isolate}
+#gm-board[hidden]{display:none!important}
+#gm-cv{display:block;position:absolute;width:100%;height:calc(100% - 43px);touch-action:none;cursor:grab}
+#gm-key{position:absolute;left:10px;top:8px;pointer-events:none;color:#d9e3e1;font-size:12px;background:#172228cc;padding:4px 9px;border-radius:7px}
+#gm-key b{color:#9ae0cf}#gm-key strong{color:#ffbe64}
+.gm-row{display:flex;gap:5px;align-items:center}
+#s-post .gm-row{margin:6px 0}
+#app .gm-row button{flex:1;min-width:0;padding:5px 2px;border:1px solid #52646a;border-radius:8px;background:#2c3b44;color:#e6ebe6;font-size:14px;line-height:1.25;min-height:34px;white-space:nowrap}
+#app .gm-row button[aria-pressed=true]{background:#455e5b;color:#e2f6eb;border-color:#9ebead}
+#app #gm-weld{flex:0 0 82px;font-size:13px}
+#gm-range input{flex:1;min-width:40px;accent-color:#a2c5b9}
+#gm-camera{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(96%,520px)}
+#gm-copy{border-left:3px solid #d8b58d;padding:6px 10px;background:#22313a;font-size:14px;line-height:1.55;border-radius:3px 8px 8px 3px}
+#s-post span{font-size:13px;width:36px;color:#b2c7c4}
+@media(max-width:760px),(max-height:540px){#app .gm-row button{min-height:30px;font-size:13px;padding:3px 1px}#gm-copy{font-size:13px}#s-post .gm-row{margin:4px 0}#gm-key{font-size:11px}}
+
+#app #gm-mode button,#app #gm-kind button{display:flex;align-items:center;justify-content:center;gap:6px}
+#app #gm-mode button:last-child{border-style:dashed;color:#efce9f}
+#app #gm-mode button:last-child[aria-pressed=true]{border-style:solid;background:#664e3d}
+#app #gm-reveal{position:absolute;right:8px;top:7px;min-height:30px;padding:3px 10px;font-size:12px;background:#1f3039e6;border:1px solid #64847e;border-radius:15px;color:#b7e7d8;touch-action:manipulation}
+#app #gm-reveal[aria-pressed=true]{background:#9dcabb;color:#162520}
+#gm-reveal[hidden],#gm-range[hidden]{display:none!important}
+#app #gm-slot button{font-weight:600}
+#app #gm-kind button[aria-pressed=true]{border-color:#dbbc9a;background:#544b42}
+#app #gm-camera button{font-size:13px}
+@media(max-width:345px){#app #gm-mode button{gap:2px;font-size:12px}#gm-mode svg{width:14px}}
+</style>
 </head>
 <body>
 <div id="app">
   <div id="stage">
-    <canvas id="cv"></canvas>
+    <div id="gm-board" hidden>
+ <canvas id="gm-cv" aria-label="可旋轉的 Grid 與試片模型"></canvas>
+ <div id="gm-key"></div><button id="gm-reveal" hidden>隱藏試片</button>
+ <div class="gm-row" id="gm-camera"><button>整體</button><button>四柱</button><button>近看</button><button>正面</button><button>側面</button><button>剖面</button></div>
+</div>
+<canvas id="cv"></canvas>
     <div id="hud">
       <div class="t">FIB 雙束 3D 教具 V8.1（示意）</div>
       <div><span class="full75">兩束夾角 52°（固定）｜</span>傾角 <b id="r-tilt">0.0</b>°</div>
@@ -637,7 +673,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
       <button data-t="step">切片步驟</button>
       <button data-t="gis">GIS／沉積</button>
       <button data-t="needle">探針</button>
-      <button data-t="post">Grid／細拋</button>
+      <button data-t="post">Grid</button>
       <button data-t="view">視角</button>
       <button data-t="show">顯示</button>
       <button data-t="help">說明</button>
@@ -721,24 +757,18 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
         <div class="note">「自動示範取片」會跳到取片階段並重設探針。探針裝在<b>腔體</b>上（Omniprobe／EasyLift 這類微操作器），X/Y/Z 是<b>腔體座標</b>（示意單位），不隨載台傾斜或移動；插入後再傾斜或移動載台，探針與樣品的相對位置會改變，太近會警告。長按可連續移動。距離小於 0.12 才能「接觸」。焊接示意為小焊點，顏色隨 GIS 的氣體（預設 C／W GIS，氣體 W）；需先插入 GIS。</div>
       </section>
       <section id="s-post">
-        <div class="desc" id="p-status"></div>
-        <div class="sub">薄片放法（移到 post 之前選）</div>
-        <div class="btns"><button id="b-pxs" class="pri">剖面（cross-section）</button><button id="b-ppv">平面（plan-view，轉 90°）</button></div>
-        <div class="sub">延伸：移到 grid post → 焊上（預設 C／W GIS）→ 切離探針</div>
-        <div class="btns"><button id="b-pgo" class="pri">移到 grid post</button><button id="b-pweld" class="pri">焊到 post</button><button id="b-pfree" class="pri">切離探針</button></div>
-        <div class="sub">手動拋光</div>
-        <div class="btns"><button id="coarse51">粗拋</button><button id="fine51">細拋</button></div>
-        <div class="note">選擇加工方式後，手動設定傾角與 R，再選 A 面或 B 面。切換方式不會自動加工。</div>
-        <div class="btns"><button id="b-p54">傾到 54°</button><button id="b-p50">傾到 50°</button><button id="b-p53">傾到 53.5°</button><button id="b-p52">傾到 52°</button><button id="b-pr180">R 轉 180°</button><button id="b-palign">對準薄片</button></div>
-        <div class="btns"><button id="b-pa" class="pri">拋 A 面（+X）</button><button id="b-pb" class="pri">拋 B 面（−X）</button><button id="b-preset">重設細拋</button><button id="b-pwrong">示範：角度弄反</button></div>
-        <div class="desc" id="p-info"></div>
-        <div class="desc" id="p-msg"></div>
-        <div class="note">grid post 是示意的單根銅柱；厚度、taper（粗 2°、細 1.5°）都是示意值，不是機台參數。拋光一律依「目前傾角、R 下 I-beam 和薄片面的夾角」計算。plan-view 想看到金屬線排列，要先把目標點放在金屬線層（L1，例如 z = −0.08，在「切片大小」頁）。</div>
-      </section>
-      <section id="s-view">
+ <div class="gm-row" id="gm-kind"><button><svg width="36" height="19" viewBox="0 0 36 20" aria-hidden="true"><path fill="#e2a785" d="M1 9H3V2L6 4L9 2V9H13V2H16V9H20V2H23V9H27V2L30 4L33 2V9H35Q32 19 18 19T1 9"/></svg>混合柱</button><button><svg width="36" height="19" viewBox="0 0 36 20" aria-hidden="true"><path fill="#c7d4d9" d="M1 9H4V4a2 2 0 0 1 4 0V9H12V4a2 2 0 0 1 4 0V9H20V4a2 2 0 0 1 4 0V9H28V4a2 2 0 0 1 4 0V9H35Q32 19 18 19T1 9"/></svg>圓頂柱</button></div>
+ <div class="gm-row" id="gm-mode"><button>空載</button><button><svg width="20" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="#93d5c4" d="M2 4H18V16H2Z"/></svg>直立</button><button><svg width="20" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="#93d5c4" d="M1 6H19L10 15Z"/></svg>PV</button><button>比較試片</button></div>
+ <div class="gm-row" id="gm-slot"><span>柱位</span><button>A</button><button>B</button><button>C</button><button>D</button></div>
+ <div class="gm-row" id="gm-place" hidden><span>落點</span><button>峰頂</button><button>凹槽</button><button>兩者</button></div>
+ <div id="gm-copy" aria-live="polite"></div>
+ <div class="gm-row" id="gm-range"><span>縮放</span><input aria-label="載網縮放" type="range" min="45" max="260" value="100" id="gm-scale"><button id="gm-weld">標示焊點</button></div>
+ <div class="note">拖曳旋轉 · 雙指縮放與旋轉 · 尺寸為示意</div>
+</section>
+<section id="s-view">
         <div class="btns">
           <button data-v="reset">全機視角</button><button data-v="front">正面看光束平面</button><button data-v="ebeam">從 E-beam 看</button>
-          <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="post">看 grid post</button><button data-v="postface">看細拋面</button><button data-v="under">看切口剖面（底切）</button>
+          <button data-v="ibeam">從 I-beam 看</button><button data-v="needle">看探針取出</button><button data-v="under">看切口剖面（底切）</button>
         </div>
         <div class="note"><b>旋轉視角</b>　點左側「軸向」選 X、Y 或 Z。選定後選單會自動收起，已選的軸仍會保持鎖定。看左側的箭頭拖曳。軸線直立時左右拖，橫放時上下拖，斜放時可斜拖。若正對軸心，沿畫面中心繞圈轉動，也可從中心左右拖。旋轉軸通過目前的觀察中心，方向與腔體座標軸平行。右上角圓點標示各軸的正方向。視角操作不改變載台 XYZTR。<br>「重設視角」回到 E-beam 並恢復自由模式。「全部重設」會清除加工進度。<br>切換步驟不會改變視角。單指旋轉、雙指縮放與平移（桌機：左鍵旋轉、滾輪縮放、右鍵平移）。</div>
       </section>
@@ -839,13 +869,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
           <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面，最後再轉 180° 回到加工方向。每次比較都從同一個粗拋截面開始。</li>
           <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
         </ul>
-        <p><b>grid post</b></p>
-        <ol>
-          <li>取出後，探針帶著薄片移到 TEM 半圓銅網上的柱子（post）旁邊，貼上後用 GIS 沉積焊住（本教具預設 C／W GIS，一次只能伸一根），再用 I-beam 把探針切開。</li>
-          <li>焊上之後、切離探針之前，載台不能動（任何一軸都會拉斷焊點）。延伸練習也可在 post 上拋光，薄片頂端朝上，跟在樣品上一樣可以傾角拋光。</li>
-          <li>本教具的 post 是通用示意形狀，位置、大小都不是任何實際產品。</li>
-        </ol>
-        <p><b>plan-view 和 cross-section</b></p>
+        <p><b>Grid 貼附</b></p><p>選擇載網與柱位，切換空載、一般直立或 PV 平放。一般與 PV 試片都用左右兩個焊點固定。在整體或四柱視角點柱子即可放大。可暫時隱藏試片，看接合處下方的輪廓。空載時剖面穿過柱心，貼附時穿過焊點。此頁獨立示範，不會改動切片進度。</p><p><b>plan-view 和 cross-section</b></p>
         <ol>
           <li><b>剖面（cross-section）</b>：薄片垂直樣品面切下，TEM 看到的是「一層層的堆疊」：金屬線被切成一個個小方塊，看得到各層厚度與介面。</li>
           <li><b>平面（plan-view）</b>：取一塊後轉 90°（焊到 post 時改變方向，或用探針旋轉），從原本的底部往上薄化，只留下目標那一層。TEM 從正上方看，看到的是「線路的排列」：金屬線一條條平行、線寬與間距。</li>
@@ -5574,7 +5598,7 @@ function kn() {
   ne.lam.s.visible = ne.lam.s.visible && g.step >= 2, ne.smp.s.visible = o && n.sample && !c, ne.ndl.s.visible = o && jn.visible, ne.gis.s.visible = o && !r && !c, ne.gis2.s.visible = o && !r && !c, ne.gas.set(Ks() + " 前驅氣體（示意）"), ne.gas.s.visible = o && di.visible && !r;
   for (let l in hi) hi[l].s.visible = o && n.cutmark && e && g.step >= 3 && Bm[l];
   for (let l of [ne.nrm, ne.axis, ne.th]) l.s.visible = o && n.guides && !e;
-  if (fs.post.s.visible = o && n.stage && !r, fs.a.s.visible = fs.b.s.visible = o && ki.visible && !r, ne.sep.s.visible = o && us.visible && !c, oa.visible = !!zn && Math.abs(zn.h) > 0.05, ne.aoi.s.visible = o && zn && Math.abs(zn.h) > 0.05, r) {
+  if (fs.a.s.visible = fs.b.s.visible = o && ki.visible && !r, ne.sep.s.visible = o && us.visible && !c, oa.visible = !!zn && Math.abs(zn.h) > 0.05, ne.aoi.s.visible = o && zn && Math.abs(zn.h) > 0.05, r) {
     us.visible = false, oa.visible = false, ol.visible = false, Kr.visible = false, js.visible = false;
     for (let l of ["e", "i", "coin", "en", "in", "stg", "smp", "film", "sub", "nrm", "axis", "th", "sep", "aoi"]) ne[l].s.visible = false;
   }
@@ -6373,10 +6397,6 @@ function pl(n) {
 }
 var Cn = new se();
 nr.add(Cn);
-var Qm = new Je({ color: 13208139, metalness: 0.55, roughness: 0.4 });
-Cn.add(new Ft(new un(os.th, os.w, os.top + 1.5).translate(0, -os.w / 2, (os.top - 1.5) / 2), Qm));
-Cn.add(new Ft(new Ze(0.55, 0.55, 0.03, 32, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, -0.55, -1.5), Qm));
-Cn.add(new Ft(new un(0.5, 1.2, 0.7).translate(0, -0.6, -1.85), new Je({ color: 9147813, metalness: 0.5, roughness: 0.5 })));
 var ki = new Ft(new pe(), new Io({ vertexColors: true, side: gn }));
 ki.visible = false;
 Cn.add(ki);
@@ -6387,8 +6407,8 @@ var er = new Ft(new Ni(me.TARGET_R * 1.2, 16, 12), new Ye({ color: 16726843, dep
 er.renderOrder = 6;
 er.visible = false;
 Cn.add(er);
-var fs = { post: oe("grid post（示意）", { color: "#f3c99a", border: "#c98a4b", parent: Cn, pos: [0, -0.3, -0.9], center: [1, 0.5] }), a: oe("A 面", { color: "#ffffff", border: "#60a5fa", parent: Cn, pos: [0.3, 1, -0.2], center: [0, 0.5] }), b: oe("B 面", { color: "#ffffff", border: "#f472b6", parent: Cn, pos: [-0.3, 1, -0.2], center: [1, 0.5] }) };
-fs.post.prio = 2;
+var fs = { a: oe("A 面", { color: "#ffffff", border: "#60a5fa", parent: Cn, pos: [0.3, 1, -0.2], center: [0, 0.5] }), b: oe("B 面", { color: "#ffffff", border: "#f472b6", parent: Cn, pos: [-0.3, 1, -0.2], center: [1, 0.5] }) };
+
 fs.a.prio = 6;
 fs.b.prio = 6;
 function tE() {
@@ -6583,42 +6603,7 @@ function oE(n) {
   let r = g.post.prof, a = r.ds[Math.min(r.ds.length - 1, Math.round(n / 180 % 1 * r.ds.length * 0.7))], o = r.ds.indexOf(a), c = (t.face > 0 ? r.fp[o] : r.fm[o]) - r.ut, l = Qr() ? 0.08 - a : -a, h = jr([c, Z.L * (0.2 + 0.6 * (n / 400 % 1)), l]);
   g.vis.ibeam && (aa.visible = true, nl(aa, fa(h), td), Vs.visible = false), e >= 1 && (g.post.prof = t.to, _i = null, to(), Pn(), bl(), kn()), Ce();
 }
-function Pn() {
-  let n = g.post, t = D("p-status");
-  if (!t) return;
-  let e = g.ndl, i = { none: e.phase === "lifted" ? "薄片在探針上（已提起）" : "尚未取出", atpost: "已貼到 post", welded: "已焊到 post（探針還連著）", free: "在 grid post 上（探針已切離）" };
-  t.innerHTML = "<div>模式：<b>" + (Qr() ? "平面 plan-view" : "剖面 cross-section") + "</b>｜狀態：<b>" + i[n.phase] + "</b></div>";
-  for (let [l, h] of [["b-pxs", "xs"], ["b-ppv", "pv"]]) {
-    let u = D(l);
-    u.classList.toggle("pri", n.mode === h), u.disabled = n.phase !== "none";
-  }
-  D("b-pgo").disabled = n.phase !== "none" || e.phase !== "lifted" || !!xe?.done46 || !!gi.length, D("b-pweld").disabled = n.phase !== "atpost" || !!Rn, D("b-pfree").disabled = n.phase !== "welded" || !!Um?.strain;
-  let s = n.phase === "free"&&!gi.length;
-  for(const [id,step] of [["coarse51",7],["fine51",8]]){
-   D(id).disabled=!s||!!_i||!!Ws;D(id).classList.toggle("pri",s&&(g.step===8?8:7)===step)
-  }
-  for (let l of ["b-pa", "b-pb", "b-preset", "b-palign", "b-p54", "b-p50", "b-p53", "b-p52", "b-pr180", "b-pwrong"]) D(l).disabled = !s || !!_i || Ws;
-  let r = ng(), a = ei(g.rot), o = (l, h) => {
-    let u = zs(l, h, a);
-    return u == null ? "（目前 R 下沒有）" : St(u, 1) + "°";
-  }, c = "";
-  if (s || n.phase !== "none") {
-    let l = g.step === 8, h = l ? pn.FINE : pn.COARSE;
-    c += "<div>目前傾角 <b>" + St(g.tilt, 1) + "°</b>、R（相對加工時）<b>" + St(a, 0) + "°</b>：I-beam 和薄片面夾 <b>" + St(r.alpha, 1) + "°</b>（截面上斜 " + St(r.gx, 1) + "°）</div>", c += '<div class="note">' + (l ? "手動細拋（taper 約 1.5°，示意）" : "手動粗拋（taper 約 2°，示意）") + "：要讓壁垂直，A 面需 " + o(1, h) + "、B 面需 " + o(-1, h) + "（照目前 R）。</div>";
-  }
-  if (n.prof) {
-    let l = Gr(n.prof);
-    if (c += '<div class="' + (l.code === "ok" ? "okc" : l.bad ? "bad" : "warnc") + '">' + l.msg + "</div>", c += "<div>厚度（示意）：上 <b>" + St(l.thTop, 3) + "</b>｜目標處 <b>" + St(l.thTgt, 3) + "</b>｜下 <b>" + St(l.thBot, 3) + "</b>｜目標厚 " + St(Z.T, 3) + "</div>", Qr()) {
-      let h = Bu(n.prof);
-      c += '<div class="note">目標處薄塊含：' + h.layers.map((u) => ym[u]).join("、") + "（原深度 " + St(-h.z1, 2) + "–" + St(-h.z0, 2) + "）" + (h.layers.length === 1 ? "：只看到一層，正對 TEM。" : "：會混到不同層。") + "</div>";
-    }
-    n.prof.passes.length && (c += '<div class="note">紀錄：' + n.prof.passes.map((h) => (h.auto?"預設":"")+(h.step === 8 ? "細" : "粗") + (h.face > 0 ? "A" : "B") + "@" + St(h.tilt, 1) + "°/R" + St(h.rot, 0)).join("，") + "</div>"), le("b-polish", l.bad && g.step >= 7 && !(Ws && ["onesided","wedge","uneven"].includes(l.code))), D("b-polish").textContent = { broken: "細拋結果：打穿", outside:"目標在薄化窗外", uneven:"目標偏心或厚度異常", lost: "薄片未保留目標", part: "目標只保留一部分", wedge: "細拋結果：楔形薄片", onesided: "細拋結果：只薄了一側" }[l.code] || "", le("b-polishok", l.code === "ok" && g.step===8 && !_i && ml(8).size===2);
-    le("b-target",false);
-    if (g.step>=7) le("b-fate",false);
-    if(l.code==="lost" || l.code==="outside") c+='<div class="warnc">厚度只代表薄片模型，不能視為目標的實際厚度。</div>';
-  } else le("b-polish", false), le("b-polishok", false);
-  D("p-info").innerHTML = c, D("p-msg").innerHTML = Ju, Zm(), Cl();
-}
+function Pn(){Zm();Cl()}
 var cancel46=false;
 function note46(t){let a=D("msg46");a.textContent=t;a.hidden=!t;}
 function stop46(){
@@ -6905,29 +6890,6 @@ D("b-g0").onclick = () => ti(0);
 D("b-dep0").onclick = Sl;
 D("b-depdemo").onclick = fd;
 D("b-weld").onclick = () => la(false);
-D("b-pxs").onclick = () => {
-  g.post.phase === "none" && (g.post.mode = "xs", Pn());
-};
-D("b-ppv").onclick = () => {
-  g.post.phase === "none" && (g.post.mode = "pv", Pn());
-};
-D("b-pgo").onclick = () => {
-  Tl(false);
-};
-D("b-pweld").onclick = () => wl(false);
-D("b-pfree").onclick = () => {Al(false);be();kn()};
-D("coarse51").onclick=()=>Ae(7,true);
-D("fine51").onclick=()=>Ae(8,true);
-D("b-pa").onclick = () => Hi(1, false);
-D("b-pb").onclick = () => Hi(-1, false);
-D("b-preset").onclick = md;
-D("b-palign").onclick = () => Zr(false);
-D("b-p54").onclick = () => ti(54);
-D("b-p50").onclick = () => ti(50);
-D("b-p53").onclick = () => ti(53.5);
-D("b-p52").onclick = () => ti(_e);
-D("b-pr180").onclick = () => ys(g.rot + 180);
-D("b-pwrong").onclick = () => og(false);
 D("stop46").onclick=stop46;
 const xray793=D("quickXray"),check793=document.querySelector('#toggles input[data-k="xray"]');
 function setXray793(on){
@@ -6945,13 +6907,13 @@ xray793.onclick=e=>{
  touched793=false;
  if(!handled)setXray793(!g.vis.xray);
 };
-D("view62").onclick=()=>{vi("ebeam");mode72("free")};
+D("view62").onclick=()=>{if(window.gridPage?.active())return window.gridPage.reset();vi("ebeam");mode72("free")};
 D("all62").onclick=()=>{
   if("scrollRestoration" in history)history.scrollRestoration="manual";
   location.reload();
 };
 document.addEventListener("click",e=>{
- let b=e.target.closest("button");if(!b)return;
+ let b=e.target.closest("button");if(!b||b.closest("#s-post,#gm-board"))return;
  if(b.id==="b-pause"||b.id==="quickXray"||b.closest("#bar72")||b.closest("#dock73")||b.id==="stop46"||b.dataset.t || b.dataset.v || b.closest("#s-show"))return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.preventDefault();e.stopImmediatePropagation();return;
@@ -6959,7 +6921,7 @@ document.addEventListener("click",e=>{
  if((b.id==="b-flowdemo"||b.id==="b-flowstep") && !ig()){note46("請先暫停播放或等候目前動作結束。");e.stopImmediatePropagation();}
 },true);
 document.addEventListener("input",e=>{
- if(e.target.type!=="range")return;
+ if(e.target.type!=="range"||e.target.id==="gm-scale")return;
  if(Ws || Rn || _i || Xe || De || gi.length || xe?.done46){
     e.stopImmediatePropagation();
     const val={sx:g.stageOff[0],sy:g.stageOff[1],prog:g.prog,tilt:g.tilt,rot:g.rot,wd:g.wd,"n-az":g.ndl.az,"n-el":g.ndl.el,"t-x":g.target.x,"t-y":g.target.y,"t-z":g.target.z};
@@ -7098,7 +7060,7 @@ document.querySelectorAll("[data-v]").forEach(btn=>{
  };
 });
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
-  if(n.dataset.t==="post")Pn();if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
+  window.gridPage?.toggle(n.dataset.t==="post");if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
 });
 {
  const panel=D("panel"),bar=D("handle"),wide=matchMedia("(min-width:900px)");
@@ -7310,5 +7272,371 @@ detail75(false);window.__fib.ready = true;
   cue();
 })();
 </script>
-</body>
+<script>
+(()=>{
+const $=id=>document.getElementById('gm-'+id),cv=$('cv'),ctx=cv.getContext('2d'),zoom=$('scale'),pi=Math.PI;
+let silver=false,mode=1,slot=1,view=2,faces=[],W,H,img,depth,scale,ca,sa,cb,sb,a,b,roll,ox,oy,oz,highlight=true,anchor;
+const pos=[-18,-6,6,18],metal=[[89,180,164],[162,227,207],[60,120,131],[255,176,66],[241,218,160],[82,111,131]];
+function quad(A,B,C,D,m=0){faces.push([A,B,C,m],[A,C,D,m])}
+function post(x,w,M,cut){
+ let r=w/2,d=silver?3.3:2.1,h=10,f=silver?.56:.54,k=(silver?.31:.16)*w,arc=silver?3.8:4.05;
+ function top(t){if(silver)return h-3.9*(1-Math.sqrt(Math.max(0,1-t*t)));return h-(M?1.8*Math.pow(Math.cos(t*pi/2),2):0)-.45*(1-M*.65)*Math.pow(t,12)}
+ function row(t){
+ let X=x+t*r,Y=top(t),X2=x+t*(r-k),Y2=silver?5.65-2.35*(1-Math.sqrt(Math.max(0,1-t*t))):Y-1.48;
+ let back=[[X,0,-d],[X,Y-arc,-d]];
+ for(let i=1;i<=20;i++){let u=i*pi/40;back.push([X,Y-arc+arc*Math.sin(u),-d*((silver?.76:1)*Math.cos(u)+(silver?.24:0))])}
+ if(silver)back.push([X,Y,0]);return {back,outer:[X,Y,0],inner:[X2,Y2,0],lip:[X2,Y2,f],foot:[X2,0,f],root:[X2,0,0],base:[X,0,0]}
+ }
+ let prev;
+ for(let i=cut?0:-20;i<=20;i++){
+ let o=row(i/20),{back,outer,inner,lip,foot,root,base}=o;
+ if(prev){
+ for(let j=1;j<back.length;j++)quad(prev.back[j-1],back[j-1],back[j],prev.back[j],1);
+ quad(prev.outer,outer,inner,prev.inner);quad(prev.inner,inner,lip,prev.lip,2);
+ quad(prev.lip,lip,foot,prev.foot,3);
+ quad(prev.back[0],back[0],base,prev.base,1);quad(prev.root,root,foot,prev.foot,1)
+ }
+ if(i===-20||i===20||cut&&i===0){
+ let cap=cut&&i===0;
+ for(let j=1;j<back.length;j++)faces.push([base,back[j-1],back[j],cap?4:1]);
+ if(!cap)quad(base,outer,inner,root);
+ quad(root,inner,lip,foot,cap?5:2)
+ }
+ prev=o
+ }
+}
+function body(){
+ function wall(x,y,u,v){quad([x,y,0],[u,v,0],[u,v,silver?-3.3:-2.1],[x,y,silver?-3.3:-2.1],1)}
+ function slab(l,r,L,R,y,Y){
+ for(let z of [0,silver?-3.3:-2.1])quad([l,y,z],[r,y,z],[R,Y,z],[L,Y,z]);
+ wall(l,y,L,Y);wall(r,y,R,Y)
+ }
+ let edge=y=>Math.sqrt(72**2-(y-6)**2),hole=y=>Math.sqrt(Math.max(0,13**2-(y+26)**2));
+ for(let i=0;i<208;i++){let y=-i/4,Y=y-.25,l=edge(y),L=edge(Y);
+ if(silver){
+ function intervals(v){
+ let t=Math.abs(v+7)/2.5,g=2.35*(1-t),r=Math.sqrt(Math.max(0,1-t*t))*2.2;
+ if(y<=-4.5&&Y>=-9.5)return [[-18-g,-18+g],[-8,-8+4*(1-t)],[8-4*(1-t),8],[18-r,18+r]];
+ if(y<=-16&&Y>=-36){
+ let l=-33+(v+16)*.72;
+ if(y>-27)return [[l-1.6,l+.6],[-31,-28.5]];
+ if(y>-30)return [[-43,-25]];
+ return [[-31,-28.5]]
+ }
+ return []
+ }
+ let Ls=intervals(y),Rs=intervals(Y),p=-l,q=-L;
+ for(let j=0;j<Ls.length;j++){slab(p,Ls[j][0],q,Rs[j][0],y,Y);p=Ls[j][1];q=Rs[j][1]}
+ slab(p,l,q,L,y,Y);
+ }else if(y<=-13&&Y>=-39){slab(-l,-32-hole(y),-L,-32-hole(Y),y,Y);slab(-32+hole(y),l,-32+hole(Y),L,y,Y)}
+ else slab(-l,l,-L,L,y,Y)}
+ wall(-edge(-52),-52,edge(-52),-52);wall(-47,0,47,0);
+ for(let s of [-1,1]){slab(s*47,s*edge(0),s*47,s*70,0,15);slab(s*47,s*70,s*70,s*70,15,20);wall(s*47,15,s*70,20)}
+}
+function block(x0,x1,y0,y1,z0,z1,m){
+ if(view===5&&x0<plane&&x1>plane)x0=plane;if(x0>=x1)return;
+ let p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+ for(let [i,j,k,l] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,3,7,4],[1,2,6,5]])quad(p[i],p[j],p[k],p[l],m)
+}
+let placement=0,anchors=[],plane;
+const grooved=()=>!silver&&(slot===0||slot===3);
+function shape(){
+ let r=silver?2.55:grooved()?2.75:1.45;
+ function height(u){
+ let v=Math.min(1,Math.abs(u/r)),i=Math.min(19,Math.floor(v*20));
+ const y=t=>silver?10-3.9*(1-Math.sqrt(Math.max(0,1-t*t))):10-(grooved()?1.8*Math.cos(t*pi/2)**2:0)-.45*(grooved()?.35:1)*t**12;
+ return y(i/20)+(v*20-i)*(y((i+1)/20)-y(i/20))
+ }
+ return {r,height}
+}
+
+const width=1,thick=.20,tall=.74,span=.64,drop=.30;
+function plain(x,base){
+ const mid=0,w=width,h=tall-.052;
+ const put=(l,r,y,Y,z,Z,m)=>block(x+mid+l,x+mid+r,base+y,base+Y,z,Z,m);
+ put(-w/2,w/2,0,h,-thick,-.008,6);
+ put(-w/2,w/2,h,h+.052,-thick,0,11);
+ for(let i=0;i<2;i++){
+ let y=h*(.37+i*.31);
+ put(-w/2,w/2,y,y+.04,-.008,0,7);
+ for(let j=-1;j<=1;j++)put(w*(j*.305-.081),w*(j*.305+.081),y+.04,y+.14,0,.008,8)
+ }
+
+}
+function wedge(x,top){
+ const left=top-.05,right=left+span;
+ let poly=[[left,.05],[right,.05],[(right+left)/2,.05-drop]];
+ function point(side,i){return [view===5&&side<0&&plane>x-width/2&&plane<x+width/2?plane:x+side*width/2,...poly[i]]}
+ for(let side of [-1,1])faces.push([point(side,0),point(side,1),point(side,2),6]);
+ for(let i=0;i<3;i++){let j=(i+1)%3;quad(point(-1,i),point(1,i),point(1,j),point(-1,j),i===0?7:6)}
+ for(let i=-1;i<=1;i++)block(x+i*.28-.055,x+i*.28+.055,left+.04,right-.04,.05,.055,8)
+}
+function mount(){
+ const x=pos[slot],{height}=shape();
+ function weld(u,y,z,rx,ry,rz){
+ anchors.push([x+u,y,z]);
+ for(let j=0;j<10;j++)for(let k=0;k<16;k++){
+ function at(j,k){let t=pi*j/10,p=pi*k/8;return [x+u+rx*Math.sin(t)*Math.cos(p),y+ry*Math.cos(t),z+rz*Math.sin(t)*Math.sin(p)]}
+ quad(at(j,k),at(j+1,k),at(j+1,k+1),at(j,k+1),9)
+ }
+ }
+ function upright(mid){
+ const w=width,gap=mid< -2?.205:grooved()?.445:w*.395,base=grooved()&&mid===0?height(w/2)+.008:Math.max(height(mid-gap),height(mid+gap),height(mid));
+ plain(x+mid,base);
+ for(const u of [mid-gap,mid+gap]){
+ let Y=height(u);weld(u,(base+Y)/2,-.042,.105,.105+(base-Y)/2,.144)
+ }
+ }
+ if(mode===1){
+ if(!grooved())upright(silver?0:-.34);
+ else{if(placement!==1)upright(-2.45);if(placement!==0)upright(0)}
+ }else{
+ function pv(mid){
+ const valley=grooved()&&mid===0;
+ const y=valley?height(width/2)+.008:height(mid);
+ wedge(x+mid,y);
+ const gap=valley?.445:grooved()?.215:width*.395;
+ for(const u of [mid-gap,mid+gap]){
+   const edge=height(u);
+   weld(u,(edge+y)/2,.012,.085,.088+Math.abs(edge-y)/2,.083);
+ } 
+ }
+ if(!grooved())pv(0);
+ else{if(placement!==1)pv(-2.45);if(placement!==0)pv(0)}
+ }
+}
+// Intersect the mesh with the plane through a joint and cap each closed contour.
+function section(){
+ let all=faces;faces=[];
+ for(let [A,B,C,m] of all){
+ let p=[A,B,C],out=[],line=[];
+ for(let i=0;i<3;i++){
+ let a=p[i],b=p[(i+1)%3];
+ if(a[0]>=plane)out.push(a);
+ if((a[0]>=plane)!==(b[0]>=plane)){
+ let k=(plane-a[0])/(b[0]-a[0]),q=[plane,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];line.push(q);out.push(q)
+ }
+ }
+ for(let j=2;j<out.length;j++)faces.push([out[0],out[j-1],out[j],m])
+ if(line.length===2){
+ const [a,b]=line;
+ let base=m<4?[plane,0,0]:m===9?[plane,...anchors.reduce((best,p)=>Math.abs(plane-p[0])<Math.abs(plane-best[0])?p:best).slice(1)]:null;
+ if(base)faces.push([base,a,b,m<4?(a[2]+b[2]>0?5:4):9])
+ }
+ }
+}
+let samples=[];
+function build(){
+ if(mode===3){
+ faces=[];plain(0,-tall/2);samples=[faces];faces=[];wedge(0,.05-span/2);samples.push(faces);return
+ }
+ faces=[];
+ if(view<=1)body();
+ pos.forEach((x,i)=>{if(view>=2&&i!==slot)return;let M=!silver&&(i===0||i===3);post(x,silver?5.1:M?5.5:2.9,+M,false)});
+ let save=faces.length;anchors=[];
+ if(mode&&view===5){mount();plane=anchors.at(-1)[0]+.00001;faces=faces.slice(0,save);anchors=[]}
+ if(mode)mount();
+ if(view===5){
+ plane=(mode?anchors[anchors.length-1][0]:pos[slot])+.00001;
+ section()
+ }
+}
+function project([x,y,z]){
+ x-=ox;y-=oy;z-=oz;
+ if(mode===2)[y,z]=[z,-y];
+ let u=ca*x+sa*z,v=ca*z-sa*x,t=cb*y-sb*v,c=Math.cos(roll),s=Math.sin(roll);
+ return [W/2+scale*(u*c-t*s),H/2-scale*(t*c+u*s),sb*y+cb*v]
+}
+const colors=[[186,121,84],[170,103,72],[215,145,92],[231,166,112],[147,195,185],[255,198,126]];
+const steel=[[163,174,178],[133,147,155],[214,221,220],[221,229,228],colors[4],colors[5]];
+function triangle(A,B,C,m){
+ let [x,y,z]=A,u=B[0]-x,v=B[1]-y,w=B[2]-z,l=C[0]-x,n=C[1]-y,q=C[2]-z;
+ let det=u*n-v*l;if(Math.abs(det)<.0001)return;
+ let nx=(v*q-w*n)/scale,ny=(w*l-u*q)/scale,nz=det/scale**2;
+ let light=(-.44*nx-.68*ny+.61*nz)*Math.sign(det)/Math.hypot(nx,ny,nz);
+ let bright=m>=4&&m<6?1:m>=6?.83+.28*light:.69+.50*light,shine=m>=4?0:56*Math.max(0,light)**10;
+ let [R,G,Bb]=(m>=6?metal[m-6]:(silver?steel:colors)[m===4?0:m===5?3:m]).map(t=>t*bright+shine);
+ let start=Math.max(0,Math.ceil(Math.min(y,y+v,y+n))),end=Math.min(H-1,Math.floor(Math.max(y,y+v,y+n))),left=Math.max(0,Math.ceil(Math.min(x,x+u,x+l))),right=Math.min(W-1,Math.floor(Math.max(x,x+u,x+l)));
+ let data=img.data;
+ for(let j=start;j<=end;j++)for(let i=left;i<=right;i++){
+ let s=((i-x)*n-(j-y)*l)/det,t=((j-y)*u-(i-x)*v)/det;
+ if(s<-.00001||t<-.00001||s+t>1.00001)continue;
+ let Z=z+s*w+t*q,id=j*W+i;if(Z<=depth[id])continue;depth[id]=Z;
+ let off=id*4;data[off]=R;data[off+1]=G;data[off+2]=Bb;data[off+3]=255
+ }
+}
+function compare(ratio){
+ const all=view===0,cols=all?3:1,cw=W/cols,ch=(H-30*ratio)/2;
+ scale=Math.min(cw/1.55,ch/1.39)*(all?1:zoom.value/100);
+ let labels=[];
+ for(let j=0;j<2;j++)for(let i=0;i<cols;i++){
+  let az=all?[.54,0,pi/2][i]:a,el=all?[.35,pi/2,0][i]:b;
+  ca=Math.cos(az);sa=Math.sin(az);cb=Math.cos(el);sb=Math.sin(el);
+  let X=cw*(i+.5),Y=30*ratio+ch*(j+.48);
+  function pt([x,y,z]){
+    if(j){[y,z]=[z+.10,-y]}else z+=.1;
+    let u=ca*x+sa*z,v=ca*z-sa*x,t=cb*y-sb*v,c=Math.cos(roll),s=Math.sin(roll);
+    return [X+scale*(u*c-t*s),Y-scale*(t*c+u*s),sb*y+cb*v]
+  }
+  for(let [A,B,C,m] of samples[j])triangle(pt(A),pt(B),pt(C),m);
+  labels.push([X/ratio,(30*ratio+ch*(j+1))/ratio-6,(j?'PV':'一般')+(all?' · '+['斜視','俯視','側視'][i]:'')]);
+ }
+ ctx.putImageData(img,0,0);ctx.save();ctx.scale(ratio,ratio);ctx.fillStyle='#e3eae8';ctx.font='13px sans-serif';ctx.textAlign='center';
+ for(let [x,y,label] of labels)ctx.fillText(label,x,y);
+ ctx.restore()
+}
+let active=false,raf=0,hiddenSample=false,custom=false,previous=null,tap=null,targets=[];
+function reveal(){
+ $('reveal').hidden=mode===0||mode===3;
+ $('reveal').setAttribute('aria-pressed',hiddenSample);
+ $('reveal').textContent=hiddenSample?'顯示試片':'隱藏試片';
+ $('weld').disabled=!mode||hiddenSample;
+ $('weld').setAttribute('aria-pressed',!!mode&&highlight&&!hiddenSample)
+}
+$('reveal').onclick=()=>{hiddenSample=!hiddenSample;reveal();schedule()};
+
+function draw(){
+ if(!active||!cv.clientWidth||!cv.clientHeight)return;
+ let ratio=Math.min(1.65,devicePixelRatio,Math.sqrt(1550000/(cv.clientWidth*cv.clientHeight)));
+ let w=Math.round(cv.clientWidth*ratio),h=Math.round(cv.clientHeight*ratio);
+ if(w!==W||h!==H){W=cv.width=w;H=cv.height=h;img=ctx.createImageData(W,H);depth=new Float32Array(W*H)}else img.data.fill(0);
+ targets=[];depth.fill(-Infinity);if(mode===3)return compare(ratio);
+ ca=Math.cos(a);sa=Math.sin(a);cb=Math.cos(b);sb=Math.sin(b);
+ ox=view<2?0:pos[slot];oy=view===0?-16:mode?(view===2?(mode===2?9.75:9.05):5.75):5;oz=silver?-1.32:-.77;
+ scale=Math.min(W/(view===0?162:view===1?50:view===2?8:mode===2?14:10),H/(view===0?99:view===1?26:mode?(view===2?7.5:14):14))*zoom.value/100;
+ if(view===2&&mode===1&&anchors.length===2){
+ ox=(anchors[0][0]+anchors[1][0])/2;oy=anchors[0][1]-.19;oz=-.17;
+ scale=Math.min(W/4.35,H/3.75)*zoom.value/100
+ }
+ if(view===2&&mode===2){ox=(anchors[0][0]+anchors[1][0])/2;oy=(anchors[0][1]+anchors[1][1])/2-.28;oz=-.22;scale=Math.min(W/3.15,H/2.95)*zoom.value/100}
+ if(view===2&&mode===2&&anchors.length===4){ox=pos[slot]-1.1;oy=9.1;oz=-.32;scale=Math.min(W/5.75,H/5)*zoom.value/100}
+ if(view===5&&mode===2){ox=plane;oy=anchors.at(-1)[1]-.45;oz=-.25;scale=Math.min(W/3.25,H/2.9)*zoom.value/100}
+ for(let [A,B,C,m] of faces){
+ if(hiddenSample&&m>=6)continue;
+ if(view===5&&a===pi/2&&b===0&&m<4)continue;
+ triangle(project(A),project(B),project(C),m)
+ }
+ ctx.putImageData(img,0,0);
+ if(view===1&&Math.abs(a)<.6&&Math.abs(roll)<.3){
+ ctx.save();ctx.scale(ratio,ratio);ctx.textAlign='center';ctx.font='bold 13px sans-serif';
+ pos.forEach((x,i)=>{let [u,v]=project([x,-1.8,0]);ctx.fillStyle=i===slot?'#ffce91':'#f0f5f5';ctx.fillText(silver?'◇▶◀○'[i]:'ABCD'[i],u/ratio,v/ratio+4)});ctx.restore()
+ }
+ if(view<=1){
+ for(let i=0;i<4;i++)for(let j=-2;j<=11;j+=.5){
+ let [x,y]=project([pos[i],j,0]);targets.push({x:x/ratio,y:y/ratio,i})
+ }
+}
+ if(mode&&highlight&&!hiddenSample){
+ let seen=[];
+ for(let anchor of anchors){
+ if(view===5&&anchor!==anchors.at(-1))continue;
+ let [X,Y]=project(anchor);if(seen.some(([x,y])=>Math.hypot(X-x,Y-y)<14*ratio))continue;seen.push([X,Y]);ctx.save();ctx.scale(ratio,ratio);X/=ratio;Y/=ratio;
+ let r=view===0?6:view===1?7:8;
+ ctx.beginPath();ctx.arc(X,Y,r,0,pi*2);ctx.lineWidth=4;ctx.strokeStyle='#222b33aa';ctx.stroke();ctx.lineWidth=1.8;ctx.strokeStyle='#ffca79';ctx.stroke();
+ ctx.restore()
+ }
+
+ }
+}
+function schedule(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
+function buttons(id){return [...$(id).querySelectorAll('button')]}
+function mark(id,n){buttons(id).forEach((el,i)=>el.setAttribute('aria-pressed',i===n))}
+function update(reset=true){
+ const cmp=mode===3;
+ if(reset)custom=false;
+ reveal();$('range').hidden=cmp&&view===0;
+
+ for(const id of ['slot','kind','weld'])$(id).hidden=cmp;
+ buttons('camera').forEach((el,i)=>{el.hidden=cmp&&i>3;el.textContent=(cmp?['三視圖','斜視','俯視','側視']:['整體','四柱','近看','正面','側面','剖面'])[i]||''});
+ zoom.disabled=cmp&&view===0;
+ if(cmp){
+ if(reset){a=[0,.54,0,pi/2][view];b=[0,.35,pi/2,0][view];roll=0;zoom.value=100}
+ $('place').hidden=true;mark('mode',3);mark('camera',custom?-1:view);
+ $('key').textContent='試片比較　·　同倍率示意';
+ $('copy').textContent='上排是一般試片，下排是 PV。選斜視、俯視或側視，可同步旋轉兩片。';
+ build();schedule();return
+ }
+ if(reset){
+ a=[.22,.26,.63,0,pi/2,pi/2][view];b=[.16,.19,.29,0,0,0][view];
+ if(mode===2){b=[.83,.87,.62,pi/2,0,0][view];if(view===2){a=.56;b=.76}}
+ roll=0;zoom.value=100
+ }
+ const name=silver?'◇▶◀○'[slot]:'ABCD'[slot];
+ buttons('slot').forEach((el,i)=>{el.textContent=silver?'◇▶◀○'[i]:'ABCD'[i];el.setAttribute('aria-label','柱位 '+(i+1))});
+ $('place').hidden=!grooved()||mode===0;mark('place',placement);mark('kind',+silver);mark('slot',slot);mark('mode',mode);mark('camera',custom?-1:view);
+
+ $('key').innerHTML=name+' 柱　'+(mode?'<b>試片</b>　<strong>焊點</strong>':view===5?'柱身 ／ 前凸台':'空載')+(view===5?(mode?'　焊點剖面':'　中央剖面'):'');
+ $('copy').textContent=mode===0?'選擇柱位，轉到側面看弧背與正面凸台。':mode===2?'Grid 躺平，PV 試片寬面朝上，接合邊左右各焊一腳。':grooved()?['試片立在左側峰頂，底部兩點固定。','試片置於凹槽，底邊兩端分別接在兩側斜面。','峰頂、凹槽各示範一片。每片底部左右各有一個焊點。'][placement]:'試片立在柱頂前緣，底部左右各有一個焊點。';
+ if(mode===2&&grooved())$('copy').textContent=['PV 試片固定在峰頂，接合邊左右各焊一腳。','PV 試片置於 M 字凹槽，左右兩腳各焊在一側斜面。','峰頂與凹槽各放一片 PV 試片，每片都有兩個焊點。'][placement];
+ if(view<2)$('copy').textContent='點畫面上的柱子或下方柱位，直接放大看接合位置。';
+ if(view===5&&mode)$('copy').textContent+=grooved()&&placement===2?' 剖面穿過凹槽右焊點。':' 剖面穿過右焊點。';
+ buttons('camera')[3].textContent=mode===2?'俯視':'正面';
+ build();schedule()
+}
+function focusSlot(i){slot=i;view=2;hiddenSample=false;update()}
+function pick(e){
+ let box=cv.getBoundingClientRect(),best=Infinity,hit=-1;
+ for(let t of targets){let d=Math.hypot(e.clientX-box.left-t.x,e.clientY-box.top-t.y);if(d<best){hit=t.i;best=d}}
+ if(best<23)focusSlot(hit)
+}
+for(const id of ['kind','mode','slot','camera','place'])buttons(id).forEach((el,i)=>el.onclick=()=>{
+ if(id==='mode'){
+ if(i===mode)return;
+ hiddenSample=false;
+ if(i===3){previous={mode,view,a,b,roll,z:zoom.value,custom};mode=3;view=0;update();return}
+ if(mode===3&&previous){
+  view=previous.view;
+  if(i===previous.mode){mode=i;({a,b,roll,custom}=previous);zoom.value=previous.z;update(false);return}
+ }
+ mode=i;update();return
+ }
+ if(id==='slot'&&view<=1)return focusSlot(i);
+ if(id==='slot')slot=i;
+ if(id==='place')placement=i;
+ if(id==='kind')silver=!!i;
+ if(id==='camera')view=i;
+ update(id==='camera')
+});
+$('weld').onclick=()=>{highlight=!highlight;update(false)};
+zoom.oninput=schedule;
+let pts=new Map();
+function pair(){let [u,v]=pts.values();return [Math.hypot(v.x-u.x,v.y-u.y),Math.atan2(v.y-u.y,v.x-u.x)]}
+cv.onpointerdown=e=>{tap=pts.size?null:e;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
+cv.onlostpointercapture=cv.onpointercancel=e=>{pts.delete(e.pointerId);tap=null};
+cv.onpointerup=e=>{
+ pts.delete(e.pointerId);
+ if(tap&&mode!==3&&view<=1&&Math.hypot(e.x-tap.x,e.y-tap.y)<7)pick(e);
+ tap=null
+};
+cv.onpointermove=e=>{
+ if(mode===3&&view===0)return;let p=pts.get(e.pointerId);if(!p)return;
+ if(tap&&Math.hypot(e.x-tap.x,e.y-tap.y)<6)return;
+ tap=null;custom=true;let old=pts.size===2?pair():null;pts.set(e.pointerId,e);
+ if(old){let [d,t]=pair();if(old[0]>3&&d>3){zoom.value*=d/old[0];roll-=t-old[1]}}
+ else{a+=(e.x-p.x)*.011;b=Math.min(pi/2,Math.max(-pi/2,b+(e.y-p.y)*.011))}
+ if(view!==5)mark('camera',-1);schedule()
+};
+cv.onwheel=e=>{e.preventDefault();if(zoom.disabled)return;zoom.value*=Math.exp(-e.deltaY*.001);schedule()};
+new ResizeObserver(schedule).observe(cv);
+window.gridPage={active:()=>active,reset(){view=mode===3?0:2;update()},toggle(on){
+ active=on;$('board').hidden=!on;document.getElementById('stage').classList.toggle('gm-active',on);
+ document.getElementById('view62').title=on?'回到 Grid 近看視角':'回到 E-beam 視角，保留加工進度';
+ if(on&&!faces.length&&!samples.length)update();else if(on)schedule();else pts.clear()
+}};
+})();
+
+</script><script>
+(()=>{
+ const tab=document.querySelector('#tabs [data-t=post]');
+ if(!window.__fib?.ready){
+   document.querySelectorAll('#tabs button:not([data-t=post]),#handle,#tabcue').forEach(el=>el.style.display='none');
+   document.querySelectorAll('#body section').forEach(el=>el.classList.toggle('on',el.id==='s-post'));
+   document.getElementById('view62').onclick=()=>gridPage.reset();
+   document.getElementById('all62').onclick=()=>location.reload();
+   tab.textContent='Grid · 獨立預覽（機台場景未啟用）';tab.classList.add('on');gridPage.toggle(true);
+ }else if(location.hash==="#grid"){
+   tab.click();tab.scrollIntoView({block:'nearest',inline:'center'});
+ }
+})();
+</script></body>
 </html>
