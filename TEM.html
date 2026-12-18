@@ -770,9 +770,74 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 @media(max-width:370px){#line82 label{display:none}}
 #s-loss #elements82.six82{grid-template-columns:repeat(6,minmax(0,1fr))}
 </style>
-</head>
+<style>#dockHead,#dockGrip,#dockOpen{display:none}
+#app.desk84 #dockHead{display:flex;align-items:center;gap:6px;background:#1b242a;padding:8px 12px;flex:none;border-bottom:1px solid #3d4c51}
+#dockHead strong{font-size:13px;letter-spacing:.06em;color:#d6e0dd;margin-right:auto}
+#dockHead strong b{font-size:14px;color:#afcdbf;letter-spacing:.09em;margin-right:9px}
+#app #dockHead button,#app #dockOpen{display:flex;align-items:center;justify-content:center;gap:6px;height:29px;padding:0 9px;color:#cbd6d4;background:#2b363c;font-size:12px;border:1px solid #47565c;border-radius:7px;cursor:pointer}
+#dockHead button:before{content:"";width:13px;height:10px;border:1px solid currentColor;border-radius:2px;box-sizing:border-box}
+#dockHead #dockRight:before{border-right-width:4px}
+#dockHead #dockDown:before{border-bottom-width:4px}
+#app #dockHead button[aria-pressed=true]{color:#e2f2e9;background:#405c52;border-color:#88ab9c}
+#app #dockHead button:hover,#app #dockOpen:hover{background:#435455;color:white}
+#app #dockHead #dockClose:before{display:none}
+#app #dockHead #dockClose{margin-left:3px}
+#app #dockOpen{display:none}
+#app.side84{flex-direction:row;position:relative}
+#app.side84 #stage{flex:1 1 0;min-width:0;height:100%}
+#app.side84 #panel{position:relative;flex:0 0 var(--sideW);width:var(--sideW);max-height:100%!important;height:100%!important;min-width:0;min-height:0;border:0;border-left:1px solid #536263;overflow:visible;z-index:15}
+#app.side84 #handle,#app.side84 #tabcue,#app:not(.side84) #dockClose{display:none!important}
+#app.side84 #dockGrip{display:grid;place-items:center;position:absolute;inset:0 auto 0 -6px;width:11px;touch-action:none;cursor:ew-resize;z-index:5}
+#dockGrip:before{content:"";background:#748981;width:4px;height:50px;border-radius:5px}
+#dockGrip:hover:before,#dockGrip:focus-visible:before,#dockGrip:active:before{background:#c1e5d4;height:76px}
+#app.side84.fold84 #panel{display:none}
+#app.side84.fold84 #dockOpen{display:flex;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:50;height:auto;writing-mode:vertical-rl;letter-spacing:.2em;padding:14px 7px;border-radius:10px 0 0 10px}
+#app.side84 #panel #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 12px;margin:0 0 6px;overflow:visible;flex:none;border-top:none}
+#app.side84 #panel #tabs button{min-width:0;font-size:13px;min-height:33px;padding:3px 2px;border-radius:6px;white-space:nowrap}
+#app.side84 #panel #body{min-width:0;min-height:0;flex:1 1 0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:5px 13px 22px}
+#app.side84 #body .inner{width:100%;min-width:0}
+#app.side84 #body input[type=range]{min-width:0}
+#app.side84 #body .btns,#app.side84 #body .chips{flex-wrap:wrap}
+#app.side84 #body .note{font-size:12.5px}
+#app.side84 #body .row{min-width:0}
+#app.side84 #body .row select{min-width:0;max-width:62%}
+#app.side84 #body .desc{line-height:1.65}
+#app.side84 #body .tg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app.side84 #body .sub{margin-top:10px}
+#app.side84 #panelTools{display:flex;justify-content:space-between;padding:6px 12px}
+#app.side84 #panelTools button{flex:1;font-size:12px;min-height:27px}
+#app.side84 #s-step #chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#app.side84 #s-step #chips button{font-size:13px;min-height:32px}
+#app.side84 .aux77 .keys77{width:auto}
+#app.side84 .layout78{grid-template-columns:1fr}
+#app.side84 .pics78 svg{height:145px}
+#app.side84 .row78{grid-template-columns:73px 40px 33px minmax(0,1fr) 33px;gap:4px}
+#app.side84 .row78 input{min-width:0}
+#app.side84 #stage.helpmode+#panel{width:100%;flex:1 1 auto;border:0}
+#app.side84 #stage.helpmode+#panel :is(#dockGrip,#dockClose){display:none}
+#app.side84 #stage.helpmode+#panel #tabs{width:100%;max-width:960px;align-self:center;grid-template-columns:repeat(7,1fr)}
+#app.side84 #stage:not(.helpmode)+#panel #tabs.tem84{grid-template-columns:repeat(4,minmax(0,1fr))}
+#app.side84 #stage:not(.helpmode)+#panel #tabs.tem84 [data-t=loss]{grid-column:span 2}
+#app.side84 #body .deckT7,#app.side84 #body #workT7{grid-template-columns:minmax(0,1fr);gap:6px}
+#app.side84 #body #workT7{display:grid}
+#app.side84 #body #workT7 #apT7,#app.side84 #body #workT7 #leftT7{display:block}
+#app.side84 #body .switchT7{display:none}
+#app.side84 #body #apT7 .modesT7{flex-wrap:wrap;justify-content:flex-start}
+#app.side84 #body #apT7 .modesT7 button{min-width:60px}
+#app.side84 #body #s-loss #elements82{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+#app.side84 #s-loss #line82{font-size:12px}
+#app.side84 #body #s-loss #windows6{flex-wrap:nowrap}
+#app.side84 #body #s-loss #windows6 button{font-size:12px;min-width:0}
+#app.side84 #body #sample78 #scrow{border:0;padding:0}
+#app.side84 #body #sample78{gap:6px}
+#app.side84 #holder.fine75 .axisT7{display:flex;flex-wrap:wrap}
+#app.side84 #holder.fine75 .railT7{width:100%}
+#app.side84 #holder.fine75 .keysT7{margin-left:auto}
+#app.side84 #stage.labActive.stack84 #lab6:not(.even){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.18fr) minmax(0,1fr);gap:10px}
+#app.side84 #stage.labActive.stack84 #right6{width:100%}
+</style></head>
 <body>
-<div id="app">
+<div id="app"><button id="dockOpen" aria-label="展開控制面板">‹ 控制面板</button>
   <div id="stage">
     <div id="lab6"><canvas id="left6"></canvas><canvas id="right6"></canvas><button id="reset6">重設本頁</button></div><canvas id="cv"></canvas>
     <button id="read73" aria-controls="hud" aria-expanded="false"><span><b id="topic73"></b><small id="value73"></small></span></button><div id="hud"></div>
@@ -785,8 +850,10 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
   </div>
   <div id="panel">
+ <div id="dockHead"><strong><b>TEM</b>控制面板</strong><button id="dockRight">右側</button><button id="dockDown">下方</button><button id="dockClose" aria-label="收合控制面板">收合 ›</button></div>
+ <div id="dockGrip" role="separator" aria-label="調整面板寬度" title="左右拖曳調整寬度，按兩下復原" tabindex="0" aria-orientation="vertical"></div>
     <button id="handle">收合／展開</button>
-    <div id="tabs">
+    <div id="tabs" class="tem84">
       <button data-t="path" class="on">光路</button>
       <button data-t="mode">成像／繞射</button>
       <button data-t="diff">繞射</button>
@@ -5195,7 +5262,7 @@ var bh={BF:{rng:"中心 <10 mrad",src:"透射束：重、厚、正在繞射的�
  eu(k==='bent'?'bent':'flat')
 }
 for(const b of document.querySelectorAll('#scchips button'))b.onclick=()=>shape78(b.dataset.s);
-dt("c-post").addEventListener("change",i=>{M.post=i.target.checked,_o(),Ce(),_e()});function Ip(i){V4.pin=null;M.edsView=i;for(let t of document.querySelectorAll("#evchips button"))t.classList.toggle("on",t.dataset.v===i);_o(),Tc(),Ce(),_e()}for(let i of document.querySelectorAll("#evchips button"))i.addEventListener("click",()=>Ip(i.dataset.v));function Dp(i){M.stemDet=i;for(let t of document.querySelectorAll("#sdchips button"))t.classList.toggle("on",t.dataset.d===i);Kh(),_o(),Ce(),_e()}for(let i of document.querySelectorAll("#sdchips button"))i.addEventListener("click",()=>Dp(i.dataset.d));dt("b-reset").addEventListener("click",Tc);dt("b-bfpview").addEventListener("click",()=>{let i=cc.bfp;resetTwist81();Di.roll81=0;Di.clearMotion();li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()});dt("handle").addEventListener("click",()=>{dt("panel").classList.toggle("closed"),setTimeout(nu,30)});function nu(){let i=pr.clientWidth,t=pr.clientHeight;if(!(!i||!t)){yn.setSize(i,t,!1),li.aspect=i/t,li.zoom=phoneMedia.matches&&M.mode==="diff"?Math.min(1,i/(1.72*t)):1,li.updateProjectionMatrix();for(let e of rp)e.resolution.set(i,t);_e(),ln()}}new ResizeObserver(nu).observe(ci);function Up(){let i=pr.clientWidth,t=pr.clientHeight;
+dt("c-post").addEventListener("change",i=>{M.post=i.target.checked,_o(),Ce(),_e()});function Ip(i){V4.pin=null;M.edsView=i;for(let t of document.querySelectorAll("#evchips button"))t.classList.toggle("on",t.dataset.v===i);_o(),Tc(),Ce(),_e()}for(let i of document.querySelectorAll("#evchips button"))i.addEventListener("click",()=>Ip(i.dataset.v));function Dp(i){M.stemDet=i;for(let t of document.querySelectorAll("#sdchips button"))t.classList.toggle("on",t.dataset.d===i);Kh(),_o(),Ce(),_e()}for(let i of document.querySelectorAll("#sdchips button"))i.addEventListener("click",()=>Dp(i.dataset.d));dt("b-reset").addEventListener("click",Tc);dt("b-bfpview").addEventListener("click",()=>{let i=cc.bfp;resetTwist81();Di.roll81=0;Di.clearMotion();li.position.set(...i.p),Di.target.set(...i.t),Di.update(),ln()});dt("handle").addEventListener("click",()=>{dt("panel").classList.toggle("closed"),setTimeout(nu,30)});function nu(){let i=pr.clientWidth,t=pr.clientHeight;if(!(!i||!t)){yn.setSize(i,t,!1),li.aspect=i/t,li.zoom=(phoneMedia.matches||dt("app").classList.contains("side84"))&&M.mode==="diff"?Math.min(1,i/(1.72*t)):1,li.updateProjectionMatrix();for(let e of rp)e.resolution.set(i,t);_e(),ln()}}new ResizeObserver(nu).observe(ci);function Up(){let i=pr.clientWidth,t=pr.clientHeight;
  if(i&&t)mr.traverseVisible(b=>{if(!b.isSprite)return;
  const orig=b.userData.phoneSize??=b.scale.clone();
  let factor=phoneMedia.matches?Math.min(1.65,Math.max(1,345/t)):1;
@@ -6341,5 +6408,38 @@ function compactTilt75(){
 }
 v4Init();phoneInit();makeT7();compactTilt75();init73();tu();yc();Mc();Kh();gr();Sc();dt("mtdesc").innerHTML=Pp.single;$h("path");nu();Np();setTimeout(()=>{dt("hint").style.opacity=0},4e3);window.__tem={ready:!0,state:M,setMode:$h,setTilt:Ec,render:Up,resetView:Tc,doTwoBeam:wp,setAp:vs,apToG:wc,setZone:Lp,setCtype:eu,setEdsView:Ip,setStemDet:Dp,setMtype:Cp,setKV:i=>document.querySelector('#kvchips button[data-k="'+i+'"]').click(),setImgMode:i=>{M.mixTarget=M.mix=i==="diff"?1:0,Ui(),Ce(),_e()},setOap:i=>document.querySelector('#oapchips button[data-o="'+i+'"]').click(),setSad:i=>{dt("sadchk").checked=i,M.sad=i,_c(),Ui(),Ce(),_e()},setWedge:i=>{M.wedge=i,Mc(),_r(),Ce(),_e()},showComp:Qh,select:i=>{M.sel=i,gr(),Ce(),_e()},setInsetBig:i=>{M.insetBig=i,_e()},setScan:i=>{M.scan=i,bp(),_e()},info:()=>({spots:Ue.filter(i=>i.allowed&&i.zolz&&i.I>.001).map(i=>({hkl:i.hkl,R:i.R,I:i.I,s:i.s})),colHits:ro,contInfo:{...on,inAp:(on.inAp||[]).map(i=>i.hkl)},edsInfo:uo}),debug:()=>({colSpec:[gs.rotation.x,gs.rotation.y],foil:[_s.rotation.x,_s.rotation.y],mini:[Ii.rotation.x,fr.rotation.y],eds:[vn.rotation.x,vn.rotation.y],visSpots:Ue.filter(i=>i.allowed&&Xn(i.I)>0).length,maxR:Math.max(...Ue.filter(i=>i.allowed&&Xn(i.I)>.05).map(i=>i.R)),latCount:Ln.count,labels:oo.children.length,imgStats:hM(),grainVals:on.grainVals,modeGrainSum:(ai.grains||[]).map(i=>i.sum),stem:{det:M.stemDet,rings:Object.fromEntries(Object.entries(Vn).map(([i,t])=>[i,t.map(e=>[e.geometry.parameters.innerRadius,e.geometry.parameters.outerRadius,Hn(e.geometry.parameters.thetaStart),Hn(e.geometry.parameters.thetaLength)])])),mean:Ai.raw?Array.from(Ai.raw).reduce((i,t)=>i+t,0)/Ai.raw.length/Ai.mx:0,raw:Ai.raw?Array.from(Ai.raw.filter((i,t)=>t%7===0)):[],mx:Ai.mx},stemR:[10,50,200].map(oi),mode3:{mtype:M.mtype,bfp:Ih.map(i=>({g:i.g,p:i.p,kind:i.kind,src:i.src})),hits:ro,rec:Ap,inset:M.mode==="mode"?bM():null,rays:Ri.children.length,discR:up,BFS:us},holderChips:!!document.getElementById("hchips"),perf:{...Oh},miniShown:dt("mini").style.display!=="none"})};})();
 </script>
-</body>
+<script>(()=>{
+ const $=k=>document.getElementById(k),app=$('app'),panel=$('panel'),stage=$('stage'),grip=$('dockGrip');
+ const media=matchMedia('(min-width:1000px) and (min-height:560px) and (orientation:landscape)');
+ let right=true,width=0,drag=null,fold=false;
+ function setWidth(v){
+  const max=Math.min(600,Math.floor(app.clientWidth*.42)),min=380;
+  const w=Math.min(max,Math.max(min,Math.round(v)));
+  app.style.setProperty('--sideW',w+'px');
+  for(const [name,value] of Object.entries({min,max,now:w}))grip.setAttribute('aria-value'+name,value)
+ }
+ function layout(){
+  const desk=media.matches,side=desk&&right;
+  app.classList.toggle('desk84',desk);app.classList.toggle('side84',side);
+  fold=false;app.classList.remove('fold84');
+  if(side)panel.classList.remove('closed');
+  $('dockRight').setAttribute('aria-pressed',right);$('dockDown').setAttribute('aria-pressed',!right);
+  setWidth(width||Math.min(484,app.clientWidth*.31))
+ }
+ $('dockRight').onclick=()=>{right=true;layout()};
+ $('dockDown').onclick=()=>{right=false;panel.classList.remove('closed');layout()};
+ $('dockClose').onclick=()=>{fold=true;app.classList.add('fold84');$('dockOpen').focus()};
+ $('dockOpen').onclick=()=>{layout();$('dockClose').focus()};
+ grip.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;drag={x:e.clientX,w:panel.offsetWidth,id:e.pointerId};grip.setPointerCapture(e.pointerId);e.preventDefault()};
+ grip.onpointermove=e=>{if(drag?.id!==e.pointerId)return;setWidth(drag.w+drag.x-e.clientX);width=+grip.getAttribute('aria-valuenow')};
+ grip.onlostpointercapture=grip.onpointerup=grip.onpointercancel=()=>drag=null;
+ grip.ondblclick=()=>{width=0;layout()};
+ grip.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','Home'].includes(e.key))return;e.preventDefault();width=e.key==='Home'?0:panel.offsetWidth+(e.key==='ArrowLeft'?20:-20);layout();if(width)width=+grip.getAttribute('aria-valuenow')};
+ const fit=()=>stage.classList.toggle("stack84",stage.clientWidth<stage.clientHeight*1.58);
+ new ResizeObserver(fit).observe(stage);fit();
+ media.addEventListener('change',layout);
+ window.addEventListener('resize',()=>setWidth(width||Math.min(484,app.clientWidth*.31)));
+ layout()
+})();
+</script></body>
 </html>
