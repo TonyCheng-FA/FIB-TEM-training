@@ -7364,8 +7364,7 @@ function plain(x,base){
 
 }
 function wedge(x,top){
- // top is the joining edge. Run the body down the post; the old +span end hung past the crest.
- const right=top-.04,left=right-span;
+ const left=top-.05,right=left+span;
  let poly=[[left,.05],[right,.05],[(right+left)/2,.05-drop]];
  function point(side,i){return [view===5&&side<0&&plane>x-width/2&&plane<x+width/2?plane:x+side*width/2,...poly[i]]}
  for(let side of [-1,1])faces.push([point(side,0),point(side,1),point(side,2),6]);
@@ -7429,7 +7428,7 @@ function section(){
 let samples=[];
 function build(){
  if(mode===3){
- faces=[];plain(0,-tall/2);samples=[faces];faces=[];wedge(0,span/2+.04);samples.push(faces);return
+ faces=[];plain(0,-tall/2);samples=[faces];faces=[];wedge(0,.05-span/2);samples.push(faces);return
  }
  faces=[];
  if(view<=1)body();
