@@ -7128,7 +7128,7 @@ window.__fib = { state: g, SC: me, stageZero: jm, v33: { flowAuto: (n, t = true)
   return { pose: n, a: Zo(Z, n.tilt, ei(n.rot), "rough"), banners: [...document.querySelectorAll(".banner.on")].map((t) => t.id), hint: D("cuthint").textContent, fate: Vr && Vr.code };
 }, post: { info: () => {
   let n = g.post, t = n.prof ? Gr(n.prof) : null;
-  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
+  return { phase: n.phase, mode: n.mode, ndl: g.ndl.phase, step: g.step, res: t, passes: n.prof ? n.prof.passes.map((e) => ({ face: e.face, step: e.step, tilt: e.tilt, rot: e.rot, wall: e.wall })) : [], visible: ki.visible, lamG: Ne.visible, blob: Kn.visible, blobColor: Kn.material.color.getHex(), msg: D("p-msg")?D("p-msg").textContent:"", banners: [...document.querySelectorAll(".banner.on")].map((e) => e.id), pv: n.prof && n.mode === "pv" ? Bu(n.prof) : null, tgtVisible: er.visible, gis: g.gis.id + ":" + g.gis.k };
 }, mode: (n) => (g.post.phase === "none" && (g.post.mode = n), Pn(), g.post.mode), go: (n = true) => Tl(n), weld: (n = true) => wl(n), free: (n = true) => Al(n), align: (n = true) => Zr(n), polish: (n, t = true) => Hi(n, t), reset: md, wrong: (n = true) => og(n), tiltFor: (n, t) => zs(n, t ? pn.FINE : pn.COARSE, ei(g.rot)), click: (n) => D(n).click() } }, gis: { set: (n, t = true, e) => en(n, t, e), setGas: dd, info: () => ({ k: g.gis.k, id: g.gis.id, gas: { ...g.gis.gas }, ...gs, plume: di.visible, plumeColor: sl.color.getHex(), needle: { ...qr }, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), tips: { CW: Vi.CW.g.position.toArray(), PT: Vi.PT.g.position.toArray() } }), click: (n) => D(n).click() }, dep: { start: (n, t = true) => tr(n, t), reset: Sl, demo: fd, info: () => ({ ...g.dep, top: Hr(g.dep), running: !!We, queue: $s.length, msg: D("g-msg").textContent, banners: [...document.querySelectorAll(".banner.on")].map((n) => n.id), dmg: hs.visible }) }, weldInfo: () => ({ color: mn.material.color.getHex(), layers: { PE: Ys.PE.color.getHex(), P: Ys.P.color.getHex() }, blob: mn.visible, scale: mn.scale.x, pos: mn.position.toArray(), running: !!Xe, phase: g.ndl.phase, msg: g.ndl.msg }), setTilt: (n) => Qn(n), setWD: ua, setRot: (n) => xs(n), setStageXY: pd, animRot: (n) => ys(n), cutDir: () => Uu(Z), relRot: () => Zs(), millRot: () => Gi(), psi: () => Z.psi, setStep: (n, t = true, e) => Ae(n, t, e), setView: (n) => vi(n, true), setProg: (n) => yi(n, false), setCutMode: (n) => {
   Ae(g.step, true, n);
 }, vis: (n, t) => {
@@ -7364,7 +7364,8 @@ function plain(x,base){
 
 }
 function wedge(x,top){
- const left=top-.05,right=left+span;
+ // top is the joining edge. Run the body down the post; the old +span end hung past the crest.
+ const right=top-.04,left=right-span;
  let poly=[[left,.05],[right,.05],[(right+left)/2,.05-drop]];
  function point(side,i){return [view===5&&side<0&&plane>x-width/2&&plane<x+width/2?plane:x+side*width/2,...poly[i]]}
  for(let side of [-1,1])faces.push([point(side,0),point(side,1),point(side,2),6]);
@@ -7428,7 +7429,7 @@ function section(){
 let samples=[];
 function build(){
  if(mode===3){
- faces=[];plain(0,-tall/2);samples=[faces];faces=[];wedge(0,.05-span/2);samples.push(faces);return
+ faces=[];plain(0,-tall/2);samples=[faces];faces=[];wedge(0,span/2+.04);samples.push(faces);return
  }
  faces=[];
  if(view<=1)body();
