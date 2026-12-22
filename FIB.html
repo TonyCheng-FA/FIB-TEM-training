@@ -304,6 +304,32 @@ button:disabled{opacity:.38}
  .heading77 small{font-size:10px}
 }
 .unit77 .keys77 button.match77{border-color:#d4a987;background:#77533f;color:white}
+#b-wdc{white-space:nowrap;font-size:12px;padding-inline:7px;letter-spacing:0}
+#b-stagezero{white-space:nowrap}
+.euBox{background:#19212b;border:1px solid #445159;border-radius:12px;padding:10px 11px 11px;margin:8px 0 4px}
+.euHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.euHead strong{color:#edc3a0;font-size:14.5px}
+.euHeadBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.euHead button{background:#77533f;color:#fff;border:1px solid #d4a987;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit;min-height:34px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#eu-auto{background:#363c42;border-color:#54636b;color:#edece4}
+#eu-auto[aria-pressed=true]{background:#7f1d1d;border-color:#f87171;color:#ffe4e4}
+.euSteps button,.euBox .btns button{font-family:inherit}
+.euLead{margin:0 0 8px;font-size:13px;line-height:1.6;color:#dce3df}
+.euSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.euSteps button{background:#363c42;color:#edece4;border:1px solid #54636b;border-radius:9px;min-height:36px;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.euSteps button.done{color:#86efac;border-color:#4ade80}
+.euSteps button.cur{background:#77533f;border-color:#edc3a0;color:#fff}
+.euBox .desc{margin:0 0 8px}
+.euBox .btns{margin:0}
+#eu-status{margin-top:7px}
+#eu-status.okc{color:#86efac}
+#eu-status.warnc{color:#ffd24d}
+@media(max-width:789px){
+ #s-angle .unit77:first-child{grid-template-columns:auto 1fr}
+ #s-angle .unit77:first-child .keys77{grid-column:1/-1;grid-row:auto}
+ #b-wdc{width:100%}
+ .euHead{flex-wrap:wrap}
+}
 @media(min-width:790px){.aux77{flex-direction:row-reverse}.aux77 .keys77{width:calc((100% - 20px)/3)}}
 .rail77 input{--tone:#d4a987;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--tone) var(--fill),#657179 var(--fill)) center/100% 5px no-repeat;border:0}
 .rail77 #t-z{--tone:#ff7074}
@@ -576,7 +602,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #app .gm-row button[aria-pressed=true]{background:#455e5b;color:#e2f6eb;border-color:#9ebead}
 #app #gm-tools button{font-size:13px}#gm-tools[hidden]{display:none!important}
 
-#gm-camera{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(96%,520px)}
+#gm-camera{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:min(96%,560px)}
 #gm-copy,#gm-help{text-wrap:pretty}
 #gm-hint .touch{display:none}
 @media(pointer:coarse),(hover:none){#gm-hint .touch{display:inline}#gm-hint .mouse{display:none}}
@@ -721,7 +747,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     </div>
     </div>
     <div id="gm-key"></div><button id="gm-back" hidden>貼回</button><button id="gm-reveal" hidden>隱藏試片</button>
- <div class="gm-row" id="gm-camera"><button>整體</button><button>四柱</button><button>近看</button><button>正面</button><button>側面</button></div>
+ <div class="gm-row" id="gm-camera"><button>全銅網</button><button>四柱</button><button>近看</button><button>正面</button><button>側面</button></div>
 </div>
 <canvas id="cv"></canvas>
     <div id="hud">
@@ -808,9 +834,26 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     </div>
     <div id="body"><div class="inner">
       <section id="s-angle" class="on">
-<div class="grid77"><div class="unit77"><label for="wd"><strong>Z</strong>WD（0°）</label><b id="v-wd"></b><div class="rail77"><button data-nudge="wd" data-dir="1" aria-label="載台下降，WD 增加 0.1 mm" title="載台下降">↓</button><input id="wd" type="range" step="0.1" value="4" style="direction:rtl" aria-label="載台高度：向左下降、向右上升"><button data-nudge="wd" data-dir="-1" aria-label="載台上升，WD 減少 0.1 mm" title="載台上升">↑</button></div><div class="keys77"><button id="b-wdc">交會點</button></div></div><div class="unit77"><label for="tilt"><strong>T</strong>傾角</label><b id="v-tilt"></b><div class="rail77"><button data-nudge="tilt" data-dir="-1" aria-label="傾角減少 0.5°">−</button><input id="tilt" type="range" min="-10" max="60" step="0.5" value="0"><button data-nudge="tilt" data-dir="1" aria-label="傾角增加 0.5°">+</button></div><div class="keys77"><button id="b-to0">0°</button><button id="b-totheta">52°</button><button id="b-fine77">53.5°</button></div></div><div class="unit77"><label for="rot"><strong>R</strong>旋轉</label><b id="v-rot"></b><div class="rail77"><button data-nudge="rot" data-dir="-1" aria-label="旋轉減少 1°">−</button><input id="rot" type="range" min="0" max="359" step="1" value="0"><button data-nudge="rot" data-dir="1" aria-label="旋轉增加 1°">+</button></div><div class="keys77"><button id="b-r0">0°</button><button id="b-r90">90°</button><button id="b-half77">180°</button></div></div></div><div class="aux77"><div class="keys77"><button id="b-rm">R −15°</button><button id="b-rp">R +15°</button></div><button id="b-stagezero">載台歸零</button></div><details class="fold77"><summary>X、Y 平移</summary>        <div class="row"><label for="sx">X 平移<br><small>（示意）</small></label><input id="sx" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sx">0.00</span></div>
+<div class="grid77"><div class="unit77"><label for="wd"><strong>Z</strong>WD（0°）</label><b id="v-wd"></b><div class="rail77"><button data-nudge="wd" data-dir="1" aria-label="載台下降，WD 增加 0.1 mm" title="載台下降">↓</button><input id="wd" type="range" step="0.1" value="4" style="direction:rtl" aria-label="載台高度：向左下降、向右上升"><button data-nudge="wd" data-dir="-1" aria-label="載台上升，WD 減少 0.1 mm" title="載台上升">↑</button></div><div class="keys77"><button id="b-wdc" title="把 Z 調到 eucentric height（WD 4.0 mm）">eucentric height</button></div></div><div class="unit77"><label for="tilt"><strong>T</strong>傾角</label><b id="v-tilt"></b><div class="rail77"><button data-nudge="tilt" data-dir="-1" aria-label="傾角減少 0.5°">−</button><input id="tilt" type="range" min="-10" max="60" step="0.5" value="0"><button data-nudge="tilt" data-dir="1" aria-label="傾角增加 0.5°">+</button></div><div class="keys77"><button id="b-to0">0°</button><button id="b-totheta">52°</button><button id="b-fine77">53.5°</button></div></div><div class="unit77"><label for="rot"><strong>R</strong>旋轉</label><b id="v-rot"></b><div class="rail77"><button data-nudge="rot" data-dir="-1" aria-label="旋轉減少 1°">−</button><input id="rot" type="range" min="0" max="359" step="1" value="0"><button data-nudge="rot" data-dir="1" aria-label="旋轉增加 1°">+</button></div><div class="keys77"><button id="b-r0">0°</button><button id="b-r90">90°</button><button id="b-half77">180°</button></div></div></div><div class="aux77"><div class="keys77"><button id="b-rm">R −15°</button><button id="b-rp">R +15°</button></div><button id="b-stagezero" title="載台回到 home stage">home stage</button></div><details class="fold77"><summary>X、Y 平移</summary>        <div class="row"><label for="sx">X 平移<br><small>（示意）</small></label><input id="sx" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sx">0.00</span></div>
         <div class="row"><label for="sy">Y 平移<br><small>（示意）</small></label><input id="sy" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sy">0.00</span></div></details>        <div class="note" id="n-on">目前在交會點高度（eucentric，WD = <b id="wdc">4.0</b> mm）：兩束打在同一點，傾斜時觀察點不會跑掉。</div>
-        <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div><details class="fold77"><summary>載台操作與工作距離</summary>        <div class="note">R 0° 時金屬線垂直溝槽，90° 時平行。R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>做 Mark 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「切片大小」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>        <div class="note">WD 越短，SEM 解析度通常越好（景深變小），但離 Pole Piece（物鏡極靴）與 Ion Column Nose 越近；傾斜時樣品台一側會抬高、台面轉向離子柱，安全 WD 會隨傾角改變。間距小於 <b id="warnc">1.0</b> mm 顯示黃色警告。<br>※ 所有 mm 數字都是<b>示意值</b>，要依機台規格設定。</div></details>
+        <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div>
+        <div class="euBox" id="eu-box">
+          <div class="euHead"><strong>Eucentric Height 步驟</strong><div class="euHeadBtns"><button type="button" id="eu-auto" aria-pressed="false">自動示範</button><button type="button" id="eu-start">開始：Z 偏低</button></div></div>
+          <p class="euLead">先把 Z 設得稍微低一點（WD 5.5 mm），在 0° 確認目標點在視野中心。接著依序傾到 20°、40°、52°。目標偏移時<strong>只調 Z</strong>（↑ 上升、WD 變小），不要動 X／Y。也可直接拉 WD 滑桿，畫面會即時顯示是否到達 eucentric height。</p>
+          <div class="euSteps" id="eu-steps" role="group" aria-label="Eucentric Height 步驟">
+            <button type="button" data-eu="0">0°</button>
+            <button type="button" data-eu="20">20°</button>
+            <button type="button" data-eu="40">40°</button>
+            <button type="button" data-eu="52">52°</button>
+          </div>
+          <div class="desc" id="eu-desc">按「開始：Z 偏低」或 0°，從 WD 5.5 mm 開始練習。</div>
+          <div class="btns">
+            <button type="button" id="eu-align">只調 Z 對齊</button>
+            <button type="button" id="eu-next" class="pri">下一步</button>
+          </div>
+          <div class="note" id="eu-status">尚未開始。起始時載台偏低，傾斜後才看得到目標偏移。</div>
+        </div>
+        <details class="fold77"><summary>載台操作與工作距離</summary>        <div class="note">R 0° 時金屬線垂直溝槽，90° 時平行。R 繞樣品台法線轉「台面＋樣品」；E/I 鏡筒、探針不動。溝槽永遠沿傾斜軸畫，所以<b>做 Mark 之前</b>用 R 決定切向。轉 R 後目標點會跟著轉走，記得到「切片大小」按「移動載台對準目標」。黃色小塊 = 台面 R 0° 記號。</div>        <div class="note">WD 越短，SEM 解析度通常越好（景深變小），但離 Pole Piece（物鏡極靴）與 Ion Column Nose 越近；傾斜時樣品台一側會抬高、台面轉向離子柱，安全 WD 會隨傾角改變。間距小於 <b id="warnc">1.0</b> mm 顯示黃色警告。<br>※ 所有 mm 數字都是<b>示意值</b>，要依機台規格設定。</div></details>
       </section>
       <section id="s-step">
         <div id="flowbox"><div class="btns"><button id="b-guided">切片引導</button><button id="b-free">自由模式</button><button id="b-flowstep" class="pri">做下一步</button><button id="b-flowdemo">示範全程</button><button id="stop46" hidden>停止示範</button></div><div id="msg46" class="note" role="status" hidden></div><div class="flow" id="flow"></div></div>
@@ -995,7 +1038,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
           <li>細拋時選定傾角，拋完一面後將 R 轉 180°，以相同傾角拋另一面，最後再轉 180° 回到加工方向。每次比較都從同一個粗拋截面開始。</li>
           <li>本教具設定 53.5° 為兩面平行的參考角。低於參考角時上薄下厚，高於參考角時上厚下薄。這些斜度與厚度供教學比較，實際結果依材料與束流而異。</li>
         </ul>
-        <p><b>Grid 貼附</b></p><p id="gm-help">點左側「軸向」可預覽拖曳方向，選軸後拖曳空白處旋轉。選「自由」恢復雙指轉動。在「整體」或「四柱」點選柱子，放大查看焊點。點「拉開」或直接拖曳試片，再點「貼回」復位。比較時可分別拖動兩片，拖曳空白處同步旋轉。尺寸僅供示意。</p><p><b>plan-view 和 cross-section</b></p>
+        <p><b>Grid 貼附</b></p><p id="gm-help">點左側「軸向」可預覽拖曳方向，選軸後拖曳空白處旋轉。選「自由」恢復雙指轉動。按「全銅網」可一次看到整片 3 mm 半圓銅網。在「全銅網」或「四柱」點選柱子，放大查看焊點。拖曳試片時鏡頭固定在 Grid／柱子上，試片相對柱子移動。點「拉開」或直接拖曳試片，再點「貼回」復位。比較時可分別拖動兩片，拖曳空白處同步旋轉。尺寸僅供示意。</p><p><b>plan-view 和 cross-section</b></p>
         <ol>
           <li><b>剖面（cross-section）</b>：薄片垂直樣品面切下，TEM 看到的是「一層層的堆疊」：金屬線被切成一個個小方塊，看得到各層厚度與介面。</li>
           <li><b>平面（plan-view）</b>：取一塊後轉 90°（焊到 post 時改變方向，或用探針旋轉），從原本的底部往上薄化，只留下目標那一層。TEM 從正上方看，看到的是「線路的排列」：金屬線一條條平行、線寬與間距。</li>
@@ -5691,6 +5734,7 @@ function Ee() {
   us.visible = a, ol.visible = a, ne.sep.set("落點相距 " + St(e.sep, 2) + " mm"), ne.sep.s.position.copy(s.clone().add(r).multiplyScalar(0.5)).add(new P(0, 0, -0.25)), Lm(al, 1.5, 0, It(n)), al.visible = Math.abs(n) > 0.2;
   let o = bu(_e, n);
   D("r-tilt").textContent = St(n), D("r-i").textContent = St(o.iToNormal), D("r-e").textContent = St(o.eToNormal), D("r-wd").textContent = e.wdE > 0 ? St(e.wdE, 2) : "—", D("r-wdi").textContent = e.wdI > 0 ? St(e.wdI, 2) : "—", Qo.userData.under = e.wdE > 0, D("r-sep").textContent = St(e.sep, 2), D("v-tilt").textContent = St(n).replace(/\.0$/, "") + "°", D("v-wd").textContent = St(t, 1) + " mm", D("n-sep").textContent = St(e.sep, 2), D("n-shift").textContent = St(e.imageShift, 2), D("n-off").style.display = Math.abs(e.h) > 5e-3 ? "block" : "none", D("n-on").style.display = Math.abs(e.h) > 5e-3 ? "none" : "block";
+  if (typeof syncEuGuide === "function") syncEuGuide();
   let c = Cu(n, t, [g.stageOff[0], g.stageOff[1]], g.rot);
   Bi = c, D("r-clr").textContent = c.min <= 0 ? St(c.min, 2) + "（已干涉）" : St(c.min, 2), D("r-clr").parentElement.className = c.status === "hit" ? "bad" : c.status === "warn" ? "warnc" : "";
   let l = c.statusOf;
@@ -7104,10 +7148,238 @@ D("b-r90").onclick = () => ys(90);
 D("b-rm").onclick = () => ys(g.rot - 15);
 D("b-rp").onclick = () => ys(g.rot + 15);
 D("wd").addEventListener("input", (n) => ua(parseFloat(n.target.value)));
-D("b-stagezero").onclick = () => jm();
-D("b-totheta").onclick = () => ti(_e);
-D("b-to0").onclick = () => ti(0);
-D("b-wdc").onclick = () => ua(Xs);
+D("b-totheta").onclick = () => {
+  stopEuPlay();
+  ti(_e);
+};
+D("b-to0").onclick = () => {
+  stopEuPlay();
+  ti(0);
+};
+D("b-wdc").onclick = () => {
+  stopEuPlay();
+  ua(Xs);
+};
+D("b-stagezero").onclick = () => {
+  stopEuPlay();
+  jm();
+};
+const EU_STEPS = [0, 20, 40, 52], EU_LOW_WD = 5.5, EU_COARSE_WD = 4.3;
+let euStep = -1, euStarted = false, euPlaying = false, euPlayGen = 0, euPlayTimer = 0, euPlayRaf = 0, euPlayNote = "", euPlayWaitResolve = null, euPlayAnimResolve = null;
+function setEuAutoBtn() {
+  const btn = D("eu-auto");
+  if (!btn) return;
+  btn.textContent = euPlaying ? "停止" : "自動示範";
+  btn.setAttribute("aria-pressed", String(euPlaying));
+}
+function stopEuPlay() {
+  if (!euPlaying && !euPlayTimer && !euPlayRaf) return;
+  euPlaying = false;
+  euPlayGen += 1;
+  euPlayNote = "";
+  if (euPlayTimer) {
+    clearTimeout(euPlayTimer);
+    euPlayTimer = 0;
+  }
+  if (euPlayRaf) {
+    cancelAnimationFrame(euPlayRaf);
+    euPlayRaf = 0;
+  }
+  if (euPlayWaitResolve) {
+    const resolve = euPlayWaitResolve;
+    euPlayWaitResolve = null;
+    resolve(false);
+  }
+  if (euPlayAnimResolve) {
+    const resolve = euPlayAnimResolve;
+    euPlayAnimResolve = null;
+    resolve(false);
+  }
+  Bn = null;
+  setEuAutoBtn();
+  syncEuGuide();
+}
+function euWait(ms, gen) {
+  return new Promise((resolve) => {
+    euPlayWaitResolve = resolve;
+    euPlayTimer = setTimeout(() => {
+      euPlayTimer = 0;
+      euPlayWaitResolve = null;
+      resolve(gen === euPlayGen && euPlaying);
+    }, ms);
+  });
+}
+function euAnimate(from, to, dur, apply, gen) {
+  return new Promise((resolve) => {
+    euPlayAnimResolve = resolve;
+    const t0 = performance.now();
+    const tick = (now) => {
+      if (gen !== euPlayGen || !euPlaying) {
+        euPlayRaf = 0;
+        euPlayAnimResolve = null;
+        resolve(false);
+        return;
+      }
+      const e = Math.min(1, (now - t0) / dur);
+      apply(from + (to - from) * ks(e));
+      if (e < 1) euPlayRaf = requestAnimationFrame(tick);
+      else {
+        euPlayRaf = 0;
+        euPlayAnimResolve = null;
+        apply(to);
+        resolve(true);
+      }
+    };
+    euPlayRaf = requestAnimationFrame(tick);
+  });
+}
+function setEuPlayNote(step, note) {
+  euStep = step;
+  euPlayNote = note;
+  syncEuGuide();
+}
+function euAtHeight() {
+  return Math.abs(g.wd - Xs) < 0.051;
+}
+function euShiftText() {
+  const e = Bs(g.tilt, g.wd);
+  return St(e.imageShift, 2);
+}
+function syncEuGuide() {
+  const desc = D("eu-desc"), status = D("eu-status");
+  if (!desc || !status) return;
+  const tilt = g.tilt, wd = g.wd, at = euAtHeight(), shift = euShiftText();
+  document.querySelectorAll("#eu-steps [data-eu]").forEach((btn) => {
+    const v = +btn.dataset.eu;
+    const active = euPlaying ? EU_STEPS[euStep] : null;
+    btn.classList.toggle("cur", euStarted && (euPlaying ? v === active : Math.abs(tilt - v) < 0.26));
+    btn.classList.toggle("done", euStarted && (euPlaying ? v < active : (v < tilt - 0.25 || (v === 52 && at && Math.abs(tilt - 52) < 0.26))));
+  });
+  if (euPlaying && euPlayNote) {
+    desc.innerHTML = euPlayNote;
+    if (at && Math.abs(tilt - 52) < 0.26) {
+      status.className = "note okc";
+      status.textContent = "已完成 eucentric height：WD " + St(wd, 1) + " mm，52° 時目標點不再移動，兩束落點重合。";
+    } else {
+      status.className = "note warnc";
+      status.textContent = "自動示範中。WD " + St(wd, 1) + " mm，傾角 " + St(tilt, 1) + "°，觀察點偏移 " + shift + " mm。只調 Z，不動 X／Y。";
+    }
+    return;
+  }
+  if (!euStarted) {
+    desc.innerHTML = "按「開始：Z 偏低」或 <b>0°</b>，從 WD 5.5 mm 開始練習。";
+    status.className = "note";
+    status.textContent = "尚未開始。起始時載台偏低，傾斜後才看得到目標偏移。";
+    return;
+  }
+  if (Math.abs(tilt) < 0.26) {
+    desc.innerHTML = "<b>0°</b>　確認目標點在視野中心。此時 Z 偏低，WD <b>" + St(wd, 1) + "</b> mm，尚未在共心高度。接著傾到 20°，觀察目標是否偏移。";
+  } else if (tilt < 30) {
+    desc.innerHTML = "<b>20°</b>　傾到 20° 後目標會偏移。請<b>只調 Z</b>（載台高度／WD ↑），不要動 X／Y，把目標拉回中心。可按「只調 Z 對齊」，或直接拉 WD 滑桿。";
+  } else if (tilt < 46) {
+    desc.innerHTML = "<b>40°</b>　再傾到 40°，偏移會更明顯。繼續只微調 Z，把目標精準拉回中心，接近 WD 4.0 mm。";
+  } else {
+    desc.innerHTML = "<b>52°</b>　傾到 52° 驗證：若已在 eucentric height，目標點不再移動，E-beam 與 I-beam 落點重合（WD = 4.0 mm）。";
+  }
+  if (at && Math.abs(tilt - 52) < 0.26) {
+    status.className = "note okc";
+    status.textContent = "完成 eucentric height：WD " + St(wd, 1) + " mm，52° 時目標點不再移動，兩束落點重合。";
+  } else if (at) {
+    status.className = "note okc";
+    status.textContent = "目前已在 eucentric height（WD " + St(wd, 1) + " mm）。可繼續下一步傾斜，確認目標點留在中心。";
+  } else {
+    status.className = "note warnc";
+    status.textContent = "尚未到達 eucentric height。WD " + St(wd, 1) + " mm，觀察點偏移 " + shift + " mm。請只調 Z，把 WD 拉回 4.0 mm。";
+  }
+}
+function startEuGuide() {
+  stopEuPlay();
+  euStarted = true;
+  euStep = 0;
+  ua(EU_LOW_WD);
+  ti(0);
+  vi("front", true);
+  syncEuGuide();
+}
+function goEuStep(tilt) {
+  stopEuPlay();
+  if (!euStarted) startEuGuide();
+  euStep = EU_STEPS.indexOf(tilt);
+  if (tilt === 0 && !euAtHeight() && Math.abs(g.wd - EU_LOW_WD) > 0.051 && g.tilt < 0.26) ua(EU_LOW_WD);
+  ti(tilt);
+  syncEuGuide();
+}
+async function runEuAuto() {
+  if (euPlaying) {
+    stopEuPlay();
+    return;
+  }
+  const gen = ++euPlayGen;
+  euPlaying = true;
+  euStarted = true;
+  setEuAutoBtn();
+  pd(0, 0);
+  ua(EU_LOW_WD);
+  Qn(0, true);
+  vi("front", true);
+  setEuPlayNote(0, "<b>0°</b>　起始：目標點在視野中心。Z 偏低，WD <b>5.5</b> mm，尚未在共心高度。");
+  if (!await euWait(1100, gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　正在傾到 20°。因為 Z 偏低，目標點會離開中心。");
+  if (!await euAnimate(g.tilt, 20, 800, (v) => Qn(v, true), gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　目標已偏移。接著<b>只調 Z</b> 做粗調，WD 從 5.5 mm 升到約 4.3 mm，不動 X／Y。");
+  if (!await euWait(1000, gen)) return;
+  if (!await euAnimate(g.wd, EU_COARSE_WD, 1000, (v) => ua(v), gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　粗調完成。大部分偏移已拉回，接著傾到 40° 看殘餘偏移。");
+  if (!await euWait(800, gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　正在傾到 40°。較陡的傾角會把剩下的小偏移放大。");
+  if (!await euAnimate(g.tilt, 40, 800, (v) => Qn(v, true), gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　殘餘偏移出現了。繼續只微調 Z，把 WD 收到 4.0 mm。");
+  if (!await euWait(1000, gen)) return;
+  if (!await euAnimate(g.wd, Xs, 800, (v) => ua(v), gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　微調完成，目標回到中心。最後傾到 52° 驗證。");
+  if (!await euWait(800, gen)) return;
+  setEuPlayNote(3, "<b>52°</b>　正在傾到 52°。若已在 eucentric height，目標點應保持不動。");
+  if (!await euAnimate(g.tilt, 52, 800, (v) => Qn(v, true), gen)) return;
+  ua(Xs);
+  Qn(52, true);
+  setEuPlayNote(3, "<b>52°</b>　驗證完成：目標點不再移動，E-beam 與 I-beam 落點重合（WD = 4.0 mm）。");
+  if (!await euWait(1200, gen)) return;
+  euPlaying = false;
+  euPlayNote = "";
+  setEuAutoBtn();
+  syncEuGuide();
+}
+D("eu-auto").onclick = () => runEuAuto();
+D("eu-start").onclick = () => startEuGuide();
+D("eu-align").onclick = () => {
+  stopEuPlay();
+  if (!euStarted) euStarted = true;
+  ua(Xs);
+  syncEuGuide();
+};
+D("eu-next").onclick = () => {
+  stopEuPlay();
+  if (!euStarted) return startEuGuide();
+  const next = EU_STEPS.find((v) => v > g.tilt + 0.4);
+  goEuStep(next == null ? 52 : next);
+};
+document.querySelectorAll("#eu-steps [data-eu]").forEach((btn) => {
+  btn.onclick = () => goEuStep(+btn.dataset.eu);
+});
+["wd", "tilt"].forEach((id) => {
+  D(id).addEventListener("pointerdown", () => {
+    if (euPlaying) stopEuPlay();
+  });
+  D(id).addEventListener("input", () => {
+    if (euPlaying) stopEuPlay();
+  });
+});
+document.querySelectorAll("[data-nudge=wd],[data-nudge=tilt],#b-wdc,#b-stagezero,#b-to0,#b-totheta,#b-fine77").forEach((btn) => {
+  btn.addEventListener("pointerdown", () => {
+    if (euPlaying) stopEuPlay();
+  });
+});
+syncEuGuide();
 D("b-play").onclick = () => {
   g.prog >= 1 ? yi(0, true) : (g.playing = true, xa());
 };
@@ -7206,6 +7478,7 @@ document.querySelectorAll("[data-v]").forEach(btn=>{
  };
 });
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
+  stopEuPlay();
   window.gridPage?.toggle(n.dataset.t==="post");if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
 });
 {
@@ -7777,7 +8050,8 @@ function draw(){
  const i=m.piece;if(hidden&&mode!==3&&(i>=0||m.dynamic))return;
  if(i>=0){
  sampleTarget(i);
- if(moved(i)||mode===3){if(gl)gl.clear(gl.DEPTH_BUFFER_BIT);else depth.fill(-Infinity)}
+ // Keep Grid/post depth so a moving lamella occludes naturally instead of always drawing on top.
+ if(mode===3){if(gl)gl.clear(gl.DEPTH_BUFFER_BIT);else depth.fill(-Infinity)}
  }
  const T=transform(i);if(gl)drawGPU(m,T);else raster(m,T)
  }
@@ -7831,7 +8105,7 @@ function positionUI(){
  $('weld').setAttribute('aria-pressed',highlight&&!hidden);
  $('home').textContent=cmp?'重設位置與角度':'視角歸位';
  $('key').textContent=cmp?'一般 ／ PV　同倍率':(silver?'◇▶◀○':'ABCD')[slot]+' 柱 · '+(!mode?'空載':hidden?'已隱藏':detached?'自由移動':mode===1?'直立':'PV');
- $('copy').textContent=cmp?'拖動試片調整位置，拖曳空白處同步旋轉。':view<2?'點選柱子放大，或用雙指移動、縮放整座載網。':!mode?'拖曳旋轉載網，切換柱位查看不同柱頭。':detached?'虛線指向原焊點。點「貼回」復位。':grooved()?'M 字柱可選峰頂或凹槽。':'點「拉開」查看接合位置。'
+ $('copy').textContent=cmp?'拖動試片調整位置，拖曳空白處同步旋轉。':view<2?'點選柱子放大，或按「全銅網」查看整片載網。':!mode?'拖曳旋轉載網，切換柱位查看不同柱頭。':detached?'虛線指向原焊點。鏡頭固定在柱子上，試片相對 Grid 移動。點「貼回」復位。':grooved()?'M 字柱可選峰頂或凹槽。':'點「拉開」查看接合位置。'
 }
 function ui(){
  const cmp=mode===3;
@@ -7888,21 +8162,22 @@ function detect([x,y],pad){
  }
  return res
 }
-// Model-space offset of the point under the viewport centre.
+// Orbit around the current Grid/post view target. Never chase the moving lamella.
 function orbitOrigin(){
- const xy=sub(mul(R[1],move[1]*H/scale),mul(R[0],move[0]*W/scale));
- let depthAtCenter=0,nearest=Infinity;
- if(!hidden&&mode!==3)for(const [i,obj] of pieces.entries()){
-  const foot=guides.find(g=>g.id===i)?.foot;
-  if(!foot)continue;
-  const mid=[pos[slot]+obj.mid,foot[1]+(mode===1?tall/2:span/2),-.1];
-  const d=sub(add(mid,obj.delta),center),v=sub(d,xy);
-  const distance=Math.hypot(dot(R[0],v),dot(R[1],v));
-  if(distance<nearest&&(distance<.68||distance*scale<Math.min(W,H)*(view>=2?.55:.14))){
-   nearest=distance;depthAtCenter=dot(R[2],d)
+ return sub(mul(R[1],move[1]*H/scale),mul(R[0],move[0]*W/scale));
+}
+function dragPiece(i,dx,dy){
+ const obj=pieces[i];
+ if(lock85>=0){
+  const axis=lock85===0?[1,0,0]:lock85===1?[0,1,0]:[0,0,1];
+  const ax=scale*dot(R[0],axis),ay=-scale*dot(R[1],axis),den=ax*ax+ay*ay;
+  if(den>1e-6){
+   obj.delta=add(obj.delta,mul(axis,(dx*ax+dy*ay)/den));
+   return;
   }
  }
- return add(xy,mul(R[2],depthAtCenter))
+ // Free view: move in the current camera plane so the Grid stays fixed.
+ obj.delta=add(obj.delta,sub(mul(R[0],dx/scale),mul(R[1],dy/scale)));
 }
 // The chamber uses one turn per viewport height and 12% damping per update.
 const damping=.12;
@@ -8030,8 +8305,7 @@ cv.onpointermove=e=>{
  drag.started=true;pts.set(e.pointerId,q);
  if(drag.shift){slideX+=dx*cv.clientWidth/W;slideY+=dy*cv.clientHeight/H;advance();changed()}
  else if(drag.i>=0){
- const obj=pieces[drag.i];
- obj.delta=add(obj.delta,sub(mul(R[0],dx/scale),mul(R[1],dy/scale)));
+ dragPiece(drag.i,dx,dy);
  if(!drag.shown){positionUI();drag.shown=true}schedule(true)
  }else if(lock85>=0)locked85(dx,dy,p);else{orbit(dx,dy);changed()}
 };
