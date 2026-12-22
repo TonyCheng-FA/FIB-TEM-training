@@ -309,7 +309,10 @@ button:disabled{opacity:.38}
 .euBox{background:#19212b;border:1px solid #445159;border-radius:12px;padding:10px 11px 11px;margin:8px 0 4px}
 .euHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .euHead strong{color:#edc3a0;font-size:14.5px}
+.euHeadBtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .euHead button{background:#77533f;color:#fff;border:1px solid #d4a987;border-radius:9px;padding:6px 10px;font-size:13px;font-family:inherit;min-height:34px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#eu-auto{background:#363c42;border-color:#54636b;color:#edece4}
+#eu-auto[aria-pressed=true]{background:#7f1d1d;border-color:#f87171;color:#ffe4e4}
 .euSteps button,.euBox .btns button{font-family:inherit}
 .euLead{margin:0 0 8px;font-size:13px;line-height:1.6;color:#dce3df}
 .euSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
@@ -835,7 +838,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
         <div class="row"><label for="sy">Y 平移<br><small>（示意）</small></label><input id="sy" type="range" min="-2.5" max="2.5" step="0.05" value="0"><span class="val" id="v-sy">0.00</span></div></details>        <div class="note" id="n-on">目前在交會點高度（eucentric，WD = <b id="wdc">4.0</b> mm）：兩束打在同一點，傾斜時觀察點不會跑掉。</div>
         <div class="note" id="n-off" style="display:none">不在交會點高度：E-beam 與 I-beam 落點相距 <b id="n-sep">0</b> mm；傾到目前角度，觀察點在 SEM 影像中偏移 <b id="n-shift">0</b> mm。所以要先調好 eucentric 高度（WD = <b id="wdc2">4.0</b> mm）。</div>
         <div class="euBox" id="eu-box">
-          <div class="euHead"><strong>Eucentric Height 步驟</strong><button type="button" id="eu-start">開始：Z 偏低</button></div>
+          <div class="euHead"><strong>Eucentric Height 步驟</strong><div class="euHeadBtns"><button type="button" id="eu-auto" aria-pressed="false">自動示範</button><button type="button" id="eu-start">開始：Z 偏低</button></div></div>
           <p class="euLead">先把 Z 設得稍微低一點（WD 5.5 mm），在 0° 確認目標點在視野中心。接著依序傾到 20°、40°、52°。目標偏移時<strong>只調 Z</strong>（↑ 上升、WD 變小），不要動 X／Y。也可直接拉 WD 滑桿，畫面會即時顯示是否到達 eucentric height。</p>
           <div class="euSteps" id="eu-steps" role="group" aria-label="Eucentric Height 步驟">
             <button type="button" data-eu="0">0°</button>
@@ -7145,12 +7148,96 @@ D("b-r90").onclick = () => ys(90);
 D("b-rm").onclick = () => ys(g.rot - 15);
 D("b-rp").onclick = () => ys(g.rot + 15);
 D("wd").addEventListener("input", (n) => ua(parseFloat(n.target.value)));
-D("b-stagezero").onclick = () => jm();
-D("b-totheta").onclick = () => ti(_e);
-D("b-to0").onclick = () => ti(0);
-D("b-wdc").onclick = () => ua(Xs);
-const EU_STEPS = [0, 20, 40, 52], EU_LOW_WD = 5.5;
-let euStep = -1, euStarted = false;
+D("b-totheta").onclick = () => {
+  stopEuPlay();
+  ti(_e);
+};
+D("b-to0").onclick = () => {
+  stopEuPlay();
+  ti(0);
+};
+D("b-wdc").onclick = () => {
+  stopEuPlay();
+  ua(Xs);
+};
+D("b-stagezero").onclick = () => {
+  stopEuPlay();
+  jm();
+};
+const EU_STEPS = [0, 20, 40, 52], EU_LOW_WD = 5.5, EU_COARSE_WD = 4.3;
+let euStep = -1, euStarted = false, euPlaying = false, euPlayGen = 0, euPlayTimer = 0, euPlayRaf = 0, euPlayNote = "", euPlayWaitResolve = null, euPlayAnimResolve = null;
+function setEuAutoBtn() {
+  const btn = D("eu-auto");
+  if (!btn) return;
+  btn.textContent = euPlaying ? "停止" : "自動示範";
+  btn.setAttribute("aria-pressed", String(euPlaying));
+}
+function stopEuPlay() {
+  if (!euPlaying && !euPlayTimer && !euPlayRaf) return;
+  euPlaying = false;
+  euPlayGen += 1;
+  euPlayNote = "";
+  if (euPlayTimer) {
+    clearTimeout(euPlayTimer);
+    euPlayTimer = 0;
+  }
+  if (euPlayRaf) {
+    cancelAnimationFrame(euPlayRaf);
+    euPlayRaf = 0;
+  }
+  if (euPlayWaitResolve) {
+    const resolve = euPlayWaitResolve;
+    euPlayWaitResolve = null;
+    resolve(false);
+  }
+  if (euPlayAnimResolve) {
+    const resolve = euPlayAnimResolve;
+    euPlayAnimResolve = null;
+    resolve(false);
+  }
+  Bn = null;
+  setEuAutoBtn();
+  syncEuGuide();
+}
+function euWait(ms, gen) {
+  return new Promise((resolve) => {
+    euPlayWaitResolve = resolve;
+    euPlayTimer = setTimeout(() => {
+      euPlayTimer = 0;
+      euPlayWaitResolve = null;
+      resolve(gen === euPlayGen && euPlaying);
+    }, ms);
+  });
+}
+function euAnimate(from, to, dur, apply, gen) {
+  return new Promise((resolve) => {
+    euPlayAnimResolve = resolve;
+    const t0 = performance.now();
+    const tick = (now) => {
+      if (gen !== euPlayGen || !euPlaying) {
+        euPlayRaf = 0;
+        euPlayAnimResolve = null;
+        resolve(false);
+        return;
+      }
+      const e = Math.min(1, (now - t0) / dur);
+      apply(from + (to - from) * ks(e));
+      if (e < 1) euPlayRaf = requestAnimationFrame(tick);
+      else {
+        euPlayRaf = 0;
+        euPlayAnimResolve = null;
+        apply(to);
+        resolve(true);
+      }
+    };
+    euPlayRaf = requestAnimationFrame(tick);
+  });
+}
+function setEuPlayNote(step, note) {
+  euStep = step;
+  euPlayNote = note;
+  syncEuGuide();
+}
 function euAtHeight() {
   return Math.abs(g.wd - Xs) < 0.051;
 }
@@ -7164,9 +7251,21 @@ function syncEuGuide() {
   const tilt = g.tilt, wd = g.wd, at = euAtHeight(), shift = euShiftText();
   document.querySelectorAll("#eu-steps [data-eu]").forEach((btn) => {
     const v = +btn.dataset.eu;
-    btn.classList.toggle("cur", euStarted && Math.abs(tilt - v) < 0.26);
-    btn.classList.toggle("done", euStarted && (v < tilt - 0.25 || (v === 52 && at && Math.abs(tilt - 52) < 0.26)));
+    const active = euPlaying ? EU_STEPS[euStep] : null;
+    btn.classList.toggle("cur", euStarted && (euPlaying ? v === active : Math.abs(tilt - v) < 0.26));
+    btn.classList.toggle("done", euStarted && (euPlaying ? v < active : (v < tilt - 0.25 || (v === 52 && at && Math.abs(tilt - 52) < 0.26))));
   });
+  if (euPlaying && euPlayNote) {
+    desc.innerHTML = euPlayNote;
+    if (at && Math.abs(tilt - 52) < 0.26) {
+      status.className = "note okc";
+      status.textContent = "已完成 eucentric height：WD " + St(wd, 1) + " mm，52° 時目標點不再移動，兩束落點重合。";
+    } else {
+      status.className = "note warnc";
+      status.textContent = "自動示範中。WD " + St(wd, 1) + " mm，傾角 " + St(tilt, 1) + "°，觀察點偏移 " + shift + " mm。只調 Z，不動 X／Y。";
+    }
+    return;
+  }
   if (!euStarted) {
     desc.innerHTML = "按「開始：Z 偏低」或 <b>0°</b>，從 WD 5.5 mm 開始練習。";
     status.className = "note";
@@ -7194,6 +7293,7 @@ function syncEuGuide() {
   }
 }
 function startEuGuide() {
+  stopEuPlay();
   euStarted = true;
   euStep = 0;
   ua(EU_LOW_WD);
@@ -7202,25 +7302,82 @@ function startEuGuide() {
   syncEuGuide();
 }
 function goEuStep(tilt) {
+  stopEuPlay();
   if (!euStarted) startEuGuide();
   euStep = EU_STEPS.indexOf(tilt);
   if (tilt === 0 && !euAtHeight() && Math.abs(g.wd - EU_LOW_WD) > 0.051 && g.tilt < 0.26) ua(EU_LOW_WD);
   ti(tilt);
   syncEuGuide();
 }
+async function runEuAuto() {
+  if (euPlaying) {
+    stopEuPlay();
+    return;
+  }
+  const gen = ++euPlayGen;
+  euPlaying = true;
+  euStarted = true;
+  setEuAutoBtn();
+  pd(0, 0);
+  ua(EU_LOW_WD);
+  Qn(0, true);
+  vi("front", true);
+  setEuPlayNote(0, "<b>0°</b>　起始：目標點在視野中心。Z 偏低，WD <b>5.5</b> mm，尚未在共心高度。");
+  if (!await euWait(1100, gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　正在傾到 20°。因為 Z 偏低，目標點會離開中心。");
+  if (!await euAnimate(g.tilt, 20, 800, (v) => Qn(v, true), gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　目標已偏移。接著<b>只調 Z</b> 做粗調，WD 從 5.5 mm 升到約 4.3 mm，不動 X／Y。");
+  if (!await euWait(1000, gen)) return;
+  if (!await euAnimate(g.wd, EU_COARSE_WD, 1000, (v) => ua(v), gen)) return;
+  setEuPlayNote(1, "<b>20°</b>　粗調完成。大部分偏移已拉回，接著傾到 40° 看殘餘偏移。");
+  if (!await euWait(800, gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　正在傾到 40°。較陡的傾角會把剩下的小偏移放大。");
+  if (!await euAnimate(g.tilt, 40, 800, (v) => Qn(v, true), gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　殘餘偏移出現了。繼續只微調 Z，把 WD 收到 4.0 mm。");
+  if (!await euWait(1000, gen)) return;
+  if (!await euAnimate(g.wd, Xs, 800, (v) => ua(v), gen)) return;
+  setEuPlayNote(2, "<b>40°</b>　微調完成，目標回到中心。最後傾到 52° 驗證。");
+  if (!await euWait(800, gen)) return;
+  setEuPlayNote(3, "<b>52°</b>　正在傾到 52°。若已在 eucentric height，目標點應保持不動。");
+  if (!await euAnimate(g.tilt, 52, 800, (v) => Qn(v, true), gen)) return;
+  ua(Xs);
+  Qn(52, true);
+  setEuPlayNote(3, "<b>52°</b>　驗證完成：目標點不再移動，E-beam 與 I-beam 落點重合（WD = 4.0 mm）。");
+  if (!await euWait(1200, gen)) return;
+  euPlaying = false;
+  euPlayNote = "";
+  setEuAutoBtn();
+  syncEuGuide();
+}
+D("eu-auto").onclick = () => runEuAuto();
 D("eu-start").onclick = () => startEuGuide();
 D("eu-align").onclick = () => {
+  stopEuPlay();
   if (!euStarted) euStarted = true;
   ua(Xs);
   syncEuGuide();
 };
 D("eu-next").onclick = () => {
+  stopEuPlay();
   if (!euStarted) return startEuGuide();
   const next = EU_STEPS.find((v) => v > g.tilt + 0.4);
   goEuStep(next == null ? 52 : next);
 };
 document.querySelectorAll("#eu-steps [data-eu]").forEach((btn) => {
   btn.onclick = () => goEuStep(+btn.dataset.eu);
+});
+["wd", "tilt"].forEach((id) => {
+  D(id).addEventListener("pointerdown", () => {
+    if (euPlaying) stopEuPlay();
+  });
+  D(id).addEventListener("input", () => {
+    if (euPlaying) stopEuPlay();
+  });
+});
+document.querySelectorAll("[data-nudge=wd],[data-nudge=tilt],#b-wdc,#b-stagezero,#b-to0,#b-totheta,#b-fine77").forEach((btn) => {
+  btn.addEventListener("pointerdown", () => {
+    if (euPlaying) stopEuPlay();
+  });
 });
 syncEuGuide();
 D("b-play").onclick = () => {
@@ -7321,6 +7478,7 @@ document.querySelectorAll("[data-v]").forEach(btn=>{
  };
 });
 document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
+  stopEuPlay();
   window.gridPage?.toggle(n.dataset.t==="post");if(n.dataset.t==="needle")be();D("body").scrollTop=0;document.querySelectorAll("#tabs button").forEach((t) => t.classList.toggle("on", t === n)), document.querySelectorAll("#body section").forEach((t) => t.classList.toggle("on", t.id === "s-" + n.dataset.t));
 });
 {
