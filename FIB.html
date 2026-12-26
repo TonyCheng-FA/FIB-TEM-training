@@ -269,6 +269,13 @@ button:disabled{opacity:.38}
 .fold77 summary::-webkit-details-marker{display:none}
 .fold77 summary:after{content:"";border:solid #b9c4c4;border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(45deg);margin-right:6px}
 .fold77[open] summary:after{transform:rotate(225deg)}
+.fold77 summary:has(.foldChev):after{display:none}
+.fold77 .foldChev{width:16px;height:16px;margin-left:auto;margin-right:4px;color:var(--muted,#b9c4c4);transition:transform var(--ease,150ms) ease}
+.fold77[open] .foldChev{transform:rotate(180deg)}
+#s-trench .secMain{background:var(--card,#27323b);border-radius:var(--r-lg,12px);padding:8px 10px 10px;margin:4px 0 8px;box-shadow:var(--hi,inset 0 1px 0 rgba(255,255,255,.07))}
+#s-trench .secMain>.sub{margin:0 0 6px;color:var(--accent,#edc3a0)}
+#s-trench .fold77{background:var(--card,#27323b);border:1px solid transparent;border-radius:var(--r-md,9px);padding:0 10px 2px;margin:6px 0;box-shadow:var(--hi,inset 0 1px 0 rgba(255,255,255,.07))}
+#s-trench .fold77[open]{padding-bottom:8px}
 .heading77 small,.ends77{font-size:12px;font-weight:400;color:#b9c4c4}
 .heading77 strong{margin-left:auto;color:#edc3a0;background:#554539;padding:4px 10px;border-radius:7px}
 .heading77 label:before{content:"";display:inline-block;background:#ff676a;border-radius:50%;width:9px;height:9px;margin-right:7px}
@@ -911,6 +918,7 @@ button .ico{margin-right:.28em}
         <div class="note">手動操作時，先在 0° 插入 Pt GIS，使用 E-beam 畫定位線。退出 Pt GIS，傾到 52° 再插入 C／W GIS，用 I-beam 沉積保護層。可選 C 或 W。預覽按鈕會自動切換 GIS。</div>
       </section>
       <section id="s-trench">
+<div class="secMain"><div class="sub">主要尺寸</div>
 <div id="work78" data-plane="top">
 <div class="bar78"><div class="switch78"><button data-plane78="top">俯視圖</button><button data-plane78="side">截面圖</button></div><strong>加工尺寸</strong><small>尺寸示意</small><button id="b-pdef">恢復尺寸</button></div>
 <div class="layout78"><div class="pics78">
@@ -918,15 +926,18 @@ button .ico{margin-right:.28em}
 <div><b>截面圖</b><svg id="side78" viewBox="0 0 300 156" aria-label="粗挖與薄化尺寸示意"></svg></div></div>
 <div><div class="chips78"><button data-key78="W">溝寬</button><button data-key78="L">溝長</button><button data-key78="D">溝深</button><button data-key78="P">保護層</button><button data-key78="T">試片</button></div><div class="row78" data-row78="W"><button data-key78="W">單側溝寬</button><output for="p-W" id="v-W"></output><button data-nudge="p-W" data-dir="-1" aria-label="單側溝寬 變窄">−</button><input aria-label="單側溝寬" id="p-W" type="range" step="0.05"><button data-nudge="p-W" data-dir="1" aria-label="單側溝寬 加寬">+</button></div><div class="row78" data-row78="L"><button data-key78="L">溝槽長度</button><output for="p-L" id="v-L"></output><button data-nudge="p-L" data-dir="-1" aria-label="溝槽長度 縮短">−</button><input aria-label="溝槽長度" id="p-L" type="range" step="0.05"><button data-nudge="p-L" data-dir="1" aria-label="溝槽長度 加長">+</button></div><div class="row78" data-row78="D"><button data-key78="D">溝槽深度</button><output for="p-D" id="v-D"></output><button data-nudge="p-D" data-dir="-1" aria-label="溝槽深度 變淺">−</button><input aria-label="溝槽深度" id="p-D" type="range" step="0.05"><button data-nudge="p-D" data-dir="1" aria-label="溝槽深度 加深">+</button></div><div class="row78" data-row78="P"><button data-key78="P">保護層寬</button><output for="p-P" id="v-P"></output><button data-nudge="p-P" data-dir="-1" aria-label="保護層寬 變窄">−</button><input aria-label="保護層寬" id="p-P" type="range" step="0.05"><button data-nudge="p-P" data-dir="1" aria-label="保護層寬 加寬">+</button></div><div class="row78" data-row78="T"><button data-key78="T">試片厚度</button><output for="p-T" id="v-T"></output><button data-nudge="p-T" data-dir="-1" aria-label="試片厚度 變薄">−</button><input aria-label="試片厚度" id="p-T" type="range" step="0.01"><button data-nudge="p-T" data-dir="1" aria-label="試片厚度 加厚">+</button></div></div></div>
 <div id="tip78"></div></div>
-<details class="fold77"><summary>目標點位置與深度</summary><div class="depth77"><div class="heading77"><label for="t-z">目標點深度</label><b id="v-tz"></b><small>示意單位</small><strong id="v-tlayer"></strong></div>
+</div>
+<details class="fold77"><summary>切割位置<svg class="ico foldChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="depth77"><div class="heading77"><label for="t-z">目標點深度</label><b id="v-tz"></b><small>示意單位</small><strong id="v-tlayer"></strong></div>
 <div class="layers77" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>基板</span><i></i></div><div class="rail77"><button data-nudge="t-z" data-dir="-1" aria-label="目標點深度減少 0.01">−</button><input id="t-z" type="range" step="0.01" style="direction:rtl"><button data-nudge="t-z" data-dir="1" aria-label="目標點深度增加 0.01">+</button></div><div class="ends77"><span>淺　0.06</span><button id="resetDepth77">預設 0.06</button><span>1.70　深</span></div></div>        <div class="row"><label for="t-x">X 位置</label><input id="t-x" type="range" step="0.05"><span class="val" id="v-tx"></span></div>
-        <div class="row"><label for="t-y">Y 位置</label><input id="t-y" type="range" step="0.05"><span class="val" id="v-ty"></span></div>        <div class="btns"><button id="b-tdef">目標點恢復預設</button></div></details><div class="desc" id="t-warn"></div>        <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div><div class="desc" id="t-fate"></div>
+        <div class="row"><label for="t-y">Y 位置</label><input id="t-y" type="range" step="0.05"><span class="val" id="v-ty"></span></div>        <div class="btns"><button id="b-tdef">目標點恢復預設</button></div><div class="desc" id="t-warn"></div>        <div class="btns"><button id="b-align" class="pri">移動載台對準目標</button><button id="b-stage0">載台回到原位</button></div><div class="desc" id="t-fate"></div></details>
+<details class="fold77"><summary>原理說明<svg class="ico foldChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="sub">切向（薄片 vs 金屬線）</div>
         <div class="desc" id="t-cutdir"></div>
         <div class="sub">載台對準</div>
         <div class="desc" id="t-align"></div>
         <div class="note">(a) 加工中心偏離：<b id="v-toff">0.00</b>（示意）｜載台平移：<b id="v-stage">(0.00, 0.00)</b></div>
         <div class="note">數值為示意單位，比例放大，非實際 µm 尺寸。移動目標點只會移動樣品內的紅點。教具以對準後的 Mark 位置作為保護層與溝槽中心，所以要先按「移動載台對準目標」再加工；沒對準就加工，紅點會留在薄片旁（切偏）。</div>
+</details>
       </section>
       <section id="s-needle">
         <div class="btns"><button class="pri" id="nd-in">伸出探針</button><button id="nd-out">收回探針</button></div>
