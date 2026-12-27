@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "材料分析 3D 教具｜TEM 與 FIB",
+  "short_name": "FIB/TEM 教具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#19212b",
+  "theme_color": "#19212b",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
