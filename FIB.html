@@ -568,6 +568,10 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 #tabscroll.more #tabcue{display:block}
 #tabcue::before{content:"";position:absolute;right:5px;top:50%;width:18px;height:18px;transform:translateY(-50%);border-radius:50%;background:rgba(25,33,43,.72);box-shadow:0 0 0 1px rgba(237,195,160,.42)}
 #tabcue::after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-4px;border-top:1.7px solid #edc3a0;border-right:1.7px solid #edc3a0;transform:rotate(45deg)}
+#tabcueL{display:none;position:absolute;top:0;left:0;bottom:6px;width:52px;pointer-events:none;z-index:2;background:linear-gradient(270deg,rgba(25,34,42,0) 0%,rgba(25,34,42,.42) 34%,#19222a 76%)}
+#tabscroll.moreL #tabcueL{display:block}
+#tabcueL::before{content:"";position:absolute;left:5px;top:50%;width:18px;height:18px;transform:translateY(-50%);border-radius:50%;background:rgba(25,33,43,.72);box-shadow:0 0 0 1px rgba(237,195,160,.42)}
+#tabcueL::after{content:"";position:absolute;left:11px;top:50%;width:6px;height:6px;margin-top:-4px;border-top:1.7px solid #edc3a0;border-left:1.7px solid #edc3a0;transform:rotate(-45deg)}
 @media(max-width:760px),(max-height:540px) and (max-width:1024px) and (pointer:coarse){
  #stage #quickViews{bottom:4px}
  #stage #quickViews button{min-height:31px;border-radius:7px}
@@ -611,6 +615,20 @@ button .ico{margin-right:.28em}
 @media(min-width:900px) and (min-height:541px){
  #hud{pointer-events:none;max-width:min(320px,42%)}
  #hud .hudToggle{pointer-events:auto}
+}
+@media (max-width:899.98px){
+ #stage #compass72{top:auto;right:max(6px,env(safe-area-inset-right));bottom:56px;width:44px;height:44px;font-size:8px;z-index:4}
+ #stage #stepnote{top:auto;right:max(6px,env(safe-area-inset-right));bottom:105px;font-size:10px;line-height:1.25;padding:2px 6px;border-radius:7px;max-width:44%;z-index:4}
+}
+@media (max-width:899.98px){
+ @container (max-height:260px){
+  #stage #compass72{bottom:45px}
+  #stage #stepnote{bottom:94px}
+ }
+}
+@media(max-width:760px),(max-height:540px) and (max-width:1024px) and (pointer:coarse){
+ #stage #compass72{bottom:41px;width:44px;height:44px;font-size:8px}
+ #stage #stepnote{bottom:90px}
 }
 </style>
 <style>
@@ -671,7 +689,7 @@ button .ico{margin-right:.28em}
 #app.side84{flex-direction:row;position:relative}
 #app.side84 #stage{flex:1 1 0;min-width:0;height:100%}
 #app.side84 #panel{position:relative;flex:0 0 var(--sideW);width:var(--sideW);max-height:100%!important;height:100%!important;min-width:0;min-height:0;border:0;border-left:1px solid #536263;overflow:visible;z-index:15}
-#app.side84 #handle,#app.side84 #tabcue,#app:not(.side84) #dockClose{display:none!important}
+#app.side84 #handle,#app.side84 #tabcue,#app.side84 #tabcueL,#app:not(.side84) #dockClose{display:none!important}
 #app.side84 #dockGrip{display:grid;place-items:center;position:absolute;inset:0 auto 0 -6px;width:11px;touch-action:none;cursor:ew-resize;z-index:5}
 #dockGrip:before{content:"";background:#748981;width:4px;height:50px;border-radius:5px}
 #dockGrip:hover:before,#dockGrip:focus-visible:before,#dockGrip:active:before{background:#c1e5d4;height:76px}
@@ -858,6 +876,7 @@ button .ico{margin-right:.28em}
       <button data-t="show">顯示</button>
       <button data-t="help">說明</button>
     </div>
+    <div id="tabcueL" aria-hidden="true"></div>
     <div id="tabcue" aria-hidden="true"></div>
     </div>
     <div id="body"><div class="inner">
@@ -6430,21 +6449,27 @@ function compass72(){
  const inv=Me.quaternion.clone().invert();
  const points=parts72.map(p=>p.axis.clone().applyQuaternion(inv));
  if(dock73.classList.contains('open'))points.forEach((v,i)=>menu85(axisBtns72[i],dragVector85(v.x,v.y,v.z)));
- const dots=points.map(v=>({x:v.x*34,y:-v.y*34}));
+ const compact=D("compass72").clientWidth>0 && D("compass72").clientWidth<=48;
+ const reach=compact?31.5:34, sep=compact?26:23, dotR=compact?12.4:10, labelY=compact?6.3:4.6, labelSize=compact?"8px":"13px";
+ const dots=points.map(v=>({x:v.x*reach,y:-v.y*reach}));
  // Separate projected labels near an edge-on view; keep each leader anchored to the origin.
  for(let i=0;i<3;i++)for(let j=0;j<i;j++){
    const a=dots[i],b=dots[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-   if(d>=23)continue;
+   if(d>=sep)continue;
    const u=a.x+b.x,w=a.y+b.y,r=Math.hypot(u,w)||1;
-   const shift=Math.sqrt(23*23-d*d)/2*(dx*(-w)+dy*u>=0?1:-1);
+   const shift=Math.sqrt(sep*sep-d*d)/2*(dx*(-w)+dy*u>=0?1:-1);
    a.x-=w/r*shift;a.y+=u/r*shift;b.x+=w/r*shift;b.y-=u/r*shift;
  }
  for(const [idx,p] of parts72.entries()){
   const v=points[idx],{x,y}=dots[idx];
   p.line.setAttribute("x2",x);p.line.setAttribute("y2",y);
   p.line.setAttribute("stroke-dasharray",v.z<-.05?"3 3":"none");
+  p.line.setAttribute("stroke-width",compact?"2.4":"2");
   p.group.setAttribute("transform","translate("+x+","+y+")");
+  p.dot.setAttribute("r",dotR);
   p.dot.setAttribute("fill",p.name===lock72?p.color:"#13233c");
+  p.label.setAttribute("y",labelY);
+  p.label.style.fontSize=labelSize;
   p.label.setAttribute("fill",p.name===lock72?"#0b1424":p.color);
   p.group.setAttribute("opacity",v.z<-.05&&lock72!==p.name ? .72 : 1);
  }
@@ -7741,6 +7766,7 @@ detail75(false);window.__fib.ready = true;
     const slack = tabs.scrollWidth - tabs.clientWidth;
     const atEnd = tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 3;
     wrap.classList.toggle("more", slack > 3 && !atEnd);
+    wrap.classList.toggle("moreL", slack > 3 && tabs.scrollLeft > 3);
   };
   tabs.addEventListener("scroll", cue, { passive: true });
   window.addEventListener("resize", cue);
@@ -8390,7 +8416,7 @@ window.gridPage={active:()=>active,reset:resetView,toggle(on){
 (()=>{
  const tab=document.querySelector('#tabs [data-t=post]');
  if(!window.__fib?.ready){
-   document.querySelectorAll('#tabs button:not([data-t=post]),#handle,#tabcue').forEach(el=>el.style.display='none');
+   document.querySelectorAll('#tabs button:not([data-t=post]),#handle,#tabcue,#tabcueL').forEach(el=>el.style.display='none');
    document.querySelectorAll('#body section').forEach(el=>el.classList.toggle('on',el.id==='s-post'));
    document.getElementById('view62').onclick=()=>gridPage.reset();
    document.getElementById('all62').onclick=()=>location.reload();
