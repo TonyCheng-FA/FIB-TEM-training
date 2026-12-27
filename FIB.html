@@ -5339,14 +5339,6 @@ var $u = new Je({ color: 7314128, metalness: 0.55, roughness: 0.28, envMapIntens
 na.position.z = gm;
 na.renderOrder = 3;
 te.add(na);
-function noseRings(nose, color) {
-  const mat = new Ye({ color: color, transparent: true, opacity: 0.9, depthWrite: false });
-  const g = new se();
-  const tip = new Ft(new Oc(nose.r0, 0.032, 8, 48), mat); tip.rotation.x = Math.PI / 2; g.add(tip);
-  const back = new Ft(new Oc(nose.r1, 0.038, 8, 48), mat); back.rotation.x = Math.PI / 2; back.position.z = nose.coneH + nose.cylH; g.add(back);
-  return g;
-}
-var naRing = noseRings(me.E_NOSE, 0x8fd0ff); naRing.position.z = gm; naRing.renderOrder = 4; te.add(naRing);
 var gl = new se();
 gl.rotation.y = It(_e);
 te.add(gl);
@@ -5354,7 +5346,6 @@ var ia = new Ft(bm(me.I_NOSE), ju);
 ia.position.z = mm;
 ia.renderOrder = 3;
 gl.add(ia);
-var iaRing = noseRings(me.I_NOSE, 0xffc08f); iaRing.position.z = mm; iaRing.renderOrder = 4; gl.add(iaRing);
 var vb = new P(0, 0, Xs), Qu = new P(...Fs()), td = Qu.clone().multiplyScalar(xb);
 function ed(n) {
   let t = new se(), e = new Ft(new Ze(0.022, 0.022, 1, 12, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5), new Ye({ color: n })), i = new Ye({ color: n, transparent: true, opacity: 0.2, depthWrite: false, blending: Sd, side: gn }), s = new Ft(new Ze(0.16, 0.028, 1, 18, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5), i);
@@ -5841,7 +5832,7 @@ function kn() {
   let i = t === "ebeam", s = t === "ibeam", r = i || s;
   Qo.visible = n.ebeam && Qo.userData.under !== false && !i, Vs.visible = n.ibeam && !Yr() && !s, od.visible = n.ebeam && !r;
   for (let [l, h] of [[Qo, s], [Vs, i]]) l.children[0].visible = !h, l.userData.glowMat.opacity = h ? 0.08 : l === Vs && Math.abs(_e - g.tilt) < 0.26 ? 0.42 : 0.2;
-  na.visible = n.cols && !i, ia.visible = n.cols && !s, naRing.visible = na.visible, iaRing.visible = ia.visible, $u.opacity = r ? 0.1 : 0.3, ju.opacity = r ? 0.1 : 0.3;
+  na.visible = n.cols && !i, ia.visible = n.cols && !s, $u.opacity = r ? 0.1 : 0.3, ju.opacity = r ? 0.1 : 0.3;
   let a = r || t === "under";
   Cm.visible = !r, cm.g.visible = n.axes && !a, lm.g.visible = n.axes && !a, Jr.visible = n.stage, _l.visible = n.stage, Sm.visible = n.stage, ui.visible = n.sample, js.visible = n.guides && !e, Kr.visible = n.guides;
   let o = n.labels;
