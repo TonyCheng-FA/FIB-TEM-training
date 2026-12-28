@@ -6,8 +6,14 @@
 <meta name="theme-color" content="#19212b">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./favicon.ico" type="image/x-icon">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>材料分析 3D 教具｜TEM 與 FIB</title>
 <script defer src="./analytics.js" data-page="home"></script>
+<script>window.addEventListener("load",function(){if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(function(){})})</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#19212b;color:#efece3;font:16px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(32px,7vh,90px) max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));-webkit-text-size-adjust:100%}
