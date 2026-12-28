@@ -4958,7 +4958,7 @@ function Cu(n, t, e = [0, 0], i = 0) {
 var Up = (n, t) => {
   let e = ko[n].toLocal(t);
   return qp(e[0], e[1], e[2], ko[n].N);
-}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 0.4], P: [0.1, 1.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16, P: 0.9 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: Jc[1] });
+}, Go = Object.freeze({ W: [0.4, 1.2], L: [1, 3], D: [0.6, 1.8], T: [0.04, 1.6], P: [0.1, 1.4] }), Zc = Object.freeze({ W: 0.8, L: 2, D: 1.3, T: 0.16, P: 0.9 }), Jc = Object.freeze([-1.7, -0.06]), Vo = Object.freeze({ x: 0, y: 0, z: Jc[1] });
 function Kc(n, t = Vo, e = null, i = 0) {
   let s = {};
   for (let q in Go) s[q] = Be(Number.isFinite(+n[q]) ? +n[q] : Zc[q], ...Go[q]);
@@ -5004,7 +5004,7 @@ function Fi(n, t = 0, e = 0) {
   let s = (+t).toFixed(4) + "/" + e;
   if (i.has(s)) return i.get(s);
   let r = Kp(t, e), a = Math.hypot(r[0], r[2]), o = r[0] <= 0 ? 1 : -1, c = Math.abs(r[0]) / a, l = -r[2] / a, h = Ui(Math.atan2(c, l)), u = n.a, d = n.D, f = d + n.UC, _ = -f, x = (F, q) => o * F * l - q * c, m = c > 1e-6 ? 2 * u * l / c - d + Os.EXIT : 1 / 0, p = m <= -Os.TOPM, v = Ui(Math.atan2(2 * u, d - Os.EXIT - Os.TOPM)), y = p ? x(-o * u, -d + Os.EXIT) : x(o * u, -d), M = { uLo: y, uHi: y + Os.KERF, zTop: p ? m : -d, zStop: _ }, C = -u * l, S = u * l + f * c, R = { uLo: C - 0.03, uHi: S + 0.03, zTop: 0.08, zStop: _ }, O = { uLo: C + Os.TAB_U, uHi: S + 0.03, zTop: 0.08, zStop: _ }, b;
-  p ? b = (Math.abs(e) > 1 ? "I-beam 在薄片截面上的投影與法線夾 " : "I-beam 與樣品法線夾 ") + h.toFixed(1) + "°，斜著從薄片底下穿過，可以把薄片底部切開。" : c < 0.02 && Math.abs(e) > 1 ? b = "此角度無法底切，因為 I-beam 順著薄片長軸打進來（R 比加工時轉了 " + (+e).toFixed(0) + "°），在薄片截面上等於垂直往下挖，打不到薄片正下方。請把 R 轉回加工時的角度，並傾回 0°。" : c < 0.02 ? b = "此角度無法底切，因為 I-beam 幾乎垂直樣品面（夾 " + h.toFixed(1) + "°），只會往正下方挖深溝底，打不到薄片正下方。請傾回 0°（I-beam 與法線夾 52°）。" : Math.abs(e) > 1 ? b = "此角度無法底切，因為 R 比加工時轉了 " + (+e).toFixed(0) + "°，I-beam 在薄片截面上的投影只斜 " + h.toFixed(1) + "°（要 ≥ " + v.toFixed(1) + "°），切不到薄片底下。請把 R 轉回加工時的角度，並傾回 0°。" : b = "此角度無法底切，因為 I-beam 與樣品法線只夾 " + h.toFixed(1) + "°，斜線從迎光面進去時離頂面太近（要 ≥ " + v.toFixed(1) + "°，載台傾角 ≤ " + (_e - v).toFixed(1) + "°），切不到薄片底下。";
+  p ? b = (Math.abs(e) > 1 ? "I-beam 在薄片截面上的投影與法線夾 " : "I-beam 與樣品法線夾 ") + h.toFixed(1) + "°，斜著從薄片底下穿過，可以把薄片底部切開。" : c < 0.02 && Math.abs(e) > 1 ? b = "此角度無法底切，因為 I-beam 順著薄片長軸打進來（R 比加工時轉了 " + (+e).toFixed(0) + "°），在薄片截面上等於垂直往下挖，打不到薄片正下方。請把 R 轉回加工時的角度，並傾回 0°。" : c < 0.02 ? b = "此角度無法底切，因為 I-beam 幾乎垂直樣品面（夾 " + h.toFixed(1) + "°），只會往正下方挖深溝底，打不到薄片正下方。請傾回 0°（I-beam 與法線夾 52°）。" : v > _e ? b = "此尺寸無法底切：試片太厚（或溝槽不夠深），即使載台在 0°（I-beam 與法線夾 52°），斜線仍切不到薄片底下（需 ≥ " + v.toFixed(1) + "°）。請先將試片調薄或加深溝槽。" : Math.abs(e) > 1 ? b = "此角度無法底切，因為 R 比加工時轉了 " + (+e).toFixed(0) + "°，I-beam 在薄片截面上的投影只斜 " + h.toFixed(1) + "°（要 ≥ " + v.toFixed(1) + "°），切不到薄片底下。請把 R 轉回加工時的角度，並傾回 0°。" : b = "此角度無法底切，因為 I-beam 與樣品法線只夾 " + h.toFixed(1) + "°，斜線從迎光面進去時離頂面太近（要 ≥ " + v.toFixed(1) + "°，載台傾角 ≤ " + (_e - v).toFixed(1) + "°），切不到薄片底下。";
   let A = { tilt: +t, rot: e, d: r, sg: o, sinb: c, cosb: l, beta: h, ok: p, entryZ: m, betaMin: v, maxTilt: _e - v, under: M, sideFull: R, sideTab: O, U: x, reason: b };
   return i.set(s, A), A;
 }
@@ -6271,7 +6271,8 @@ function draw78(){
  const d=Math.min(4,len/3);
  return group(key,`<g transform="translate(${x} ${y}) rotate(${vertical?90:0})">`+line(0,0,len,0,c)+line(0,-4,0,4,c)+line(len,-4,len,4,c)+`<path d="M0 0L${d} -3v6Z M${len} 0l-${d} -3v6Z" fill="${c}"/>`+rect(0,-8,len,16,"transparent")+"</g>"+txt(lx,ly,label,c,anchor))
  };
- const w=W*25,h=Tr*25/2,p=P*25/2,l=L*53,x=150-l/2,y=85;
+ const yScale=Math.min(25,56/Math.max(Z.XS,1e-6)),xScale=Math.min(58,140/Math.max(Z.XS,1e-6));
+ const w=W*yScale,h=Tr*yScale/2,p=P*yScale/2,l=L*53,x=150-l/2,y=85;
  const trench=k==="W"||k==="L"||k==="D";
  let top="";
  for(const sign of [-1,1]){
@@ -6284,9 +6285,9 @@ function draw78(){
  top+=dim("L",x,21,l,false,"溝長 "+L.toFixed(2),150,14);
  top+=dim("W",x+l+14,y+h,w*1.6,true,"開口",x+l+20,y+h+w*.8+5,"start");
  top+=dim("P",x-11,y-p,2*p,true,"保護層",x-16,y+4,"end");
- if(Math.abs(ty)*53<142&&Math.abs(tx)*25<62)top+=pin(150+ty*53,y+tx*25);
+ if(Math.abs(ty)*53<142&&Math.abs(tx)*yScale<62)top+=pin(150+ty*53,y+tx*yScale);
  D("top78").innerHTML=top;
- const a=Tr*29,t=T*29,u=W*58,cap=P*29,z=37,d=depth*50,outer=a+1.6*u;
+ const a=Tr*xScale/2,t=T*xScale/2,u=W*xScale,cap=P*xScale/2,z=37,d=depth*50,outer=a+1.6*u;
  let side="";
  for(const [lo,hi,color] of [[0,.15,"#7fb2e5"],[.15,.35,"#c3c9d3"],[.35,.6,"#8fd18f"],[.6,.85,"#e0a96d"],[.85,2.32,"#52637b"]])side+=rect(8,z+lo*50,284,(hi-lo)*50,color);
  for(const sign of [-1,1]){
@@ -6302,7 +6303,7 @@ function draw78(){
  side+=dim("D",18,z,d,true,"溝深",25,z+d/2+5,"start");
  side+=dim("W",150+a,z+d+7,u*1.6,false,"開口 "+(1.6*W).toFixed(2),150+a+u*.8,z+d+22);
  side+=group("T",line(150-t,z+d*.75,116,139,mint)+txt(114,146,"試片 "+T.toFixed(2),mint,"end"));
- if(Math.abs(tx)*58<140&&Math.abs(ty)<L/2)side+=pin(150+tx*58,z-tz*50);
+ if(Math.abs(tx)*xScale<140&&Math.abs(ty)<L/2)side+=pin(150+tx*xScale,z-tz*50);
  D("side78").innerHTML=side;
  const notes={W:"單側開口為溝寬設定值的 1.6 倍，平底寬為 0.6 倍。",L:"溝槽與保護層等長，兩端同步伸縮。",D:"靠近試片的槽底最深，外側分五階升至表面。",P:"紫框為沉積範圍，實色為粗挖後留下的保護層。",T:"綠框為預計薄化區，粗挖時兩側各多留 0.12。"};
  D("tip78").innerHTML=notes[k]+(P<Tr-1e-6?" <b>保護層未覆蓋整個粗挖薄壁。</b>":"");
