@@ -31,6 +31,13 @@ html,body{margin:0;height:100%;background:var(--bg,#19212b);color:var(--ink,#ede
 #hud .e{color:#6cc0ff}#hud .i{color:#ffa35c}
 #hud .bad,#hud .bad b{color:#ff7b7b}#hud .warnc,#hud .warnc b{color:#ffd24d}
 @media (max-width: 899.98px) { #hud { display: none !important; } }
+@media (max-width: 899.98px) {
+ #s-gis.on{display:flex;flex-direction:column}
+ #s-gis .sub,#s-gis .btns{order:0}
+ #g-status,#g-pt,#g-msg,#s-gis .note{order:10}
+ #g-status{margin-top:8px}
+ #g-pt,#g-msg{margin-top:6px}
+}
 #stepnote{position:absolute;right:6px;top:6px;background:rgba(22,30,38,.76);border:1px solid #445159;border-radius:10px;padding:4px 8px;font-size:12px;pointer-events:none;color:#ffe9b0;max-width:34%}
 #banners{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none;width:max-content;max-width:96%}
 .banner{display:none;border-radius:999px;padding:4px 13px;font-weight:700;font-size:13.5px;white-space:nowrap}
@@ -7600,7 +7607,7 @@ document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
  bar.onpointermove=e=>{
   if(!drag||drag.id!==e.pointerId)return;
   let delta=drag.y-e.clientY;if(!skip&&Math.abs(delta)<(e.pointerType==="touch"?7:4))return;
-  skip=true;panel.classList.remove("closed");height(drag.h+delta);caption()
+  skip=true;panel.classList.remove("closed");height(drag.h+delta);caption();Ll()
  };
  bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
  bar.onclick=e=>{if(skip&&e.detail){skip=false;return}panel.classList.toggle("closed");caption();Ll()};
@@ -7610,11 +7617,18 @@ document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
 setTimeout(() => {
   D("hint").style.opacity = "0";
 }, 6e3);
+var LlW = 0, LlH = 0, LlR = 0;
 function Ll() {
-  let n = Math.max(1, Gu.clientWidth), t = Math.max(1, Gu.clientHeight);
+  let n = Math.max(1, Gu.clientWidth), t = Math.max(1, Gu.clientHeight), r = zi.getPixelRatio();
+  if (n === LlW && t === LlH && r === LlR) {
+    Ce();
+    return;
+  }
   zi.setSize(n, t, false), Me.aspect = n / t, Me.fov = n / t < 0.9 ? 44 : 38, Me.updateProjectionMatrix(), el = t;
   for (let e of Qs) ag(e);
-  Ce();
+  LlW = n, LlH = t, LlR = r;
+  if (g.post.phase !== "none" || g.ndl.phase === "lifted") hud46();
+  refresh793 = false, Vu = false, compass72(), Hm(), zi.render(ms, Me);
 }
 function ag(n) {
   let t = 2 / Me.projectionMatrix.elements[5];
