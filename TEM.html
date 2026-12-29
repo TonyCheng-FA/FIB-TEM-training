@@ -279,6 +279,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}th,td{bo
 #aaRead{font-size:12.5px;line-height:1.6;color:#dce3df;margin-top:6px}
 #aaRead b{color:#ffe9b0}
 #aaRead .dim{color:#b9c4c4}
+#aaRead .zoneNear,#aaRead .zoneNear b{color:#b1d5c1}
 #krow5{align-self:center;font-size:14px}
 #krow5 input{accent-color:#91bba8}
 #apHint{color:#ffdc93}
@@ -6170,12 +6171,14 @@ function updateAaUi(){
  const cutName={bl:'沿 BL 切，電子束沿 WL',wl:'沿 WL 切，電子束沿 BL',along:'沿 AA 切，電子束垂直 AA',perp:'垂直 AA 切，電子束平行 AA'}[M.aaCut]||'';
  const zoneName=n0.ang<0.05?aaFmt(n0.uvw):'離軸，最近 '+aaFmt(n0.uvw);
  const rows=near.filter(z=>z.ang<=25).slice(0,6).map(z=>aaFmt(z.uvw)+'　'+z.ang.toFixed(2)+'°').join('<br>');
+ const live=liveZoneInfo(),liveName=aaFmt(live.uvw),liveAng=live.ang.toFixed(2);
  dt('aaNear').hidden=!aaCut;dt('aaRef').hidden=!aaCut;
  dt('aaRead').innerHTML='<div>'+wafer+'</div><div>'+cutName+(aaCut?'｜θ <b>'+Number(M.aaTheta).toFixed(1)+'°</b>':'')+'</div>'
-  +'<div>目前晶帶軸：<b>'+zoneName+'</b></div>'
-  +'<div>電子束在 (001) 面內：<b>['+beam[0].toFixed(4)+' '+beam[1].toFixed(4)+' 0]</b></div>'
+  +'<div class="'+(live.close?'zoneNear':'')+'">目前（含傾轉）：≈ <b>'+liveName+'</b>，偏 <b>'+liveAng+'°</b></div>'
+  +'<div>切片時晶帶軸：<b>'+zoneName+'</b></div>'
+  +'<div>切片時（未傾轉）電子束：<b>['+beam[0].toFixed(4)+' '+beam[1].toFixed(4)+' 0]</b></div>'
   +'<div>(00l) 系統列垂直電子束：002 禁止，004 允許，且仍在零階勞厄區。</div>'
-  +(aaCut?'<div>最近低指數晶帶（|u|,|v|,|w| ≤ 4）：<br>'+rows+'</div>'
+  +(aaCut?'<div>未傾轉時最近低指數晶帶（|u|,|v|,|w| ≤ 4）：<br>'+rows+'</div>'
    +(tNear?'<div>傾到 '+aaFmt(n0.uvw)+'：α <b>'+tNear.alpha.toFixed(2)+'°</b>，β <b>'+tNear.beta.toFixed(2)+'°</b></div>':'')
    +(tRef?'<div>傾到 '+aaFmt(aaReduce(...ref))+'：α <b>'+tRef.alpha.toFixed(2)+'°</b>，β <b>'+tRef.beta.toFixed(2)+'°</b></div>':''):'<div>BL／WL 切法已在晶帶軸上，不必再傾轉。</div>');
  if(aaCut)dt('aaRef').textContent='傾到 '+aaFmt(aaReduce(...ref));
