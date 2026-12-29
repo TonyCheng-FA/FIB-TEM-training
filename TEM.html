@@ -800,6 +800,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
 .ico{display:inline-block;width:1em;height:1em;vertical-align:-.18em;flex:none;pointer-events:none}
 .axisT7,#apT7,.tg label,#complist button{box-shadow:var(--hi,inset 0 1px 0 rgba(255,255,255,.07))}
 #app button,#app summary{transition:background-color var(--ease,150ms) ease,border-color var(--ease,150ms) ease,color var(--ease,150ms) ease,filter var(--ease,150ms) ease,transform var(--ease,150ms) ease}
+#app .zchips button{transition:none}
 @media (hover:hover){
  #app button:hover:not(:disabled){filter:brightness(1.1)}
 }
@@ -976,7 +977,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <div id="aaBox" hidden>
     <div class="sub">晶圓類型</div>
     <div class="chips" id="aaWafer"><button data-w="std" class="on">Non-rotation（notch &lt;110&gt;）</button><button data-w="rot">Rotation（notch &lt;100&gt;）</button></div>
-    <div class="note">Rotation wafer = devices rotated 45° so BL/WL run along &lt;100&gt;。</div>
+    <div class="note" id="aaWaferHelp">Rotation 晶圓：元件旋轉 45°，BL／WL 沿 &lt;100&gt;；Non-rotation 晶圓：BL／WL 沿 &lt;110&gt;。</div>
     <div class="row" id="aaThetaRow"><label for="aaTheta">AA 與 BL／WL 夾角 θ</label><input id="aaTheta" type="range" min="0" max="45" step="0.5" value="21.5"><span class="val" id="v-aaTheta">21.5°</span></div>
     <div class="chips" id="aaCut"><button data-c="bl" class="on">沿 BL 切</button><button data-c="wl">沿 WL 切</button><button data-c="along">沿 AA 切</button><button data-c="perp">垂直 AA 切</button></div>
     <div class="note">BL ⊥ WL，兩者都在 (001) 面內。沿 BL 切：電子束在面內且垂直 BL，也就是沿 WL。沿 WL 切：電子束沿 BL。沿 AA 切：電子束垂直 AA。垂直 AA 切：電子束平行 AA。θ 只用於 AA 切法。</div>
@@ -1020,15 +1021,15 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <dt>傾轉試片 → 點變亮或變暗</dt><dd>看右上的小圖：α 是整支試片桿繞桿子轉，β 是桿頭上的小台子再轉一個方向。傾轉＝讓倒晶格相對球轉一點點。慢慢拖滑桿，會看到一圈亮點（剛好碰到球的那一圈）往一邊移動。原本差一點碰到的點碰到了就變亮，離開球面就變暗。真實的 Bragg 角只有約 0.3–0.6°，所以傾一點點，圖案就明顯改變。</dd>
     <dt>為什麼薄試片一次看到一大片點？</dt><dd>試片很薄，倒晶格點會沿試片法線拉長成「棒」（relrod），越薄棒越長（約 2/t）。幾乎平的球面一次切過很多根棒，所以在晶帶軸上會同時看到很多點。加厚時棒變短，本頁模型的外圈點通常變暗。實際強度可隨厚度振盪。</dd>
     <dt>為什麼越外圈越暗？</dt><dd>球面往上彎，離中心越遠，跟點的距離越大（≈ g²/2K），這個距離就是激發誤差 s。本頁用包絡示意，|s| 越大通常越暗。</dd>
-    <dt>為什麼 Si (200) 是運動學禁止反射？</dt><dd>Si 是鑽石結構，每個晶胞裡的原子散射出來的波，在 (200) 方向剛好互相抵消（結構因子＝0）。打開「禁止點」可以看它們的位置。在 [110] 會看到虛線圓的 (002)，例如 (1-11)+(−111)；在 [112] 會看到 (22-2)，例如 (11-1)+(11-1)。這些點比允許點弱。它們是二次繞射，不是本來就允許的點。傾到雙光束、只激發一列系統反射時，兩個母點不再同時夠亮，二次繞射點會變淡或消失，可用來分辨。見 Williams &amp; Carter。[112] 的 (1-10) 雖是禁止點，但不能由兩個目前激發的允許晶帶點相加得到，所以只在打開紅色禁止點時出現。</dd>
-    <dt>BL／WL／AA 截面各看到什麼晶帶？</dt><dd>在 (001) 晶圓上，BL 與 WL 互相垂直。Non-rotation 晶圓的 BL／WL 沿 &lt;110&gt;，沿 BL 或沿 WL 切會對準 [110] 型晶帶。Rotation wafer = devices rotated 45° so BL/WL run along &lt;100&gt;，沿 BL 或沿 WL 切會對準 [100]／[010] 型晶帶。AA 在面內與 BL／WL 夾 θ。沿 AA 切或垂直 AA 切時，電子束仍在 (001) 面內，但已轉離低指數方向，所以是離軸圖樣。此時 (00l) 系統列仍垂直電子束並留在零階勞厄區：002 禁止、004 允許。再繞 [001] 傾轉（本教具的 α 軸）可回到最近的低指數晶帶。晶帶定律與消光規則見 Williams &amp; Carter。</dd>
+    <dt>為什麼 Si (200) 是運動學禁止反射？</dt><dd>Si 是鑽石結構，每個晶胞裡的原子散射出來的波，在 (200) 方向剛好互相抵消（結構因子＝0）。打開「禁止點」可以看它們的位置。在 [110] 會看到虛線圓的 (002)，例如 (1-11)+(−111)；在 [112] 會看到 (22-2)，例如 (3-1-1)+(−13-1)。這些點比允許點弱。它們是二次繞射，不是本來就允許的點。傾到雙光束、只激發一列系統反射時，兩個母點不再同時夠亮，二次繞射點會變淡或消失，可用來分辨。見 Williams &amp; Carter。[112] 的 (1-10) 雖是禁止點，但不能由兩個目前激發的允許晶帶點相加得到，所以只在打開紅色禁止點時出現。</dd>
+    <dt>BL／WL／AA 截面各看到什麼晶帶？</dt><dd>在 (001) 晶圓上，BL 與 WL 互相垂直。Non-rotation 晶圓的 BL／WL 沿 &lt;110&gt;，沿 BL 或沿 WL 切會對準 [110] 型晶帶。Rotation 晶圓：元件旋轉 45°，BL／WL 沿 &lt;100&gt;，沿 BL 或沿 WL 切會對準 [100]／[010] 型晶帶。AA 在面內與 BL／WL 夾 θ。沿 AA 切或垂直 AA 切時，電子束仍在 (001) 面內，但已轉離低指數方向，所以是離軸圖樣。此時 (00l) 系統列仍垂直電子束並留在零階勞厄區：002 禁止、004 允許。再繞 [001] 傾轉（本教具的 α 軸）可回到最近的低指數晶帶。晶帶定律與消光規則見 Williams &amp; Carter。</dd>
     <dt>換加速電壓、換相機長度</dt><dd>電壓越高 → λ 越短 → 球越大越平、繞射角越小。相機長度 L 只是把圖案放大縮小（R＝λL/d），d 值不會變。</dd>
     <dt>傾到雙光束</dt><dd>讓一個 g 剛好碰到球（s＝0），同時讓入射方向離開晶帶軸幾度，使透射束和這個繞射束主導圖案，仍可能看見其他弱點。這是做明暗場對比（第 4 頁）的起點。</dd>
   </dl></div>
   <details><summary>公式 1：電子波長（相對論修正）</summary><span class="f">λ = h / √[ 2m₀eV (1 + eV / 2m₀c²) ]</span><br>200 kV → λ ≈ 2.508 pm（不修正會算成約 2.74 pm，差約 9%）。</details>
   <details><summary>公式 2：Bragg 條件與相機長度</summary><span class="f">2d sinθ = λ</span>，θ 很小，所以 <span class="f">2θ ≈ λ/d</span>。<br>螢幕上點到中心的距離 <span class="f">R = L·tan2θ ≈ λL/d</span>，所以 <span class="f">R·d = λL</span>（相機常數）。<br>Si：a＝5.431 Å，<span class="f">d = a / √(h²+k²+l²)</span>。</details>
   <details><summary>公式 3：激發誤差與 relrod</summary>入射波向量長度 K＝1/λ。倒晶格點 g 到 Ewald 球的距離（沿電子束方向）：<span class="f">s = g<sub>z</sub> − g²/(2K)</span>（點在球內 s＞0）。<br>薄試片的 relrod 形狀：<span class="f">I ∝ sin²(πts)/(πts)²</span>，第一個零點在 s＝1/t。本頁點的亮度用「厚度起伏平均」後的包絡 <span class="f">1/[1+2(πts)²]</span> 再乘結構因子（示意），不是實測強度。</details>
-  <details><summary>公式 4：鑽石結構消光規則</summary>FCC：h,k,l 全奇或全偶才允許。鑽石再多一個條件：全偶時 h+k+l 要是 4 的倍數。<br>允許：111、220、311、400、331、422…；禁止：200、222、420…<br>[001] 晶帶：{220} 與 {400}，夾角 45°；[110] 晶帶：{111}、{220}、{004}、{113}，(1̄11) 與 (002) 方向夾 54.7°。<br>[111] 晶帶：第一圈是 {220} 六點，相鄰 60°；第二圈是 {422}。{111} 不在 [111] 晶帶上（晶帶定律 h+k+l＝0 不成立）。<br>[112] 晶帶：{111} 型（例如 11-1）、{220}（例如 2-20）、允許的 {311} 型。二次繞射可出現 (22-2)＝(11-1)+(11-1)； (1-10) 不能由兩個允許晶帶點相加得到。<br>[110] 的 (002)＝(1-11)+(−111)。[001] 與 [111] 在晶帶上沒有這種二次繞射點。<br>Non-rotation 晶圓沿 BL／WL 切會對準 [110] 型晶帶，並可看到 (002) 二次繞射。Rotation 晶圓沿 BL／WL 切會對準 [100]／[010] 型晶帶，圖樣類型與 [001] 相同，沒有二次繞射點。AA 切法的電子束在 (001) 面內偏離這些方向，但 (00l) 系統列仍垂直電子束。離軸時若只有 (004) 系統列夠亮，不會出現二次繞射點；傾回 [110] 後才看得到 (002)。傾到雙光束可使二次繞射點變淡（Williams &amp; Carter）。</details>
+  <details><summary>公式 4：鑽石結構消光規則</summary>FCC：h,k,l 全奇或全偶才允許。鑽石再多一個條件：全偶時 h+k+l 要是 4 的倍數。<br>允許：111、220、311、400、331、422…；禁止：200、222、420…<br>[001] 晶帶：{220} 與 {400}，夾角 45°；[110] 晶帶：{111}、{220}、{004}、{113}，(1̄11) 與 (002) 方向夾 54.7°。<br>[111] 晶帶：第一圈是 {220} 六點，相鄰 60°；第二圈是 {422}。{111} 不在 [111] 晶帶上（晶帶定律 h+k+l＝0 不成立）。<br>[112] 晶帶：{111} 型（例如 11-1）、{220}（例如 2-20）、允許的 {311} 型。二次繞射可出現 (22-2)；若有兩個不同的允許晶帶點可相加得到它，就優先寫那一對，否則才寫同一點加兩次。(1-10) 不能由兩個允許晶帶點相加得到。<br>[110] 的 (002)＝(1-11)+(−111)。[001] 與 [111] 在晶帶上沒有這種二次繞射點。<br>Non-rotation 晶圓沿 BL／WL 切會對準 [110] 型晶帶，並可看到 (002) 二次繞射。Rotation 晶圓沿 BL／WL 切會對準 [100]／[010] 型晶帶，圖樣類型與 [001] 相同，沒有二次繞射點。AA 切法的電子束在 (001) 面內偏離這些方向，但 (00l) 系統列仍垂直電子束。離軸時若只有 (004) 系統列夠亮，不會出現二次繞射點；傾回 [110] 後才看得到 (002)。傾到雙光束可使二次繞射點變淡（Williams &amp; Carter）。</details>
   <div class="note">本頁只講原理，不做繞射標定或相鑑定。點的亮度是運動學示意，沒有算動力學效應（真實的亮度比例會不同）。</div>
 </section>
 
@@ -1151,7 +1152,7 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <ul>
     <li>光路圖的元件距離、光線角度、焦距：示意，沒按比例（真實繞射角約 1°）。</li>
     <li>加速電壓用常見值 80／120／200／300 kV 讓你切換；λ 用相對論公式算，是真的值。</li>
-    <li>Si 晶格常數 5.431 Å、消光規則、d 值、晶帶軸點的位置與夾角：照教科書算，正確。繞射頁可選 [001]、[110]、[111]、[112]，以及 BL／WL／AA 截面。Non-rotation（notch &lt;110&gt;）的 BL／WL 沿 &lt;110&gt;。Rotation wafer = devices rotated 45° so BL/WL run along &lt;100&gt;。AA 與 BL／WL 夾角 θ 預設 21.5°，只在 AA 切法使用。</li>
+    <li>Si 晶格常數 5.431 Å、消光規則、d 值、晶帶軸點的位置與夾角：照教科書算，正確。繞射頁可選 [001]、[110]、[111]、[112]，以及 BL／WL／AA 截面。Non-rotation 晶圓：BL／WL 沿 &lt;110&gt;。Rotation 晶圓：元件旋轉 45°，BL／WL 沿 &lt;100&gt;。AA 與 BL／WL 夾角 θ 預設 21.5°，只在 AA 切法使用。</li>
     <li>繞射點亮度：運動學 relrod 包絡＋結構因子＋示意的散射衰減，<b>不是實測強度</b>。</li>
     <li>對比影像採各反射的雙光束 Howie–Whelan 公式估算，再以強度相加做定性示意，未求解多束耦合；ξ、彎曲角、厚度範圍都是示意，沒算吸收。</li>
     <li>EDS：偵測器數量、仰角、試片杯、試片桿、銅網柱尺寸都是通用示意，不是某台機器。</li>
@@ -5278,8 +5279,14 @@ function buildDouble(){
   if(!hkl[0]&&!hkl[1]&&!hkl[2])continue;
   const t=byKey.get(hkl.join());
   if(!t||t.allowed||!t.zolz||t.R>42)continue;
-  const score=Math.min(a.I,b.I),key=hkl.join(),prev=best.get(key);
-  if(!prev||score>prev.score)best.set(key,{spot:t,pair:[a.hkl.slice(),b.hkl.slice()],score,I:.22*Math.sqrt(Math.max(a.I,0)*Math.max(b.I,0))});
+  const score=Math.min(a.I,b.I),key=hkl.join(),prev=best.get(key),same=a.hkl.join()===b.hkl.join();
+  const prevSame=prev&&prev.pair[0].join()===prev.pair[1].join();
+  const I=.22*Math.sqrt(Math.max(a.I,0)*Math.max(b.I,0));
+  if(!prev)best.set(key,{spot:t,pair:[a.hkl.slice(),b.hkl.slice()],score,I});
+  else{
+   prev.I=Math.max(prev.I,I);
+   if((prevSame&&!same)||(prevSame===same&&score>prev.score)){prev.pair=[a.hkl.slice(),b.hkl.slice()];prev.score=score}
+  }
  }
  Dd=[...best.values()].sort((a,b)=>a.spot.R-b.spot.R);
  for(const d of Dd){d.spot.dbl=!0;d.spot.pair=d.pair;d.spot.Idbl=d.I;d.show=d.I>=.02}
@@ -5501,6 +5508,7 @@ function v4Width(){
  let paired=!!V4.pin||V4.dual,h=ci.clientHeight,w=ci.clientWidth,ar=gM();
  if(phoneMedia.matches)return phoneSize(w,h,ar,paired);let edge=paired?Math.floor(w*.5)-19:w-24;
  let want=M.insetBig?Math.min(490,w*.8):w<610?138:w<900?174:Math.min(286,Math.max(210,w*.176));
+ if(innerWidth>=900&&M.mode==='diff'&&!M.insetBig&&!paired)want=Math.round(Math.min(280,Math.max(240,Math.min(w,h)*0.46)));
  if(paired&&!M.insetBig)want=Math.min(Math.max(want,w*.203),315);
  if(paired&&w>880)edge=Math.min(edge,w*.316);
  let tall=paired&&w>880?Math.min(125,dt('hud').offsetHeight+8):0;
@@ -6096,7 +6104,8 @@ function updateAaUi(){
  for(const b of document.querySelectorAll('#aaCut button'))b.classList.toggle('on',b.dataset.c===M.aaCut);
  const beam=aaBeamDir(),near=aaNearest(beam),n0=near[0],ref=aaRefAxis();
  const tNear=aaTiltTo(n0.uvw),tRef=aaTiltTo(ref);
- const wafer=M.aaWafer==='rot'?'Rotation（notch &lt;100&gt;）：BL／WL 沿 &lt;100&gt;':'Non-rotation（notch &lt;110&gt;）：BL／WL 沿 &lt;110&gt;';
+ const wafer=M.aaWafer==='rot'?'Rotation 晶圓：元件旋轉 45°，BL／WL 沿 <100>':'Non-rotation 晶圓：BL／WL 沿 <110>';
+ const help=dt('aaWaferHelp'); if(help)help.textContent=wafer+'。';
  const cutName={bl:'沿 BL 切，電子束沿 WL',wl:'沿 WL 切，電子束沿 BL',along:'沿 AA 切，電子束垂直 AA',perp:'垂直 AA 切，電子束平行 AA'}[M.aaCut]||'';
  const zoneName=n0.ang<0.05?aaFmt(n0.uvw):'離軸，最近 '+aaFmt(n0.uvw);
  const rows=near.filter(z=>z.ang<=25).slice(0,6).map(z=>aaFmt(z.uvw)+'　'+z.ang.toFixed(2)+'°').join('<br>');
