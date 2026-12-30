@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>FIB 雙束 3D 教具 V8.1</title>
+<title>FIB 雙束 3D 教具 V8.1.1</title>
 <script defer src="./analytics.js" data-page="fib"></script>
 <script>window.addEventListener("load",function(){if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(function(){})})</script>
 <style>
@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;background:var(--bg,#19212b);color:var(--ink,#ede
 #handle{all:unset;display:flex;align-items:center;justify-content:center;gap:8px;height:30px;cursor:pointer;color:#b9c4c4;font-size:12.5px;flex:0 0 auto;width:100%}
 #handle::before{content:"";width:36px;height:4px;border-radius:2px;background:#54636b;display:block}
 #panel.closed #tabscroll,#panel.closed #body{display:none}
-#tabs{display:flex;gap:4px;padding:0 6px 6px;overflow-x:auto;flex:0 0 auto;scrollbar-width:none}
+#tabs{display:flex;gap:4px;padding:0 6px 6px;overflow-x:auto;overflow-y:hidden;flex:0 0 auto;scrollbar-width:none}
 #tabs button{flex:1 0 auto;background:#363c42;color:#b9c4c4;border:1px solid #445159;border-radius:8px;padding:6px 9px;font-size:13.5px;font-family:inherit;min-height:34px}
 #tabs button.on{background:#77533f;color:#fff;border-color:#d4a987}
 #body{overflow-y:auto;padding:2px 12px 12px;flex:1 1 auto;-webkit-overflow-scrolling:touch}
@@ -407,6 +407,9 @@ button:disabled{opacity:.38}
  padding:0;margin:0 0 6px;scrollbar-color:#48838a #10343e;
  scroll-padding-inline:8px;overscroll-behavior-x:contain
 }
+/* Keep the bottom tab strip on one axis, including iOS overscroll. */
+#app:not(.side84) #tabs{overscroll-behavior-y:none;touch-action:pan-x pinch-zoom}
+#app:not(.side84) #tabs button{touch-action:inherit}
 #panel #tabs button{
  position:relative;background:#123a44;color:#c3dedf;
  border:0;border-radius:4px;box-shadow:none;min-height:42px;
@@ -808,7 +811,7 @@ button .ico{margin-right:.28em}
 </div>
 <canvas id="cv"></canvas>
     <div id="hud">
-      <div class="t hudKeep">FIB 雙束 3D 教具 V8.1（示意）</div>
+      <div class="t hudKeep">FIB 雙束 3D 教具 V8.1.1（示意）</div>
       <div class="hudKeep">T 傾角 <b id="r-tilt">0.0</b>°</div>
       <div class="hudKeep">R 旋轉 <b id="r-rot">0</b>°</div>
       <div class="hudKeep wd75"><span class="wdLine75">E-beam WD <b id="r-wd">4.00</b> mm</span></div>
