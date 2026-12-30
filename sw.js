@@ -1,6 +1,9 @@
 const CACHE = 'fib-tem-training-v1';
 
 self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then(cache =>
+    cache.add(new Request('./index.html', { cache: 'reload' }))
+  ));
   self.skipWaiting();
 });
 
@@ -29,6 +32,10 @@ self.addEventListener('fetch', (event) => {
     } catch (err) {
       const cached = await caches.match(request);
       if (cached) return cached;
+      if (url.href === self.registration.scope) {
+        const home = await caches.match('./index.html');
+        if (home) return home;
+      }
       throw err;
     }
   })());
