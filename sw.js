@@ -1,9 +1,12 @@
-const CACHE = 'fib-tem-training-v1';
+const CACHE = 'fib-tem-training-v2';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.add(new Request('./index.html', { cache: 'reload' }))
-  ));
+  event.waitUntil(caches.open(CACHE).then(cache => {
+    const reload = path => cache.add(new Request(path, { cache: 'reload' }));
+    // Direct launches may go offline before the first visit to the home page.
+    const assets = ['./analytics.js', './favicon.ico', './favicon.svg', './manifest.webmanifest', './icon-192.png'];
+    return Promise.all([reload('./index.html')].concat(assets.map(path => reload(path).catch(() => {}))));
+  }));
   self.skipWaiting();
 });
 

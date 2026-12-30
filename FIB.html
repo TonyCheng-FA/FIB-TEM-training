@@ -18,9 +18,22 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg,#19212b);color:var(--ink,#edece4);overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
-body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top)}
-#homeBack{flex:none;align-self:flex-start;margin-left:env(safe-area-inset-left);padding:0 12px;line-height:32px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
-#homeBack:hover,#homeBack:focus{text-decoration:underline}
+:root{--appHeight:100vh;--topInset:0px}
+@supports(top:env(safe-area-inset-top)){:root{--topInset:env(safe-area-inset-top)}}
+@supports(height:100dvh){:root{--appHeight:100dvh}}
+body{display:flex;flex-direction:column;height:100vh;height:var(--appHeight)}
+/* Position controls in the safe rectangle. Only the canvas extends above it. */
+#safeStage{position:absolute;left:0;right:0;top:var(--topInset);bottom:0}
+#app.side84 #panel,#stage.helpmode + #panel{padding-top:var(--topInset)}
+#homeBack{display:flex;align-items:center;justify-content:center;flex:none;width:40px;min-height:30px;border-radius:7px;color:var(--accent);touch-action:manipulation}
+#homeBack:hover,#homeBack:focus{background:var(--wash);outline:1px solid var(--accent)}
+#stage{margin-left:env(safe-area-inset-left);margin-right:env(safe-area-inset-right)}
+#panel{--bottomInset:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+@media(max-width:899px),(max-height:540px){
+ /* The border-box minimum includes the inset, the controls and one scrollable row. */
+ #panel:not(.closed){min-height:calc(108px + var(--bottomInset))}
+ #panel #body{padding-bottom:4px}
+}
 #app{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
 #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none}
 #cv{display:block;width:100%;height:100%;touch-action:none;outline:none}
@@ -72,7 +85,7 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-top:e
 .banner.mid{background:#713f12;color:#fef3c7;border:1px solid #facc15}
 .banner.badf{background:#7f1d1d;color:#ffe4e4;border:1px solid #f87171}
 #hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:12px;color:#b9c4c4;background:rgba(22,30,38,.6);padding:2px 10px;border-radius:999px;pointer-events:none;transition:opacity .8s;white-space:nowrap}
-#panel{flex:0 0 auto;background:var(--panel,#1e2831);border-top:1px solid var(--line,#445159);padding-bottom:env(safe-area-inset-bottom);max-height:50vh;max-height:50dvh;display:flex;flex-direction:column}
+#panel{flex:0 0 auto;background:var(--panel,#1e2831);border-top:1px solid var(--line,#445159);padding-bottom:var(--bottomInset);max-height:50vh;max-height:50dvh;display:flex;flex-direction:column}
 #handle{all:unset;display:flex;align-items:center;justify-content:center;gap:8px;height:30px;cursor:pointer;color:#b9c4c4;font-size:12.5px;flex:0 0 auto;width:100%}
 #handle::before{content:"";width:36px;height:4px;border-radius:2px;background:#54636b;display:block}
 #panel.closed #tabscroll,#panel.closed #body{display:none}
@@ -125,6 +138,8 @@ button:disabled{opacity:.38}
  #body{min-height:0}
 }
 #panelTools{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:2px 6px;gap:5px;flex:none}
+#app:not(.desk84) #panelTools{grid-template-columns:auto auto minmax(0,1fr) auto}
+@media(max-width:340px){#panel #panelTools #handle{font-size:0}#panel #panelTools #handle:after{content:"收合";font-size:12px}#panel.closed #panelTools #handle:after{content:"展開"}}
 #view62,#all62{cursor:pointer;border:1px solid #54636b;border-radius:7px;color:#dce3df;background:#363c42;font:inherit;font-size:13px;min-height:30px;padding:3px 12px;touch-action:manipulation}
 #all62{color:#ffce9c}
 #view62:hover,#all62:hover{background:#363c42}
@@ -132,7 +147,7 @@ button:disabled{opacity:.38}
 @media(max-width:360px){#panelTools #handle:before{display:none}}
 #handle{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:ns-resize}
 @media(max-width:899.98px){
- #panel:not(.closed){height:var(--userHeight,auto);max-height:var(--panelLimit,50vh);max-height:var(--panelLimit,50dvh)}
+ #panel:not(.closed){height:var(--userHeight,auto);max-height:var(--panelLimit,calc(var(--appHeight) / 2))}
  #body{min-height:0}
  #panelTools #handle{height:40px;white-space:nowrap}
  #panelTools #handle:before{background:#657179}
@@ -192,7 +207,9 @@ button:disabled{opacity:.38}
 #orbit72 .axisLabel{color:#b9c4c4;font-size:13px;margin-right:5px}
 #compass72{position:absolute;pointer-events:none;right:9px;top:43px;width:92px;height:92px;background:#172029c9;border:1px solid #445159;border-radius:50%;font:700 13px system-ui}
 #hint.axisHint{opacity:1!important;white-space:nowrap}
-#stage{container-type:size}
+#safeStage{container-type:size}
+#cv,#gm-cv,#gm-gpu{position:absolute;top:calc(0px - var(--topInset))}
+#cv{height:calc(100% + var(--topInset))}
 @container (max-height:265px){#compass72{display:none}}
 @media(max-width:600px){
  #compass72{width:78px;height:78px}
@@ -216,7 +233,7 @@ button:disabled{opacity:.38}
 @media(min-width:760px){@container (min-height:155px) and (max-height:265px){#compass72{display:block;width:64px;height:64px;top:37px}}}
 #stage:has(.banner.on) #hint{display:none}
 /* The view controls float above the existing quick views and never resize the stage. */
-#dock73{position:absolute;left:max(6px,env(safe-area-inset-left));bottom:56px;z-index:4;--stroke:#657179;--glint:#dce3df}
+#dock73{position:absolute;left:6px;bottom:56px;z-index:4;--stroke:#657179;--glint:#dce3df}
 #trigger73{width:42px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#172029f2;color:var(--glint);border:1px solid var(--stroke);border-radius:11px;box-shadow:0 2px 7px #0004;font:600 12px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
 #trigger73:focus-visible{outline:2px solid #edc3a0}
 #dock73 #orbit72{display:none}
@@ -231,7 +248,7 @@ button:disabled{opacity:.38}
 #stage:has(.open) #hint{display:none}
 #stage:has(.open) #banners{left:68px;right:4px;width:auto;transform:none}
 @media(max-width:899.98px) and (orientation:portrait){
- #panel:not(.closed){max-height:var(--panelLimit,calc(50dvh - 38px))}
+ #panel:not(.closed){max-height:var(--panelLimit,calc(var(--appHeight) / 2 - 38px))}
 }
 @container (max-height:355px){
  #hud{max-height:calc(100% - 110px);overflow:auto;pointer-events:auto;touch-action:pan-y}
@@ -636,8 +653,8 @@ button .ico{margin-right:.28em}
  #hud .hudToggle{pointer-events:auto}
 }
 @media (max-width:899.98px){
- #stage #compass72{top:auto;right:max(6px,env(safe-area-inset-right));bottom:56px;width:44px;height:44px;font-size:8px;z-index:4}
- #stage #stepnote{top:auto;right:max(6px,env(safe-area-inset-right));bottom:105px;font-size:10px;line-height:1.25;padding:2px 6px;border-radius:7px;max-width:44%;z-index:4}
+ #stage #compass72{top:auto;right:6px;bottom:56px;width:44px;height:44px;font-size:8px;z-index:4}
+ #stage #stepnote{top:auto;right:6px;bottom:105px;font-size:10px;line-height:1.25;padding:2px 6px;border-radius:7px;max-width:44%;z-index:4}
 }
 @media (max-width:899.98px){
  @container (max-height:260px){
@@ -653,10 +670,11 @@ button .ico{margin-right:.28em}
 <style>
 #app .gm-row [hidden],#gm-slot[hidden],#gm-kind[hidden]{display:none!important}
 #gm-camera[hidden],#gm-place[hidden]{display:none!important}
-#stage.gm-active > :not(#gm-board){visibility:hidden!important;pointer-events:none!important}
-#gm-board{position:absolute;inset:0;z-index:25;background:radial-gradient(ellipse at 50% 40%,#33434a,#18222b 75%);isolation:isolate}
+#stage.gm-active #safeStage > :not(#gm-board){visibility:hidden!important;pointer-events:none!important}
+#stage.gm-active{background:radial-gradient(ellipse at 50% 40%,#33434a,#18222b 75%)}
+#gm-board{position:absolute;inset:0;z-index:25;isolation:isolate}
 #gm-board[hidden]{display:none!important}
-#gm-cv,#gm-gpu{display:block;left:0;top:0;position:absolute;width:100%;height:calc(100% - 43px);touch-action:none;cursor:grab}
+#gm-cv,#gm-gpu{display:block;left:0;width:100%;height:calc(100% + var(--topInset) - 43px);touch-action:none;cursor:grab}
 #gm-key{position:absolute;left:10px;top:8px;pointer-events:none;color:#d9e3e1;font-size:12px;background:#172228cc;padding:4px 9px;border-radius:7px}
 #gm-key b{color:#9ae0cf}#gm-key strong{color:#ffbe64}
 .gm-row{display:flex;gap:5px;align-items:center}
@@ -712,7 +730,12 @@ button .ico{margin-right:.28em}
 #app.side84 #dockGrip{display:grid;place-items:center;position:absolute;inset:0 auto 0 -6px;width:11px;touch-action:none;cursor:ew-resize;z-index:5}
 #dockGrip:before{content:"";background:#748981;width:4px;height:50px;border-radius:5px}
 #dockGrip:hover:before,#dockGrip:focus-visible:before,#dockGrip:active:before{background:#c1e5d4;height:76px}
-#app.side84.fold84 #panel{display:none}
+/* Keep a narrow strip for navigation outside the canvas when folded. */
+#app.side84.fold84 #panel{flex-basis:46px;width:46px}
+#app.side84.fold84 #panel>:not(#dockHead),#app.side84.fold84 #dockHead>:not(#homeBack){display:none}
+#app.side84.fold84 #dockHead{padding:6px 2px;justify-content:center}
+#app.side84 #dockHead{padding-inline:8px;gap:4px}
+#app.side84 #dockHead button{padding-inline:6px}
 #app.side84.fold84 #dockOpen{display:flex;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:50;height:auto;writing-mode:vertical-rl;letter-spacing:.2em;padding:14px 7px;border-radius:10px 0 0 10px}
 #app.side84 #panel #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:9px 12px;margin:0 0 6px;overflow:visible;flex:none;border-top:none}
 #app.side84 #panel #tabs button{min-width:0;font-size:13px;min-height:33px;padding:3px 2px;border-radius:6px;white-space:nowrap}
@@ -774,7 +797,7 @@ button .ico{margin-right:.28em}
 #gm-orbit [aria-pressed=true]{background:#77533f;border-color:var(--ink,#edc3a0);box-shadow:inset 0 -2px var(--ink,#edc3a0)}
 #gm-orbit button:active:not(:disabled){background:#77533f}
 #gm-orbit button:focus-visible{outline:2px solid #edc3a0}
-#gm-axis{position:absolute;left:max(6px,env(safe-area-inset-left));bottom:56px;z-index:4;--stroke:#657179;--glint:#dce3df}
+#gm-axis{position:absolute;left:6px;bottom:56px;z-index:4;--stroke:#657179;--glint:#dce3df}
 #gm-trigger{width:42px;height:44px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#172029f2;color:var(--glint);border:1px solid var(--stroke);border-radius:11px;box-shadow:0 2px 7px #0004;font:600 12px/1.15 system-ui;cursor:pointer;touch-action:manipulation}
 #gm-trigger:focus-visible{outline:2px solid #edc3a0}
 #gm-axis #gm-orbit{display:none}
@@ -792,9 +815,39 @@ button .ico{margin-right:.28em}
 @container(max-height:310px){#stage #hud:not(.expanded75):has(~ #dock73.open){left:79px}}
 </style></head>
 <body>
-<a id="homeBack" href="./index.html">‹ 返回首頁</a>
+<script>
+// Only a full-width iOS Home Screen window can use the whole screen.
+// Safari tabs and Android must keep their browser-provided viewport.
+(function () {
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || !(navigator.standalone || matchMedia('(display-mode: standalone)').matches)) return;
+
+  var vv = window.visualViewport;
+  function fitScreen() {
+    if (vv && vv.scale !== 1) return;
+    // On rotation iOS may still report portrait screen dimensions.
+    var width = window.innerWidth;
+    var height = Math.abs(screen.width - width) <= 1 ? screen.height :
+      Math.abs(screen.height - width) <= 1 ? screen.width : 0;
+    var visible = vv ? Math.min(vv.height, window.innerHeight) : window.innerHeight;
+    // A keyboard or a windowed app can take substantially more than a status bar.
+    if (height && visible <= height + 1 && height - visible <= 100) {
+      document.body.style.setProperty('--appHeight', height + 'px');
+    } else {
+      document.body.style.removeProperty('--appHeight');
+    }
+  }
+  fitScreen();
+  window.addEventListener('resize', fitScreen);
+  window.addEventListener('pageshow', fitScreen);
+  window.addEventListener('orientationchange', function () { requestAnimationFrame(fitScreen); });
+  if (vv) vv.addEventListener('resize', fitScreen);
+})();
+</script>
 <div id="app"><button id="dockOpen" aria-label="展開控制面板">‹ 控制面板</button>
   <div id="stage">
+   <div id="safeStage">
     <div id="gm-board" hidden>
  <canvas id="gm-gpu" aria-hidden="true"></canvas><canvas id="gm-cv" aria-label="可旋轉的 Grid 與試片模型"></canvas>
  <div id="gm-axis">
@@ -873,12 +926,14 @@ button .ico{margin-right:.28em}
     </div>
     <div id="hint">雙指轉動畫面 · 左側可鎖軸</div>
     <div id="nogl">這個瀏覽器無法顯示 3D（需要 WebGL）。請改用 Safari 或 Chrome 開啟。</div>
+   </div>
   </div>
   <div id="panel">
  <div id="dockHead"><strong><b>FIB</b>控制面板</strong><button id="dockRight">右側</button><button id="dockDown">下方</button><button id="dockClose" aria-label="收合控制面板">收合 ›</button></div>
  <div id="dockGrip" role="separator" aria-label="調整面板寬度" title="左右拖曳調整寬度，按兩下復原" tabindex="0" aria-orientation="vertical"></div>
     <div id="bar72">
     <div id="panelTools">
+      <a id="homeBack" href="./index.html" aria-label="返回首頁" title="返回首頁"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg></a>
       <button id="view62" title="回到 E-beam 視角，保留加工進度">重設視角</button>
       <button id="handle">收合／展開控制面板</button>
       <button id="all62" title="清除所有模擬進度，回到初始畫面">全部重設</button>
@@ -5923,8 +5978,8 @@ function Hm() {
     }
     a.c0 || (a.c0 = a.s.center.clone());
     let l = a.c0.x, h = a.c0.y;
-    (o - l * a.pxW < 0 || o + (1 - l) * a.pxW > n) && (l = o - l * a.pxW < 0 ? 0 : 1), (c - (1 - h) * a.pxH < 0 || c + h * a.pxH > t) && (h = c - (1 - h) * a.pxH < 0 ? 1 : 0), (a.s.center.x !== l || a.s.center.y !== h) && a.s.center.set(l, h);
-    let u = o - l * a.pxW, d = c - (1 - h) * a.pxH, f = [u, d, u + a.pxW, d + a.pxH], _ = f[0] < 0 || f[1] < 0 || f[2] > n || f[3] > t || i.some((x) => f[0] < x[2] + 2 && f[2] > x[0] - 2 && f[1] < x[3] + 2 && f[3] > x[1] - 2);
+    (o - l * a.pxW < 0 || o + (1 - l) * a.pxW > n) && (l = o - l * a.pxW < 0 ? 0 : 1), (c - (1 - h) * a.pxH < viewTop || c + h * a.pxH > t) && (h = c - (1 - h) * a.pxH < viewTop ? 1 : 0), (a.s.center.x !== l || a.s.center.y !== h) && a.s.center.set(l, h);
+    let u = o - l * a.pxW, d = c - (1 - h) * a.pxH, f = [u, d, u + a.pxW, d + a.pxH], _ = f[0] < 0 || f[1] < viewTop || f[2] > n || f[3] > t || i.some((x) => f[0] < x[2] + 2 && f[2] > x[0] - 2 && f[1] < x[3] + 2 && f[3] > x[1] - 2);
     a.s.visible = !_, _ || (i.push(f), s.push({ text: a.text, r: f }));
   }
   Gm = s;
@@ -6550,7 +6605,7 @@ function mode72(key){
 for(const b of axisBtns72)b.onclick=()=>{mode72(b.dataset.axis);showDock73(false);trigger73.focus({preventScroll:true})};
 ds.addEventListener("pointerdown",e=>{
  if(!contacts72.size){
-   const rect=ds.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+   const rect=ds.getBoundingClientRect(),x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-(rect.height+viewTop)/2;
    anchor74={x,y,center:Math.hypot(x,y)<36};
  }else anchor74=null;
  contacts72.add(e.pointerId)
@@ -7596,7 +7651,7 @@ document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
  const sizes=new Map();
  function layout(){return wide.matches?"desktop":innerWidth>innerHeight?"landscape":"portrait"}
  function height(h){
-   const H=D("app").clientHeight;
+   const H=D("app").clientHeight-D("safeStage").offsetTop;
    const low=Math.min(wide.matches?164:142,H*.45),high=Math.max(low,H-(wide.matches?155:Math.min(190,H*.42)));
    const bounded=Math.max(low,Math.min(h,high));
    panel.style.setProperty("--panelLimit",high+"px");
@@ -7625,14 +7680,21 @@ document.querySelectorAll("#tabs button").forEach((n) => n.onclick = () => {
 setTimeout(() => {
   D("hint").style.opacity = "0";
 }, 6e3);
-var LlW = 0, LlH = 0, LlR = 0;
+var LlW = 0, LlH = 0, LlR = 0, viewTop = 0;
 function Ll() {
   let n = Math.max(1, Gu.clientWidth), t = Math.max(1, Gu.clientHeight), r = zi.getPixelRatio();
-  if (n === LlW && t === LlH && r === LlR) {
+  const top = D("safeStage").offsetTop;
+  if (n === LlW && t === LlH && r === LlR && top === viewTop) {
     Ce();
     return;
   }
-  zi.setSize(n, t, false), Me.aspect = n / t, Me.fov = n / t < 0.9 ? 44 : 38, Me.updateProjectionMatrix(), el = t;
+  // Extend the projection upward without changing the sample scale or pivot.
+  const usable = Math.max(1, t - top);
+  zi.setSize(n, t, false);
+  viewTop = top;
+  Me.fov = n / usable < 0.9 ? 44 : 38;
+  Me.setViewOffset(n, usable, 0, -top, n, t);
+  el = t;
   for (let e of Qs) ag(e);
   LlW = n, LlH = t, LlR = r;
   if (g.post.phase !== "none" || g.ndl.phase === "lifted") hud46();
@@ -7642,7 +7704,9 @@ function ag(n) {
   let t = 2 / Me.projectionMatrix.elements[5];
   n.s.scale.set(n.pxW / el * t, n.pxH / el * t, 1);
 }
-new ResizeObserver(Ll).observe(Gu);
+const stageResize = new ResizeObserver(Ll);
+stageResize.observe(Gu);
+stageResize.observe(D("safeStage"));
 window.addEventListener("resize", Ll);
 function uE() {
   te.updateMatrixWorld(true);
@@ -7807,7 +7871,7 @@ detail75(false);window.__fib.ready = true;
 'use strict';
 const $=id=>document.getElementById('gm-'+id),cv=$('cv'),ctx=cv.getContext('2d'),surface=$('gpu'),pi=Math.PI;
 let mode=1,silver=false,slot=0,view=2,faces=[],pieces=[],guides=[],scene=[],hidden=false,highlight=true,active=false,raf=0;
-let W=0,H=0,ratio=1,scale=1,center=[0,0,0],zoom=1,pan=[0,0],R,custom=false,selected=-1,oldState=null;
+let W=0,H=0,gridTop=0,ratio=1,scale=1,center=[0,0,0],zoom=1,pan=[0,0],R,custom=false,selected=-1,oldState=null;
 const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul=(a,k)=>a.map(v=>v*k);
 const transpose=M=>M.map((_,i)=>M.map(v=>v[i])),mat=(A,B)=>{const T=transpose(B);return A.map(r=>T.map(c=>dot(r,c)))};
 function rot(a,b,t=0){
@@ -8057,7 +8121,7 @@ function transform(i){
  if(i>=0){
  const p=pieces[i];
  if(mode===3){
- const side=i?1:-1,wide=W>H*1.18;
+ const side=i?1:-1,wide=W>(H-gridTop)*1.18;
  t=[pan[0]+side*(wide?.72:0)*scale,pan[1]+side*(wide?0:.61)*scale];
  o=i?[0,0,0]:[0,0,-.10];
  }
@@ -8128,8 +8192,11 @@ function size(){
  if(oldW&&oldH&&(oldW!==W||oldH!==H))for(let p of pts.values()){p[0]*=W/oldW;p[1]*=H/oldH}
  if(cv.width!==W||cv.height!==H){cv.width=surface.width=W;cv.height=surface.height=H}
  if(oldW&&oldH&&oldRatio!==ratio&&Math.abs(oldW/oldRatio-w)<2&&Math.abs(oldH/oldRatio-h)<2)move=[move[0]*oldW*ratio/(oldRatio*W),move[1]*oldH*ratio/(oldRatio*H)];
- pan=[move[0]*W,move[1]*H];
- const M=grooved(),wide=W>H*1.18;
+ // Keep drawing and pointer coordinates centered below the status bar.
+ gridTop=-cv.offsetTop*ratio;
+ h=Math.max(1,h+cv.offsetTop);
+ pan=[move[0]*W,move[1]*H+gridTop/2];
+ const M=grooved(),wide=W>(H-gridTop)*1.18;
  center=mode===3?[0,0,0]:view===0?[0,-16,-1]:view===1?[0,1,-1]:[pos[slot],5.5,silver?-1.25:-.8];
  let w0=[162,49,8,9,7][view],h0=[102,26,7,14,14][view];
  if(mode===3){w0=wide?2.98:1.75;h0=wide?1.72:2.65}
@@ -8146,7 +8213,7 @@ function draw(){
  if(!tried){tried=true;initGL()}
  if(!size())return;paint85();
  if(spinX||spinY||slideX||slideY){
-  advance();pan=[move[0]*W,move[1]*H];
+  advance();pan=[move[0]*W,move[1]*H+gridTop/2];
   if(spinX||spinY||slideX||slideY)schedule(true)
  }
  hits=[];targets=[];
@@ -8173,7 +8240,7 @@ function draw(){
  ctx.save();ctx.scale(ratio,ratio);
  if(mode===3){
  ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d9ece5';
- for(let h of hits)ctx.fillText(h.i?'PV':'一般',(h.l+h.r)/2/ratio,h.b/ratio+17)
+ for(let h of hits)if(h.b>=gridTop)ctx.fillText(h.i?'PV':'一般',(h.l+h.r)/2/ratio,h.b/ratio+17)
  }else{
  if(view<2)pos.forEach((x,i)=>{for(let y=-1;y<=11;y++)targets.push([...project([x,y,0]),i])});
  if(!hidden&&mode){
@@ -8332,7 +8399,7 @@ function locked85(dx,dy,p){
  let theta;
  if(!d.roll)theta=(d.x*a+d.y*b)*pi/450;
  else{
-  const x=(p[0]+dx/2-W/2)*cv.clientWidth/W,y=(p[1]+dy/2-H/2)*cv.clientHeight/H;
+  const x=(p[0]+dx/2-W/2)*cv.clientWidth/W,y=(p[1]+dy/2-(H+gridTop)/2)*cv.clientHeight/H;
   theta=-d.sign*(drag.central?a*pi/450:(x*b-y*a)/Math.max(48*48,x*x+y*y+(a*a+b*b)*.25))
  }
  if(!theta)return;
@@ -8372,8 +8439,8 @@ function applyOrbit85(next){
 }
 function manipulate(p,q,f,t){
  const nz=Math.min(60,Math.max(.18,zoom*f));f=nz/zoom;zoom=nz;
- const x=p[0]-W*(.5+move[0]),y=p[1]-H*(.5+move[1]),c=Math.cos(t),s=Math.sin(t);
- move=[(q[0]-W/2-f*(c*x-s*y))/W,(q[1]-H/2-f*(s*x+c*y))/H];
+ const x=p[0]-W*(.5+move[0]),y=p[1]-gridTop/2-H*(.5+move[1]),c=Math.cos(t),s=Math.sin(t);
+ move=[(q[0]-W/2-f*(c*x-s*y))/W,(q[1]-(H+gridTop)/2-f*(s*x+c*y))/H];
  if(t)R=mat(rot(0,0,-t),R)
 }
 function twoFinger(x,y,u,v,d,l,angle){
@@ -8400,7 +8467,7 @@ cv.onpointerdown=e=>{
  if(pts.size===2){drag=null;cv.classList.remove('gm-pull');return}
  const shift=e.button===2||e.button===1||e.shiftKey;
  const i=shift?-1:detect(p,e.pointerType==='touch'?10:4);
- drag={start:p,i,shift,started:false,central:Math.hypot((p[0]/W-.5)*cv.clientWidth,(p[1]/H-.5)*cv.clientHeight)<36};
+ drag={start:p,i,shift,started:false,central:Math.hypot((p[0]/W-.5)*cv.clientWidth,((p[1]-gridTop/2)/H-.5)*cv.clientHeight)<36};
  if(i>=0){selected=i;cv.classList.add('gm-pull');schedule()}
 };
 cv.onpointermove=e=>{
@@ -8467,6 +8534,8 @@ window.gridPage={active:()=>active,reset:resetView,toggle(on){
   const desk=media.matches,side=desk&&right;
   app.classList.toggle('desk84',desk);app.classList.toggle('side84',side);
   fold=false;app.classList.remove('fold84');
+  const tools=desk?$('dockHead'):$('panelTools');
+  tools.insertBefore($('homeBack'),tools.firstChild);
   if(side)panel.classList.remove('closed');
   $('dockRight').setAttribute('aria-pressed',right);$('dockDown').setAttribute('aria-pressed',!right);
   setWidth(width||Math.min(484,app.clientWidth*.31))
