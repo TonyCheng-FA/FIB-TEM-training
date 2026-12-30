@@ -18,7 +18,10 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg,#19212b);color:var(--ink,#edece4);overflow:hidden;overscroll-behavior:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
-#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top)}
+#homeBack{flex:none;align-self:flex-start;margin-left:env(safe-area-inset-left);padding:0 12px;line-height:32px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+#homeBack:hover,#homeBack:focus{text-decoration:underline}
+#app{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
 #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none}
 #cv{display:block;width:100%;height:100%;touch-action:none;outline:none}
 #hud{position:absolute;left:6px;top:6px;background:rgba(22,30,38,.78);border:1px solid var(--line,#445159);border-radius:var(--r-lg,12px);padding:5px 9px 6px;font-size:12px;line-height:1.5;pointer-events:none;max-width:64%;box-shadow:var(--hi,inset 0 1px 0 rgba(255,255,255,.07))}
@@ -789,6 +792,7 @@ button .ico{margin-right:.28em}
 @container(max-height:310px){#stage #hud:not(.expanded75):has(~ #dock73.open){left:79px}}
 </style></head>
 <body>
+<a id="homeBack" href="./index.html">‹ 返回首頁</a>
 <div id="app"><button id="dockOpen" aria-label="展開控制面板">‹ 控制面板</button>
   <div id="stage">
     <div id="gm-board" hidden>
