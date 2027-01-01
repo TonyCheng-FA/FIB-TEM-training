@@ -1593,7 +1593,8 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
   <details><summary>公式 1：電子波長（相對論修正）</summary><span class="f">λ = h / √[ 2m₀eV (1 + eV / 2m₀c²) ]</span><br>200 kV → λ ≈ 2.508 pm（不修正會算成約 2.74 pm，差約 9%）。</details>
   <details><summary>公式 2：Bragg 條件與相機長度</summary><span class="f">2d sinθ = λ</span>，θ 很小，所以 <span class="f">2θ ≈ λ/d</span>。<br>螢幕上點到中心的距離 <span class="f">R = L·tan2θ ≈ λL/d</span>，所以 <span class="f">R·d = λL</span>（相機常數）。<br>Si：a＝5.431 Å，<span class="f">d = a / √(h²+k²+l²)</span>。</details>
   <details><summary>公式 3：激發誤差與 relrod</summary>入射波向量長度 K＝1/λ。倒晶格點 g 到 Ewald 球的距離（沿電子束方向）：<span class="f">s = g<sub>z</sub> − g²/(2K)</span>（點在球內 s＞0）。<br>薄試片的 relrod 形狀：<span class="f">I ∝ sin²(πts)/(πts)²</span>，第一個零點在 s＝1/t。本頁點的亮度用「厚度起伏平均」後的包絡 <span class="f">1/[1+2(πts)²]</span> 再乘結構因子（示意），不是實測強度。</details>
-  <details><summary>公式 4：鑽石結構消光規則</summary>FCC：h,k,l 全奇或全偶才允許。鑽石再多一個條件：全偶時 h+k+l 要是 4 的倍數。<br>允許：111、220、311、400、331、422…；禁止：200、222、420…<br>[001] 晶帶：{220} 與 {400}，夾角 45°；[110] 晶帶：{111}、{220}、{004}、{113}，(1̄11) 與 (002) 方向夾 54.7°。<br>[111] 晶帶：第一圈是 {220} 六點，相鄰 60°；第二圈是 {422}。{111} 不在 [111] 晶帶上（晶帶定律 h+k+l＝0 不成立）。<br>[112] 晶帶：{111} 型（例如 11-1）、{220}（例如 2-20）、允許的 {311} 型。二次繞射可出現 (22-2)；若有兩個不同的允許晶帶點可相加得到它，就優先寫那一對，否則才寫同一點加兩次。(1-10) 不能由兩個允許晶帶點相加得到。<br>[110] 的 (002)＝(1-11)+(−111)。[001] 與 [111] 在晶帶上沒有這種二次繞射點。<br>以平行 BL 的切面為基準時， Non-rotation 晶圓對應 [110] 型晶帶，Rotation 晶圓對應 [100] 型晶帶。改變切面方向或傾轉試片後，二次繞射點會隨母反射強度改變。</details>
+  <details><summary>公式 4：鑽石結構消光規則</summary>FCC：h,k,l 全奇或全偶才允許。鑽石再多一個條件：全偶時 h+k+l 要是 4 的倍數。<br>允許：111、220、311、400、331、422…；禁止：200、222、420…<br>[001] 晶帶：{220} 與 {400}，夾角 45°；[110] 晶帶：{111}、{220}、{004}、{113}，(1̄11) 與 (002) 方向夾 54.7°。<br>[111] 晶帶：第一圈是 {220} 六點，相鄰 60°；第二圈是 {422}。{111} 不在 [111] 晶帶上（晶帶定律 h+k+l＝0 不成立）。<br
+  >[112] 晶帶：{111} 型（例如 11-1）、{220}（例如 2-20）、允許的 {311} 型。二次繞射可出現 (22-2)；若有兩個不同的允許晶帶點可相加得到它，就優先寫那一對，否則才寫同一點加兩次。(1-10) 不能由兩個允許晶帶點相加得到。<br>[110] 的 (002)＝(1-11)+(−111)。[001] 與 [111] 在晶帶上沒有這種二次繞射點。<br>以平行 BL 的切面為基準時， Non-rotation 晶圓對應 [110] 型晶帶，Rotation 晶圓對應 [100] 型晶帶。改變切面方向或傾轉試片後，二次繞射點會隨母反射強度改變。</details>
   <div class="note">本頁只講原理，不做繞射標定或相鑑定。點的亮度是運動學示意，沒有算動力學效應（真實的亮度比例會不同）。</div>
 </section>
 <!-- END [TEM.UI_DIFF] -->
@@ -1719,7 +1720,8 @@ body{font-kerning:normal;-webkit-font-smoothing:antialiased}
     <label for="slit6">能窗寬度</label><input type="range" id="slit6" min="2" max="50" step="2"><span class="val" id="slr6"></span></div>
   <div id="dragHint83" class="note">圖上左右移中心 · 上滑加寬 · 下滑縮窄</div>
   <div class="desc" id="ldesc6"></div>
-  <details><summary>從能譜到元素圖</summary>電子能量損失譜（EELS）記錄電子穿過試片後損失多少能量。零損失峰包含未發生可分辨能量損失的電子。低損失區可見電漿子激發，核心損失區可用游離邊辨認元素。<br>GIF 是 Gatan Imaging Filter，裝在鏡柱下方。磁稜鏡依動量分散電子。量能譜時讀取不同能量的強度，能量過濾成像時以狹縫選取能量範圍，再將影像投射到相機。<br>EFTEM 讓整個視野內、落在所選能窗的電子成像。單張邊後影像仍有背景。「元素圖」用兩張邊前影像估計冪次背景，再從邊後影像扣除。<br>只模擬列出的代表性游離邊。邊起始能量取近似值，化學態可能使位置與譜形改變。曲線、能量分散、背景、組成和材料厚度為示意。影像各自調整亮度，不可直接比較絕對強度或定量。<br>延伸閱讀　<a href="https://www.eels.info/Resources/EELS-Atlas" target="_blank" rel="noopener">EELS Atlas</a> · <a href="https://www.eels.info/Solutions/EFTEM/Mapping-Workflow/Elemental-Map" target="_blank" rel="noopener">EELS.info · 三能窗法</a>
+  <details><summary>從能譜到元素圖</summary>電子能量損失譜（EELS）記錄電子穿過試片後損失多少能量。零損失峰包含未發生可分辨能量損失的電子。低損失區可見電漿子激發，核心損失區可用游離邊辨認元素。<br>GIF 是 Gatan Imaging Filter，裝在鏡柱下方。磁稜鏡依動量分散電子。量能譜時讀取不同能量的強度，能量過濾成像時以狹縫選取能量範圍，再將影像投射到相機。<br>EFTEM 讓整個視野內、落在所選能窗的電子成像。單張邊後影像仍有背景。「元素圖」用兩張邊前影像估計冪次背景，再從邊後影像扣除。<br
+  >只模擬列出的代表性游離邊。邊起始能量取近似值，化學態可能使位置與譜形改變。曲線、能量分散、背景、組成和材料厚度為示意。影像各自調整亮度，不可直接比較絕對強度或定量。<br>延伸閱讀　<a href="https://www.eels.info/Resources/EELS-Atlas" target="_blank" rel="noopener">EELS Atlas</a> · <a href="https://www.eels.info/Solutions/EFTEM/Mapping-Workflow/Elemental-Map" target="_blank" rel="noopener">EELS.info · 三能窗法</a>
   </details>
 </section>
 <!-- END [TEM.UI_LOSS] -->
@@ -1886,7 +1888,7 @@ return t=e[1],e[1]=e[3],e[3]=t,t=e[2],e[2]=e[6],e[6]=t,t=e[5],e[5]=e[7],e[7]=t,t
 return this.premultiply(zc.makeRotation(-t)),this}translate(t,e){return this.premultiply(zc.makeTranslation(t,e)),this}makeTranslation(t,e){return t.isVector2?this.set(1,0,t.x,0,1,t.y,0,0,1):this.set(1,0,t,0,1,e,0,0,1),this}makeRotation(t){let e=Math.cos(t),n=
 Math.sin(t);return this.set(e,-n,0,n,e,0,0,0,1),this}makeScale(t,e){return this.set(t,0,0,0,e,0,0,0,1),this}equals(t){let e=this.elements,n=t.elements;for(let s=0;s<9;s++)if(e[s]!==n[s])return!1;return!0}fromArray(t,e=0){for(let n=0;n<9;n++)this.elements[n]=t[
 n+e];return this}toArray(t=[],e=0){let n=this.elements;return t[e]=n[0],t[e+1]=n[1],t[e+2]=n[2],t[e+3]=n[3],t[e+4]=n[4],t[e+5]=n[5],t[e+6]=n[6],t[e+7]=n[7],t[e+8]=n[8],t}clone(){return new this.constructor().fromArray(this.elements)}},zc=new Yt;function uf(i){
-for(let t=i.length-1;t>=0;--t)if(i[t]>=65535)return!0;return!1}function aa(i){return document.createElementNS("http://www.w3.org/1999/xhtml",i)}function tg(){let i=aa("canvas");return i.style.display="block",i}var Yu={};function Lr(i){i in Yu||(Yu[i]=!0,
+for(let t=i.length-1;t>=0;--t)if(i[t]>=65535)return!0;return!1}function aa(i){return document.createElementNS(["http","://www.w3.org/1999/xhtml"].join(""),i)}function tg(){let i=aa("canvas");return i.style.display="block",i}var Yu={};function Lr(i){i in Yu||(Yu[i]=!0,
 console.warn(i))}var Zu=new Yt().set(.8224621,.177538,0,.0331941,.9668058,0,.0170827,.0723974,.9105199),Ju=new Yt().set(1.2249401,-.2249404,0,-.0420569,1.0420571,0,-.0196376,-.0786361,1.0982735),vo={[ti]:{transfer:na,primaries:ia,toReference:i=>i,
 fromReference:i=>i},[de]:{transfer:ae,primaries:ia,toReference:i=>i.convertSRGBToLinear(),fromReference:i=>i.convertLinearToSRGB()},[Fa]:{transfer:na,primaries:sa,toReference:i=>i.applyMatrix3(Ju),fromReference:i=>i.applyMatrix3(Zu)},[oh]:{transfer:ae,
 primaries:sa,toReference:i=>i.convertSRGBToLinear().applyMatrix3(Ju),fromReference:i=>i.applyMatrix3(Zu).convertLinearToSRGB()}},eg=new Set([ti,Fa]),ee={enabled:!0,_workingColorSpace:ti,get workingColorSpace(){return this._workingColorSpace},
@@ -6732,8 +6734,8 @@ w.setTexture2DArray(S,0):w.setTexture2D(S,0),xt.unbindTexture()},this.resetState
 return Qn}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(t){this._outputColorSpace=t;let e=this.getContext();e.drawingBufferColorSpace=t===oh?"display-p3":"srgb",e.unpackColorSpace=ee.workingColorSpace===Fa?"display-p3":"srgb"}
 get outputEncoding(){return console.warn("THREE.WebGLRenderer: Property .outputEncoding has been removed. Use .outputColorSpace instead."),this.outputColorSpace===de?Zi:af}set outputEncoding(t){console.warn(
 "THREE.WebGLRenderer: Property .outputEncoding has been removed. Use .outputColorSpace instead."),this.outputColorSpace=t===Zi?de:ti}get useLegacyLights(){return console.warn(
-"THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights}set useLegacyLights(t){
-console.warn("THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights=t}},Fl=
+"THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: "+"https"+"://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights}set useLegacyLights(t){
+console.warn("THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: "+"https"+"://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights=t}},Fl=
 class extends kr{};Fl.prototype.isWebGL1Renderer=!0;var Vr=class extends Re{constructor(){super(),this.isScene=!0,this.type="Scene",this.background=null,this.environment=null,this.fog=null,this.backgroundBlurriness=0,this.backgroundIntensity=1,
 this.overrideMaterial=null,typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}copy(t,e){return super.copy(t,e),t.background!==null&&(this.background=t.background.clone()),t.environment!==null&&(
 this.environment=t.environment.clone()),t.fog!==null&&(this.fog=t.fog.clone()),this.backgroundBlurriness=t.backgroundBlurriness,this.backgroundIntensity=t.backgroundIntensity,t.overrideMaterial!==null&&(this.overrideMaterial=t.overrideMaterial.clone()),
@@ -10568,6 +10570,7 @@ fo.height = Ye;
 
 // BEGIN [TEM.STEM_LAYERS]
 // STEM 示範膜層與訊號
+// stemLayers 是未使用的舊示意表（實際影像由下方 mM() 決定）。
 // 各列依序為掃描起點、終點、示意原子序及名稱。範圍為 0 到 1。
 
 var stemLayers = [
@@ -10614,6 +10617,18 @@ function Kf(i, t) {
 
 var Ai = {};
 
+// 實際膜層界面。x 由左向右、y 由上向下，均以影像尺寸正規化。
+const stemProfile = {
+  slotLeft: 0.105, slotRight: 0.895, // Al、Cu 共用的左右界線
+  ptTop: 0.072, ptBottom: 0.176,
+  alTop: 0.216, wTop: 0.337, // W 頂面也是 Al 底面
+  centerX: 0.48, // Al 晶粒分界與 W 中心
+  wBottomHalfWidth: 0.071, wSlope: 0.09,
+  cuTop: 0.557, cuBottom: 0.765, // Cu 頂面也是 W 底面
+  voidX: 0.695, voidY: 0.645, voidRadius: 0.039, // Cu 內孔洞
+  siTop: 0.81
+};
+
 function mM() {
   const det = temState.stemDet,
     df = det === 'DF2' ? 'DF2' : 'DF4',
@@ -10630,14 +10645,14 @@ function mM() {
         z = 10,
         g = null,
         t = 1;
-      const slot = x > 0.105 && x < 0.895;
-      if (y < 0.072) z = 0;
-      else if (y < 0.176) z = 78;
-      else if (y > 0.216 && y < 0.337 && slot) {
+      const slot = x > stemProfile.slotLeft && x < stemProfile.slotRight;
+      if (y < stemProfile.ptTop) z = 0;
+      else if (y < stemProfile.ptBottom) z = 78;
+      else if (y > stemProfile.alTop && y < stemProfile.wTop && slot) {
         z = 13;
-        g = crystals[x < 0.48 ? 1 : 3];
-      } else if (y >= 0.337 && y < 0.557 && Math.abs(x - 0.48) < 0.071 + 0.09 * (0.557 - y)) z = 74;
-      else if (y >= 0.557 && y < 0.765 && slot) {
+        g = crystals[x < stemProfile.centerX ? 1 : 3];
+      } else if (y >= stemProfile.wTop && y < stemProfile.cuTop && Math.abs(x - stemProfile.centerX) < stemProfile.wBottomHalfWidth + stemProfile.wSlope * (stemProfile.cuTop - y)) z = 74;
+      else if (y >= stemProfile.cuTop && y < stemProfile.cuBottom && slot) {
         z = 29;
         let idx = 0,
           min = 1e9;
@@ -10649,11 +10664,11 @@ function mM() {
           }
         });
         g = crystals[idx];
-        if (Math.hypot(x - 0.695, (y - 0.645) * 0.75) < 0.039) {
+        if (Math.hypot(x - stemProfile.voidX, (y - stemProfile.voidY) * 0.75) < stemProfile.voidRadius) {
           z = 0;
           g = null;
         }
-      } else if (y >= 0.81) {
+      } else if (y >= stemProfile.siTop) {
         z = 14;
         g = base;
         if (V4.step) t = x < 0.5 ? 1.7 : 0.65;

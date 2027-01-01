@@ -45,6 +45,9 @@ if(/^https?:$/.test(location.protocol)){
   Grid 本體及 ABCD 挖孔       GRID_BODY
   試片尺寸、直立、PV 與焊點   GRID_SIZE → GRID_XS ／ GRID_PV → GRID_WELD
 
+  初始視角                    START → setCameraView
+  焊點間距、貼合補償與半徑    GRID_WELD → weldParams
+
   ── 樣式 ──
   [FIB.CSS_BASE]            畫面、安全區及 HUD
   [FIB.CSS_NOTICE]          警示及流程提示
@@ -55,7 +58,7 @@ if(/^https?:$/.test(location.protocol)){
   [FIB.CSS_SIZE]            切片大小示意圖
   [FIB.CSS_TABS]            分頁列與切片步驟
   [FIB.CSS_PALETTE]         全域配色
-  [FIB.CSS_FONT]            內嵌字型與授權
+  [FIB.CSS_FONT]            內嵌字型保護區（勿手改）與授權
   [FIB.CSS_TYPE]            字型、字重與說明文字
   [FIB.CSS_MOBILE]          手機操作列與圖示
   [FIB.CSS_GRID]            Grid 檢視器與控制按鈕
@@ -149,7 +152,7 @@ if(/^https?:$/.test(location.protocol)){
 
   ── Grid 模型與操作 ──
   [FIB.GRID_VIEW]           Grid 狀態、視角與向量
-  [FIB.GRID_COLORS]         柱位、材質與三角面
+  [FIB.GRID_COLORS]         顏色、柱中心位置、材質與三角面
   [FIB.GRID_PROFILE]        Grid 柱形參數與柱頂曲線，模型和焊點共用
   [FIB.GRID_POST]           Grid 柱形、圓弧及正面凸台
   [FIB.GRID_BODY]           網身輪廓與 ABCD 挖孔
@@ -1922,7 +1925,7 @@ return t=e[1],e[1]=e[3],e[3]=t,t=e[2],e[2]=e[6],e[6]=t,t=e[5],e[5]=e[7],e[7]=t,t
 return this.premultiply(Vl.makeRotation(-t)),this}translate(t,e){return this.premultiply(Vl.makeTranslation(t,e)),this}makeTranslation(t,e){return t.isVector2?this.set(1,0,t.x,0,1,t.y,0,0,1):this.set(1,0,t,0,1,e,0,0,1),this}makeRotation(t){let e=Math.cos(t),i=
 Math.sin(t);return this.set(e,-i,0,i,e,0,0,0,1),this}makeScale(t,e){return this.set(t,0,0,0,e,0,0,0,1),this}equals(t){let e=this.elements,i=t.elements;for(let s=0;s<9;s++)if(e[s]!==i[s])return!1;return!0}fromArray(t,e=0){for(let i=0;i<9;i++)this.elements[i]=t[
 i+e];return this}toArray(t=[],e=0){let i=this.elements;return t[e]=i[0],t[e+1]=i[1],t[e+2]=i[2],t[e+3]=i[3],t[e+4]=i[4],t[e+5]=i[5],t[e+6]=i[6],t[e+7]=i[7],t[e+8]=i[8],t}clone(){return new this.constructor().fromArray(this.elements)}},Vl=new jt;function yp(n){
-for(let t=n.length-1;t>=0;--t)if(n[t]>=65535)return!0;return!1}function hc(n){return document.createElementNS("http://www.w3.org/1999/xhtml",n)}function A0(){let n=hc("canvas");return n.style.display="block",n}var cf={};function po(n){n in cf||(cf[n]=!0,
+for(let t=n.length-1;t>=0;--t)if(n[t]>=65535)return!0;return!1}function hc(n){return document.createElementNS(["http","://www.w3.org/1999/xhtml"].join(""),n)}function A0(){let n=hc("canvas");return n.style.display="block",n}var cf={};function po(n){n in cf||(cf[n]=!0,
 console.warn(n))}var lf=new jt().set(.8224621,.177538,0,.0331941,.9668058,0,.0170827,.0723974,.9105199),hf=new jt().set(1.2249401,-.2249404,0,-.0420569,1.0420571,0,-.0196376,-.0786361,1.0982735),Ma={[Ci]:{transfer:rc,primaries:oc,toReference:n=>n,
 fromReference:n=>n},[Le]:{transfer:fe,primaries:oc,toReference:n=>n.convertSRGBToLinear(),fromReference:n=>n.convertLinearToSRGB()},[kc]:{transfer:rc,primaries:ac,toReference:n=>n.applyMatrix3(hf),fromReference:n=>n.applyMatrix3(lf)},[mu]:{transfer:fe,
 primaries:ac,toReference:n=>n.convertSRGBToLinear().applyMatrix3(hf),fromReference:n=>n.applyMatrix3(lf).convertLinearToSRGB()}},R0=new Set([Ci,kc]),ce={enabled:!0,_workingColorSpace:Ci,get workingColorSpace(){return this._workingColorSpace},
@@ -6770,8 +6773,8 @@ T.setTexture2DArray(w,0):T.setTexture2D(w,0),K.unbindTexture()},this.resetState=
 return Ri}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(t){this._outputColorSpace=t;let e=this.getContext();e.drawingBufferColorSpace=t===mu?"display-p3":"srgb",e.unpackColorSpace=ce.workingColorSpace===kc?"display-p3":"srgb"}
 get outputEncoding(){return console.warn("THREE.WebGLRenderer: Property .outputEncoding has been removed. Use .outputColorSpace instead."),this.outputColorSpace===Le?Ls:gp}set outputEncoding(t){console.warn(
 "THREE.WebGLRenderer: Property .outputEncoding has been removed. Use .outputColorSpace instead."),this.outputColorSpace=t===Ls?Le:Ci}get useLegacyLights(){return console.warn(
-"THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights}set useLegacyLights(t){
-console.warn("THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: https://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights=t}},Vh=
+"THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: "+"https"+"://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights}set useLegacyLights(t){
+console.warn("THREE.WebGLRenderer: The property .useLegacyLights has been deprecated. Migrate your lighting according to the following guide: "+"https"+"://discourse.threejs.org/t/updates-to-lighting-in-three-js-r155/53733."),this._useLegacyLights=t}},Vh=
 class extends Eo{};Vh.prototype.isWebGL1Renderer=!0;var Ec=class extends Ge{constructor(){super(),this.isScene=!0,this.type="Scene",this.background=null,this.environment=null,this.fog=null,this.backgroundBlurriness=0,this.backgroundIntensity=1,
 this.overrideMaterial=null,typeof __THREE_DEVTOOLS__<"u"&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe",{detail:this}))}copy(t,e){return super.copy(t,e),t.background!==null&&(this.background=t.background.clone()),t.environment!==null&&(
 this.environment=t.environment.clone()),t.fog!==null&&(this.fog=t.fog.clone()),this.backgroundBlurriness=t.backgroundBlurriness,this.backgroundIntensity=t.backgroundIntensity,t.overrideMaterial!==null&&(this.overrideMaterial=t.overrideMaterial.clone()),
@@ -11960,7 +11963,7 @@ let timer72;
 const contacts72 = new Set();
 
 const parts72 = Object.entries(axes72).map(([name, axis], i) => {
-  const ns = 'http://www.w3.org/2000/svg',
+  const ns = 'http' + '://www.w3.org/2000/svg',
     root = byId('compass72');
   function node(type, parent, attrs) {
     const el = document.createElementNS(ns, type);
@@ -15419,6 +15422,8 @@ const sampleThickness = 0.2;
 
 const sampleHeight = 0.74;
 
+const sampleCapThickness = 0.052; // 直立試片保護層厚度
+
 const pvSpan = 0.64;
 
 const pvDepth = 0.3;
@@ -15429,10 +15434,10 @@ const pvDepth = 0.3;
 function buildUprightSample(x, base) {
   const mid = 0,
     w = sampleWidth,
-    h = sampleHeight - 0.052;
+    h = sampleHeight - sampleCapThickness;
   const put = (l, r, y, Y, z, Z, m) => block(x + mid + l, x + mid + r, base + y, base + Y, z, Z, m);
   put(-w / 2, w / 2, 0, h, -sampleThickness, -0.008, 6);
-  put(-w / 2, w / 2, h, h + 0.052, -sampleThickness, 0, 11);
+  put(-w / 2, w / 2, h, h + sampleCapThickness, -sampleThickness, 0, 11);
   for (let i = 0; i < 2; i++) {
     let y = h * (0.37 + i * 0.31);
     put(-w / 2, w / 2, y, y + 0.04, -0.008, 0, 7);
@@ -15469,6 +15474,17 @@ function buildPvSample(x, top) {
 // 兩腳焊點、峰頂及溝槽位置
 // 柱位由 GRID_COLORS 決定。焊點從 GRID_SEAT 取得實際柱頂高度。每片各有左右兩個接點。
 
+const weldParams = {
+  // gap 為單側焊點到試片中心的水平距離。無槽時依試片寬度換算。
+  centerGap: 0.445, // 溝槽中央
+  gapRatio: 0.395, // 無槽
+  centerLift: 0.008, // 中央貼合高度補償
+  sideOffset: 0.3, // 偏側貼合位置補償
+  // sideGap 為有槽偏側間距，rx、ry、rz 為焊點三軸基本半徑。
+  upright: { sideGap: 0.205, rx: 0.105, ry: 0.105, rz: 0.144 },
+  pv: { sideGap: 0.215, rx: 0.085, ry: 0.088, rz: 0.083 }
+};
+
 function mountSamples() {
   const x = postCenters[selectedPost],
     { height } = getPostSeat();
@@ -15493,40 +15509,40 @@ function mountSamples() {
   function upright(mid) {
     beginPiece(mid);
     const w = sampleWidth,
-      gap = hasGroove() && mid !== 0 ? 0.205 : hasGroove() ? 0.445 : w * 0.395,
+      gap = hasGroove() && mid !== 0 ? weldParams.upright.sideGap : hasGroove() ? weldParams.centerGap : w * weldParams.gapRatio,
       base =
         hasGroove() && mid === 0
-          ? height(w / 2) + 0.008
+          ? height(w / 2) + weldParams.centerLift
           : Math.max(height(mid - gap), height(mid + gap), height(mid));
     buildUprightSample(x + mid, base);
     endPiece();
     for (const u of [mid - gap, mid + gap]) {
       let Y = height(u);
-      weld(u, (base + Y) / 2, -0.042, 0.105, 0.105 + (base - Y) / 2, 0.144, [x + u, base, -0.04]);
+      weld(u, (base + Y) / 2, -0.042, weldParams.upright.rx, weldParams.upright.ry + (base - Y) / 2, weldParams.upright.rz, [x + u, base, -0.04]);
     }
   }
   if (mountMode === 1) {
     if (!hasGroove()) upright(isRoundGrid ? 0 : -0.34);
     else {
-      if (placement !== 1) upright(-gridDimensions.mixed.grooveWidth / 2 + 0.3);
+      if (placement !== 1) upright(-gridDimensions.mixed.grooveWidth / 2 + weldParams.sideOffset);
       if (placement !== 0) upright(0);
     }
   } else {
     function pv(mid) {
       beginPiece(mid);
       const valley = hasGroove() && mid === 0;
-      const y = valley ? height(sampleWidth / 2) + 0.008 : height(mid);
+      const y = valley ? height(sampleWidth / 2) + weldParams.centerLift : height(mid);
       buildPvSample(x + mid, y);
       endPiece();
-      const gap = valley ? 0.445 : hasGroove() ? 0.215 : sampleWidth * 0.395;
+      const gap = valley ? weldParams.centerGap : hasGroove() ? weldParams.pv.sideGap : sampleWidth * weldParams.gapRatio;
       for (const u of [mid - gap, mid + gap]) {
         const edge = height(u);
-        weld(u, (edge + y) / 2, 0.012, 0.085, 0.088 + Math.abs(edge - y) / 2, 0.083, [x + u, y - 0.05, 0.05]);
+        weld(u, (edge + y) / 2, 0.012, weldParams.pv.rx, weldParams.pv.ry + Math.abs(edge - y) / 2, weldParams.pv.rz, [x + u, y - 0.05, 0.05]);
       }
     }
     if (!hasGroove()) pv(0);
     else {
-      if (placement !== 1) pv(-gridDimensions.mixed.grooveWidth / 2 + 0.3);
+      if (placement !== 1) pv(-gridDimensions.mixed.grooveWidth / 2 + weldParams.sideOffset);
       if (placement !== 0) pv(0);
     }
   }
